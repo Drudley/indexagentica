@@ -41,13 +41,19 @@
         inset: 0;
         z-index: 30;
         display: flex;
-        align-items: center;
+        /* R10-HOTFIX: top-aligned so a panel taller than the window scrolls from its top (centered
+           + overflow cut the name box and race select off above the viewport). margin:auto on the
+           panel still centers it when it fits. */
+        align-items: flex-start;
         justify-content: center;
+        padding: 12px 0;
+        box-sizing: border-box;
         background: #0b0f14f2;
         overflow: auto;
       }
       #m4-ui.hidden { display: none; }
       .m4-panel {
+        margin: auto;
         width: min(720px, 94vw);
         background: #121820;
         border: 1px solid #2a3544;
@@ -111,7 +117,7 @@
         background: #0b0f14;
       }
     </style>
-    <script type="module" crossorigin src="/gametest/assets/index-C8p7OmM-.js"></script>
+    <script type="module" crossorigin src="/gametest/assets/index-DTFCpPCx.js"></script>
   </head>
   <body>
     <div id="game-container"></div>
