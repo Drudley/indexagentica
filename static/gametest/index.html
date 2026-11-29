@@ -14,10 +14,10 @@
         padding: 0;
         width: 100%;
         height: 100%;
-        background: #0b0f14;
+        background: #1a120a;
         overflow: hidden;
-        font-family: monospace;
-        color: #e8eef4;
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        color: #f0e2c0;
       }
       #game-container {
         width: 100%;
@@ -29,10 +29,11 @@
         bottom: 12px;
         width: min(420px, 70vw);
         padding: 8px 10px;
-        border: 1px solid #334;
-        border-radius: 4px;
-        background: #0b0f14cc;
-        color: #e8eef4;
+        border: 1px solid #604010;
+        border-radius: 2px;
+        background: #1a120acc;
+        color: #f0e2c0;
+        font-family: "Trebuchet MS", Verdana, sans-serif;
         z-index: 20;
         display: none;
       }
@@ -48,76 +49,186 @@
         justify-content: center;
         padding: 12px 0;
         box-sizing: border-box;
-        background: #0b0f14f2;
+        background: #1a120af2;
         overflow: auto;
       }
       #m4-ui.hidden { display: none; }
       .m4-panel {
         margin: auto;
-        width: min(720px, 94vw);
-        background: #121820;
-        border: 1px solid #2a3544;
-        border-radius: 8px;
-        padding: 20px 22px;
-        box-shadow: 0 12px 40px #000a;
+        width: min(760px, 94vw);
+        background: linear-gradient(180deg, #4a3622 0%, #2a1d10 100%);
+        border: 2px solid #a87818;
+        box-shadow: 0 0 0 1px #1a120a, 0 12px 40px #000a, inset 0 1px 0 #d8b04888;
+        border-radius: 2px;
+        padding: 16px 18px 18px;
+        box-sizing: border-box;
+        color: #f0e2c0;
       }
-      .m4-panel h1 { margin: 0 0 12px; font-size: 18px; }
-      .m4-panel h2 { margin: 16px 0 8px; font-size: 14px; color: #9ab; }
+      .m4-panel.m4-panel-auth { width: min(440px, 94vw); }
+      .m4-panel h1 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #ffd060;
+        text-shadow: 0 1px 0 #1a120a;
+      }
+      .m4-panel h2 {
+        margin: 14px 0 8px;
+        font-size: 15px;
+        color: #ffd060;
+        font-weight: bold;
+      }
+      .m4-panel h2:first-child { margin-top: 0; }
+      .m4-hint { font-size: 13px; color: #c0b090; margin: 0 0 14px; line-height: 1.4; }
+      .m4-note { font-size: 13px; color: #c0b090; margin: 0 0 8px; line-height: 1.4; }
       .m4-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; align-items: center; }
-      .m4-panel label { display: block; font-size: 12px; color: #9ab; margin-bottom: 4px; }
+      .m4-field { margin: 0 0 12px; }
+      .m4-panel label { display: block; font-size: 13px; color: #c0b090; margin-bottom: 4px; }
       .m4-panel input, .m4-panel select, .m4-panel button {
-        font-family: monospace;
-        font-size: 13px;
-        padding: 8px 10px;
-        border-radius: 4px;
-        border: 1px solid #345;
-        background: #0b0f14;
-        color: #e8eef4;
+        font-family: "Trebuchet MS", Verdana, sans-serif;
+        font-size: 15px;
+        padding: 9px 12px;
+        border-radius: 2px;
+        border: 1px solid #6a5430;
+        background: #14110c;
+        color: #f0e2c0;
+        box-sizing: border-box;
       }
+      .m4-panel input, .m4-panel select { width: 100%; }
+      .m4-row > div > input, .m4-row > div > select { width: 100%; }
       .m4-panel button {
         cursor: pointer;
-        background: #1e3a5f;
-        border-color: #3a6ea5;
+        width: auto;
+        background: linear-gradient(180deg, #8a6428 0%, #503414 100%);
+        border: 1px solid #a87818;
+        color: #f0e2c0;
+        font-weight: bold;
+        padding: 9px 16px;
+        text-shadow: 0 1px 0 #1a120a;
       }
-      .m4-panel button.secondary { background: #222a33; border-color: #445; }
-      .m4-panel button:hover { filter: brightness(1.1); }
-      #m4-error { color: #f88; min-height: 1.2em; font-size: 12px; margin-top: 8px; }
+      .m4-panel button.secondary {
+        background: linear-gradient(180deg, #2a2620 0%, #14110c 100%);
+        border-color: #6a5430;
+      }
+      .m4-panel button:hover:not(:disabled) { filter: brightness(1.12); }
+      .m4-panel button:disabled { opacity: 0.5; cursor: not-allowed; }
+      #m4-error { color: #ff7a5a; min-height: 1.2em; font-size: 13px; margin-top: 8px; }
+      #m4-create-why { font-size: 13px; color: #ffd060; min-height: 1.2em; margin-top: 4px; }
+      .m4-create-hero {
+        display: flex;
+        gap: 16px;
+        align-items: flex-end;
+        margin: 0 0 8px;
+      }
+      .m4-sprite-well {
+        flex: 0 0 auto;
+        /* Fallback; AuthFlow also sets width/height for the shared 1× well (tallest race). */
+        width: 86px;
+        height: 190px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+        background: #14110c;
+        border: 2px solid #a87818;
+        box-shadow: inset 0 0 0 1px #1a120a;
+        box-sizing: border-box;
+      }
+      .m4-sprite {
+        background-repeat: no-repeat;
+        background-position: 0 0;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: pixelated;
+      }
+      .m4-create-identity { flex: 1; min-width: 180px; }
       #m4-preview {
-        background: #0b0f14;
-        border: 1px solid #2a3544;
-        border-radius: 6px;
+        background: #14110c;
+        border: 1px solid #6a5430;
+        border-radius: 2px;
         padding: 10px 12px;
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.45;
         white-space: pre-wrap;
-        min-height: 140px;
       }
-      .m4-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+      .m4-picks { display: flex; flex-wrap: wrap; gap: 8px; }
       .m4-picks label.chip {
         display: inline-flex;
-        gap: 4px;
+        gap: 6px;
         align-items: center;
-        padding: 4px 8px;
-        border: 1px solid #345;
-        border-radius: 999px;
-        background: #0b0f14;
-        color: #cde;
+        padding: 8px 12px;
+        border: 1px solid #6a5430;
+        border-radius: 2px;
+        background: #14110c;
+        color: #f0e2c0;
         cursor: pointer;
         margin: 0;
+        font-size: 14px;
+        min-height: 36px;
+        box-sizing: border-box;
       }
-      .m4-picks input { accent-color: #6af; }
+      .m4-picks label.chip:has(input:checked) {
+        border-color: #d8b048;
+        background: #3a2a14;
+        color: #ffd060;
+        box-shadow: inset 0 0 0 1px #a87818;
+      }
+      .m4-picks input { accent-color: #d8b048; width: auto; padding: 0; }
+      #m4-attrs { margin-bottom: 10px; }
+      #m4-skills { margin: 0 0 10px; }
+      #m4-pb-attrs, .m4-pb-skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 16px;
+      }
+      .pb-cat { margin-top: 8px; }
+      .pb-cat:first-child { margin-top: 0; }
+      .pb-cat-label { font-size: 12px; color: #c0b090; margin: 0 0 4px; letter-spacing: 0.02em; }
+      .pb-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        min-height: 36px;
+      }
+      .pb-row .pb-label { flex: 1; min-width: 0; }
+      .m4-panel button.pb-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        padding: 0;
+        font-size: 18px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pb-value {
+        min-width: 2.2em;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffd060;
+      }
+      .pb-spent { color: #8a7a5c; font-size: 12px; min-width: 52px; }
+      #m4-pb-status { font-size: 13px; margin: 8px 0 0; }
       .char-slot {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 8px 10px;
-        border: 1px solid #2a3544;
-        border-radius: 6px;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid #6a5430;
+        border-radius: 2px;
         margin: 6px 0;
-        background: #0b0f14;
+        background: #14110c;
+      }
+      @media (max-width: 620px) {
+        #m4-pb-attrs, .m4-pb-skills-grid { grid-template-columns: 1fr; }
+        .m4-create-hero { flex-direction: column; align-items: center; }
+        .m4-create-identity { width: 100%; }
       }
     </style>
-    <script type="module" crossorigin src="/gametest/assets/index-DTFCpPCx.js"></script>
+    <script type="module" crossorigin src="/gametest/assets/index-CV40xuQy.js"></script>
   </head>
   <body>
     <div id="game-container"></div>
