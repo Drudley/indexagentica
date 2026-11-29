@@ -4,7 +4,7 @@
   "image": "boar_adult_sheet.png",
   "frameWidth": 144,
   "frameHeight": 112,
-  "columns": 7,
+  "columns": 10,
   "rows": 8,
   "padding": 0,
   "spacing": 0,
@@ -39,104 +39,109 @@
     "corpse": [
       6,
       6
+    ],
+    "attack": [
+      7,
+      9
     ]
   },
   "fps": {
     "idle": 3,
     "walk": 8,
-    "corpse": 0
+    "corpse": 0,
+    "attack": 10
   },
-  "anims_note": "Inclusive column ranges within the facing row (idle and walk loop). Corpse is row 0 column 6 only (frame index 6), faces right (E); column 6 of rows 1-7 is transparent.",
-  "frame_index_formula": "row * 7 + column",
+  "anims_note": "Inclusive column ranges within the facing row (idle and walk loop; attack plays once: wind-up, charge lunge with upward tusk hook, recover). Corpse is row 0 column 6 only (frame index 6), faces right (E); column 6 of rows 1-7 is transparent. Attack is in every row.",
+  "frame_index_formula": "row * 10 + column",
   "body": {
     "x": 50,
-    "y": 22,
+    "y": 26,
     "w": 44,
-    "h": 76
+    "h": 82
   },
   "body_by_facing": {
     "S": {
       "x": 50,
-      "y": 22,
+      "y": 26,
       "w": 44,
-      "h": 76
+      "h": 82
     },
-    "W": {
-      "x": 4,
-      "y": 30,
-      "w": 132,
-      "h": 66
+    "SE": {
+      "x": 32,
+      "y": 28,
+      "w": 88,
+      "h": 80
     },
     "E": {
-      "x": 8,
-      "y": 30,
-      "w": 132,
-      "h": 66
+      "x": 28,
+      "y": 26,
+      "w": 108,
+      "h": 74
+    },
+    "NE": {
+      "x": 32,
+      "y": 16,
+      "w": 88,
+      "h": 92
     },
     "N": {
       "x": 50,
-      "y": 26,
+      "y": 16,
       "w": 44,
-      "h": 78
-    },
-    "SE": {
-      "x": 26,
-      "y": 24,
-      "w": 98,
-      "h": 76
-    },
-    "SW": {
-      "x": 20,
-      "y": 24,
-      "w": 98,
-      "h": 76
-    },
-    "NE": {
-      "x": 26,
-      "y": 26,
-      "w": 98,
-      "h": 78
+      "h": 90
     },
     "NW": {
-      "x": 20,
+      "x": 24,
+      "y": 16,
+      "w": 88,
+      "h": 92
+    },
+    "W": {
+      "x": 8,
       "y": 26,
-      "w": 98,
-      "h": 78
+      "w": 108,
+      "h": 74
+    },
+    "SW": {
+      "x": 24,
+      "y": 28,
+      "w": 88,
+      "h": 80
     }
   },
-  "body_note": "Frame-local px (top-left of the frame), from the idle frame-0 silhouette inset by the 1 art-px outline; use for click / hit tests. The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
+  "body_note": "Frame-local px (top-left of the frame), union of the opaque idle + walk pixels of each facing inset by the 1 art-px outline (2 px); use for click / hit tests. Regenerated 2026-11-29 (QA R21-L1). The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
   "sprite_px_by_facing": {
     "S": [
       48,
-      80
+      86
     ],
     "W": [
-      136,
-      70
+      112,
+      78
     ],
     "E": [
-      136,
-      70
+      112,
+      78
     ],
     "N": [
       48,
-      82
+      94
     ],
     "SE": [
-      102,
-      80
+      92,
+      84
     ],
     "SW": [
-      102,
-      80
+      92,
+      84
     ],
     "NE": [
-      102,
-      82
+      92,
+      96
     ],
     "NW": [
-      102,
-      82
+      92,
+      96
     ]
   },
   "corpse_px": [
