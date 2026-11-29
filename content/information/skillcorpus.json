@@ -1,0 +1,41 @@
+{
+  "id": "skillcorpus",
+  "name": "SkillCorpus",
+  "category": "information",
+  "summary": "EverMind's Apache-2.0 pipeline and 1,000-skill demo dataset for curating public SKILL.md files; hosted SkillHub is closed-source. Each skill keeps its upstream license.",
+  "url": "https://evermind.ai/skillhub",
+  "repo": "https://github.com/EverMind-AI/SkillCorpus",
+  "docs": "https://github.com/EverMind-AI/SkillCorpus",
+  "tags": [
+    "dataset",
+    "skills",
+    "retrieval",
+    "huggingface",
+    "corpus",
+    "agent-skills"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "freemium",
+  "maintainer": "EverMind-AI",
+  "related": [
+    "everos"
+  ],
+  "description": "EverMind-AI/SkillCorpus (Apache-2.0 for the repository, not archived, last pushed 2026-11-26T04:36:52Z = 2026-11-26 05:36:52 Europe/Stockholm) is the open-source pipeline behind SkillHub: it aggregates public SKILL.md files, applies safety and license gates, evaluates quality and matches task-specific skills. Official README license split: the `match/`, `evaluate/` and `lifecycle/` toolkits are each MIT; the corpus is not relicensed — every skill keeps its original upstream license, and only GREEN licenses (MIT / Apache-2.0 / BSD / ISC and similar) are included; each row carries source, source_url and license. The `license: Apache-2.0` field of this entry covers the main repository code. Paper: arXiv:2607.15557 (HTTP 200). Distinct from the already catalogued EverOS memory layer from the same org. Public artifacts (README inventory, fetched 2026-11-29): hosted SkillHub at https://evermind.ai/skillhub (HTTP 200) with a 114,190-skill catalog, closed as a service; a downloadable 1,000-skill demo at https://huggingface.co/datasets/EverMind-AI/skillcorpus-demo-1k (HTTP 200; card license 'other' / license_name per-skill-upstream; skills.parquet); the full 114,190-skill dataset is listed as coming soon (the Hugging Face id EverMind-AI/SkillCorpus returned HTTP 401 and is not used as a source); retrieval models on Hugging Face. Official wording: 'The hosted SkillHub service itself stays closed.' Documented SkillHub search: GET https://skillhub.evermind.ai/openapi/v1/skills?q=… — an unauthenticated GET with a test query returned HTTP 200 on 2026-11-29; no account was created and results were not copied into this listing. Nothing was installed or run.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Demo dataset and GitHub pipeline need no login. Hosted SkillHub search URL returned HTTP 200 unauthenticated on a test GET; the service is described as closed-source. Full corpus not yet published. No account created."
+  },
+  "sources": [
+    "https://github.com/EverMind-AI/SkillCorpus",
+    "https://raw.githubusercontent.com/EverMind-AI/SkillCorpus/main/README.md",
+    "https://api.github.com/repos/EverMind-AI/SkillCorpus",
+    "https://evermind.ai/skillhub",
+    "https://huggingface.co/datasets/EverMind-AI/skillcorpus-demo-1k",
+    "https://arxiv.org/abs/2607.15557"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

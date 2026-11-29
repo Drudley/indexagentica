@@ -1,0 +1,44 @@
+{
+  "id": "kite-mcp",
+  "name": "Kite MCP Server",
+  "category": "mcp-servers",
+  "summary": "Hosted MCP at kite.new/api/mcp for Kite, a design tool where agents draw banners, ads, logos and screens into files a team can edit and comment on. Freemium; OAuth or API key.",
+  "url": "https://kite.new/",
+  "repo": "https://github.com/kitedotnew/kite-agent-plugins",
+  "docs": "https://kite.new/docs/mcp",
+  "tags": [
+    "mcp",
+    "design",
+    "oauth",
+    "hosted",
+    "freemium",
+    "plugin"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "maintainer": "Kite",
+  "description": "Vendor-affiliated listing (GitHub PR #62 was submitted on behalf of Kite’s founder; claims below were checked on official kite.new pages and the GitHub repository — the PR text was not used as a source). Kite (kite.new) is a design tool, not Zerodha’s Kite trading API, the Kite AI blockchain project, or kite.ai. Official llms.txt: an agent draws banners, social posts, ads, logos, icons and landing pages into a design file a team edits and comments on. Hosted Streamable HTTP MCP at https://kite.new/api/mcp. Auth: OAuth 2.1 with PKCE and dynamic client registration, or Authorization: Bearer <api key> created by the user in Settings (kite.new/settings). Probe 2026-11-29 (unauthenticated, no tool calls): GET and POST initialize both returned HTTP 401 with WWW-Authenticate Bearer error=invalid_token and resource_metadata=\"https://kite.new/.well-known/oauth-protected-resource/api/mcp\". Official plugin repo kitedotnew/kite-agent-plugins (MIT, not archived, created 2026-10-07, last pushed 2026-11-12T07:01:20Z = 2026-11-12 08:01:20 Europe/Stockholm) adds the hosted MCP server and a Kite skill (Cursor Marketplace, Claude Code `/plugin marketplace add kitedotnew/kite-agent-plugins` then `/plugin install kite@kite`, Codex plugin marketplace). The README says you sign in in the browser with no key to copy, and that Kite only acts on files in the account you sign in with; you can disconnect an agent in Settings. A desktop-app stdio command ~/.kite/bin/kite mcp is also documented. Pricing page (fetched 2026-11-29): Free $0 (unlimited editors and viewers, 1 workspace with 3 files and 3 design systems, 100 agent actions a day); Pro $20 per editor/month or $16 billed yearly (unlimited files, workspaces and agent actions); Team $35 per editor/month or $28 billed yearly, plus SSO/SAML. Official wording: Kite runs no model to design and charges for editors, not AI credits. The hosted product is otherwise proprietary; the MIT license applies to the plugin repository. Terms and privacy (kite.new/terms, kite.new/privacy, both HTTP 200) were not signed. Documented plugin installs and sign-in were not executed; no account, key or spend.",
+  "agent_access": {
+    "auth": "oauth",
+    "mcp_endpoint": "https://kite.new/api/mcp",
+    "llms_txt": "https://kite.new/llms.txt",
+    "notes": "Hosted Streamable HTTP. Official auth is OAuth 2.1 (PKCE, DCR) or a user-created Bearer API key. Probe 2026-11-29: unauthenticated GET and initialize both 401 with OAuth resource_metadata. Plugin/desktop stdio installs were not run. No sign-in, no key, no spend."
+  },
+  "sources": [
+    "https://kite.new/",
+    "https://kite.new/docs/mcp",
+    "https://kite.new/llms.txt",
+    "https://kite.new/pricing",
+    "https://kite.new/terms",
+    "https://kite.new/privacy",
+    "https://github.com/kitedotnew/kite-agent-plugins",
+    "https://raw.githubusercontent.com/kitedotnew/kite-agent-plugins/main/README.md",
+    "https://raw.githubusercontent.com/kitedotnew/kite-agent-plugins/main/LICENSE",
+    "https://api.github.com/repos/kitedotnew/kite-agent-plugins"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

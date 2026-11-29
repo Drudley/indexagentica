@@ -1,0 +1,41 @@
+{
+  "id": "xerj",
+  "name": "XERJ",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 Rust search engine and local MCP server for code, docs, logs and PDFs, with BM25, vector and hybrid search plus agent memory. Self-hosted binary.",
+  "url": "https://xerj.org/",
+  "repo": "https://github.com/xerj-org/xerj",
+  "docs": "https://xerj.org/docs/",
+  "tags": [
+    "mcp",
+    "search",
+    "memory",
+    "rag",
+    "rust",
+    "self-hosted",
+    "elasticsearch"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "maintainer": "xerj-org",
+  "description": "Repository xerj-org/xerj (Apache-2.0, not archived, created 2026-06-30, last pushed 2026-11-29T04:31:18Z = 2026-11-29 05:31:18 Europe/Stockholm). Official README: one static Rust binary that indexes code, docs, logs, JSONL/CSV and PDFs for BM25, vector and hybrid search, agent memory and RAG, with an Elasticsearch-compatible API. Local MCP: `xerj mcp` is a stdio server in the same binary and proxies to the node at XERJ_URL (default http://localhost:9200); it does not start the node. If the node is running with auth (the default unless `--insecure`), the MCP config must also pass XERJ_AUTH (ApiKey from <data-dir>/admin.key). No public hosted MCP URL was documented, so mcp_endpoint is omitted. Security disclosure, from the README: `xerj --insecure` 'is a trust boundary, not a formality. It turns off TLS and API-key auth, so every caller that can reach the port is a superuser'; a fresh `--insecure` node binds 127.0.0.1 only and is intended for a single-user dev machine; a shared host should start with auth on (the default without `--insecure`). Install disclosure: `curl -fsSL https://xerj.org/get | sh` (or Windows `irm https://xerj.org/get.ps1 | iex`, or `nix run github:xerj-org/xerj`). The sh installer puts the binary in ~/.local/bin and does not edit PATH. Those scripts were not downloaded or run. llms.txt is at https://xerj.org/llms.txt (HTTP 200). No telemetry statement was found in the README. Nothing was installed or run.",
+  "agent_access": {
+    "auth": "other",
+    "llms_txt": "https://xerj.org/llms.txt",
+    "notes": "Local stdio MCP (`xerj mcp`) talking to a local XERJ node (default http://localhost:9200). Auth off only with --insecure (localhost superuser). Default starts use API-key auth. Install is curl|sh (not run). No hosted mcp_endpoint."
+  },
+  "sources": [
+    "https://xerj.org/",
+    "https://xerj.org/docs/",
+    "https://xerj.org/llms.txt",
+    "https://github.com/xerj-org/xerj",
+    "https://raw.githubusercontent.com/xerj-org/xerj/main/README.md",
+    "https://raw.githubusercontent.com/xerj-org/xerj/main/LICENSE",
+    "https://api.github.com/repos/xerj-org/xerj"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

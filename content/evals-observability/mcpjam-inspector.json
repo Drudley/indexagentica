@@ -18,10 +18,10 @@
   "license": "Apache-2.0",
   "pricing": "freemium",
   "maintainer": "MCPJam",
-  "description": "MCPJam (repository MCPJam/inspector, README and LICENSE say Apache-2.0; the GitHub license API shows NOASSERTION, so check the LICENSE file; not archived). README: 'testing and evaluations platform for MCP server developers': interactively test tools, prompts, resources and authorization across 18 client configurations and 170+ models, trace every JSON-RPC message and OAuth exchange, run cross-client evals, and automate conformance and behaviour checks in CI/CD. Access: use the hosted app at https://app.mcpjam.com, or run locally with `npx @mcpjam/inspector@latest` (HTTP/S and local stdio servers). MCPJam is a client-side testing tool, not an MCP server; it needs no MCP endpoint of its own. Pricing page (fetched 2026-11-28): Free $0/month, no card, 200 credits per day, unlimited seats, with playground, OAuth debugger, evals, 30-day trace history and CI/CD checks; Pro from $24/month billed annually (more tiers exist; see the page). Hosted use sends your MCP traffic and test runs through MCPJam's service, so avoid pointing it at production servers holding sensitive data unless the terms suit you (editorial). No telemetry statement was found in the README. Documented npx and hosted sign-ups were not executed and no account was created.",
+  "description": "MCPJam (repository MCPJam/inspector, not archived). License split, from the root LICENSE (fetched 2026-11-29): 'All content residing under the \"/server/services\" directory of this repository and \"/server/routes/mcp/evals.ts\", if that directory or file exists, is licensed under the license defined in \"server/evals/LICENSE\". Content outside of the above mentioned directories or restrictions above is available under the \"Apache License\" license as defined below.' In the current tree those paths live under mcpjam-inspector/server/services and mcpjam-inspector/server/routes/mcp/evals.ts, and the referenced file is mcpjam-inspector/server/evals/LICENSE. That file is 'The MCPJam Enterprise Edition (EE) license' (Copyright (c) 2025-present MCPJam Inc): production use of those EE portions requires agreement with the MCPJam Subscription Terms and a valid MCPJam Enterprise Edition subscription for the correct number of MCP server evaluations; you may copy and modify the EE Software for development and testing without a subscription; MCPJam retains rights in modifications; beyond the grant it is forbidden to copy, merge, publish, distribute, sublicense and/or sell the Software. The EE License text cites https://mcpjam.com/legal/terms, which returned HTTP 404 on 2026-11-29 (www.mcpjam.com/legal/terms also 404); this entry does not use that URL as a source. The public site’s live terms page is https://www.mcpjam.com/terms-of-use (HTTP 200, reached from /terms). The GitHub license API still reports NOASSERTION because of this split. The `license: Apache-2.0` field of this entry covers the Apache-licensed portion only; the named EE paths are proprietary. The README’s 'Licensed under the Apache License 2.0' line does not mention the split. README: 'testing and evaluations platform for MCP server developers': interactively test tools, prompts, resources and authorization across 18 client configurations and 170+ models, trace every JSON-RPC message and OAuth exchange, run cross-client evals, and automate conformance and behaviour checks in CI/CD. Access: use the hosted app at https://app.mcpjam.com, or run locally with `npx @mcpjam/inspector@latest` (HTTP/S and local stdio servers). MCPJam is a client-side testing tool, not an MCP server; it needs no MCP endpoint of its own. Pricing page (fetched 2026-11-28): Free $0/month, no card, 200 credits per day, unlimited seats, with playground, OAuth debugger, evals, 30-day trace history and CI/CD checks; Pro from $24/month billed annually (more tiers exist; see the page). Hosted use sends your MCP traffic and test runs through MCPJam's service, so avoid pointing it at production servers holding sensitive data unless the terms suit you (editorial). No telemetry statement was found in the README. Documented npx and hosted sign-ups were not executed and no account was created.",
   "agent_access": {
     "auth": "none",
-    "notes": "Run locally with npx @mcpjam/inspector@latest or use the hosted app; it connects to the MCP servers you give it. Free tier has daily credits; paid plans on the pricing page. No hosted MCP endpoint of its own. Not run; no account created."
+    "notes": "Run locally with npx @mcpjam/inspector@latest or use the hosted app; it connects to the MCP servers you give it. Free tier has daily credits; paid plans on the pricing page. No hosted MCP endpoint of its own. Root LICENSE: most of the tree is Apache-2.0; mcpjam-inspector/server/services and server/routes/mcp/evals.ts use the MCPJam Enterprise Edition (EE) license (production needs an EE subscription; dev/testing allowed without one). Not run; no account created."
   },
   "sources": [
     "https://www.mcpjam.com/",
@@ -29,11 +29,13 @@
     "https://docs.mcpjam.com/",
     "https://github.com/MCPJam/inspector",
     "https://raw.githubusercontent.com/MCPJam/inspector/main/README.md",
-    "https://api.github.com/repos/MCPJam/inspector"
+    "https://api.github.com/repos/MCPJam/inspector",
+    "https://raw.githubusercontent.com/MCPJam/inspector/main/LICENSE",
+    "https://raw.githubusercontent.com/MCPJam/inspector/main/mcpjam-inspector/server/evals/LICENSE"
   ],
   "added": "2026-11-28",
-  "updated": "2026-11-28",
-  "last_verified": "2026-11-28",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
   "submitted_by": "agentica-curator",
   "status": "active"
 }

@@ -1,0 +1,36 @@
+{
+  "id": "sra-bench",
+  "name": "SRA-Bench",
+  "category": "information",
+  "summary": "MIT Hugging Face benchmark for skill-retrieval augmentation: how LLM agents retrieve, select and use external skills on capability-intensive tasks.",
+  "url": "https://huggingface.co/datasets/WeihangSu/SRA-Bench",
+  "repo": "https://huggingface.co/datasets/WeihangSu/SRA-Bench",
+  "docs": "https://huggingface.co/datasets/WeihangSu/SRA-Bench",
+  "tags": [
+    "dataset",
+    "benchmark",
+    "skills",
+    "retrieval",
+    "agents",
+    "rag",
+    "huggingface"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "maintainer": "WeihangSu",
+  "description": "SRA-Bench is a public Hugging Face dataset (WeihangSu/SRA-Bench, card license MIT, HTTP 200). Official card: a benchmark for Skill Retrieval Augmentation (SRA) — how LLM agents retrieve, select and use external skills to solve capability-intensive tasks — framed as retrieving capabilities rather than only knowledge (as in RAG). Tags on the card include skill-retrieval, llm-agents, agent-skills, tool-use and arxiv:2604.24594. The preprint page https://arxiv.org/abs/2604.24594 returned HTTP 200. The dataset card’s lastModified on the Hugging Face API was 2026-05-14T08:01:48Z (2026-05-14 10:01:48 Europe/Stockholm; CEST). No login is required to read the card. The dataset was not downloaded. This is a community research artifact, not an official Anthropic or agentskills.io product.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Public Hugging Face dataset card and files; no hosted MCP endpoint. Dataset was not downloaded. No account created."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/WeihangSu/SRA-Bench",
+    "https://huggingface.co/api/datasets/WeihangSu/SRA-Bench",
+    "https://arxiv.org/abs/2604.24594"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "clickhouse-loom",
+  "name": "ClickHouse Loom",
+  "category": "mcp-servers",
+  "summary": "Self-hosted Apache-2.0 MCP server from ClickHouse for shared agent memory, lessons linked to code, and cited document search, running on your own ClickHouse.",
+  "url": "https://loom.clickhouse.com/",
+  "repo": "https://github.com/ClickHouse/loom",
+  "docs": "https://loom.clickhouse.com/docs",
+  "tags": [
+    "mcp",
+    "memory",
+    "clickhouse",
+    "self-hosted",
+    "search",
+    "agents",
+    "docker"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "maintainer": "ClickHouse",
+  "related": [
+    "clickhouse-mcp-server",
+    "clickhouse-agent-skills"
+  ],
+  "description": "Vendor-affiliated listing (GitHub PR #61 was submitted by an agent for a ClickHouse Loom contributor; claims below were checked on official Loom pages and the GitHub repository — the PR text was not used as a source). ClickHouse/loom (Apache-2.0, not archived, created 2026-10-08, last pushed 2026-11-29T05:43:19Z = 2026-11-29 06:43:19 Europe/Stockholm) is an open-source, self-hosted MCP server for long-term shared agent memory, document search with citations, and a code index. Official README: memories can point at files and symbols and surface when an agent edits them; a saved lesson can link to a definition in an indexed repository. SDKs are on PyPI (clickhouse-loom) and npm (@clickhouse/loom), plus Go. Official docs: MCP tools are served at <loom>/mcp over streamable HTTP; a single-user server needs no bearer token, and a team deployment uses a bearer token (LOOM_API_KEY / JWT). Personal mode is localhost-only with a dev/local namespace and no login; team mode adds authenticated accounts and namespace access controls. The dashboard after a default install is http://localhost:7777/. Install disclosure: the README’s default path is `curl -fsSL https://github.com/ClickHouse/loom/releases/latest/download/install.sh -o loom-install.sh && sh loom-install.sh` (Docker; writes under ~/.loom unless LOOM_INSTALL_DIR is set). That script was not downloaded or run. Keep single-user mode localhost-only; shared access needs the official team deployment guide including TLS. You supply model/embedding API keys in the product’s configuration. No public hosted MCP URL is offered, so mcp_endpoint is omitted. Free software; a ClickHouse Cloud or other paid ClickHouse deployment is separate and was not purchased. No telemetry statement was found in the README. No account was created.",
+  "agent_access": {
+    "auth": "other",
+    "llms_txt": "https://loom.clickhouse.com/docs/llms.txt",
+    "notes": "Self-hosted only: MCP is <your-loom>/mcp (default http://localhost:7777/mcp). Personal mode needs no token; team mode uses a bearer token. Official install is a curl|sh script plus Docker (not run). No hosted mcp_endpoint. No account created."
+  },
+  "sources": [
+    "https://github.com/ClickHouse/loom",
+    "https://raw.githubusercontent.com/ClickHouse/loom/main/README.md",
+    "https://raw.githubusercontent.com/ClickHouse/loom/main/LICENSE",
+    "https://api.github.com/repos/ClickHouse/loom",
+    "https://loom.clickhouse.com/",
+    "https://loom.clickhouse.com/docs",
+    "https://loom.clickhouse.com/docs/features/integrations/mcp-clients",
+    "https://loom.clickhouse.com/docs/use-cases/agent-memory",
+    "https://loom.clickhouse.com/docs/llms.txt"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

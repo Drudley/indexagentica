@@ -1,0 +1,39 @@
+{
+  "id": "launchdarkly-mcp",
+  "name": "LaunchDarkly MCP Server",
+  "category": "mcp-servers",
+  "summary": "LaunchDarkly's hosted OAuth MCP at mcp.launchdarkly.com/mcp for flags and AgentControl, plus a local MIT server for EU and Federal instances that lack the hosted option.",
+  "url": "https://launchdarkly.com/docs/home/getting-started/mcp-hosted",
+  "repo": "https://github.com/launchdarkly/mcp-server",
+  "docs": "https://launchdarkly.com/docs/home/getting-started/mcp-hosted",
+  "tags": [
+    "mcp",
+    "feature-flags",
+    "oauth",
+    "hosted",
+    "launchdarkly",
+    "eu"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "maintainer": "LaunchDarkly",
+  "description": "Two official LaunchDarkly MCP options. (1) Hosted, which official docs strongly recommend where available: Streamable HTTP at https://mcp.launchdarkly.com/mcp, run by LaunchDarkly, authenticated with OAuth. Official hosted docs (https://launchdarkly.com/docs/home/getting-started/mcp-hosted, HTTP 200): it supports feature-flag management and AgentControl configs; clients such as Cursor use type streamableHttp at that URL. Official 'Data sharing and prompt injection' wording: data that can leave LaunchDarkly includes observability data (logs, traces, errors, session details), names and email addresses of members in your LaunchDarkly account, and server-side SDK keys if your AI client calls the tool that returns them. Probe 2026-11-29 (unauthenticated, no tool calls): GET and POST initialize both returned HTTP 401 with WWW-Authenticate Bearer resource_metadata=\"https://mcp.launchdarkly.com/.well-known/oauth-protected-resource\". (2) Local self-managed server, repository launchdarkly/mcp-server (MIT, not archived, last pushed 2026-11-29T00:14:20Z = 2026-11-29 01:14:20 Europe/Stockholm). Official README: provided for LaunchDarkly EU or Federal instances, which do not yet support the hosted MCP; use `--server-url https://app.eu.launchdarkly.com` or `https://app.launchdarkly.us`. Documented local start: `npx -y --package @launchdarkly/mcp-server -- mcp start --api-key $LD_ACCESS_TOKEN` (or Docker with --api-key and a required --auth-token of at least 16 characters). Local installs were not run. A LaunchDarkly account and plan are separate; no account or spend. The MIT license applies to the local repository; the hosted service is otherwise proprietary.",
+  "agent_access": {
+    "auth": "oauth",
+    "mcp_endpoint": "https://mcp.launchdarkly.com/mcp",
+    "notes": "Hosted Streamable HTTP uses OAuth (no API key). Probe 2026-11-29: unauthenticated GET and initialize both 401 with OAuth resource_metadata. The local MIT npm/Docker server is for EU/Federal and uses LD_ACCESS_TOKEN; it was not installed. No sign-in or spend."
+  },
+  "sources": [
+    "https://launchdarkly.com/docs/home/getting-started/mcp-hosted",
+    "https://launchdarkly.com/docs/home/getting-started/mcp",
+    "https://github.com/launchdarkly/mcp-server",
+    "https://raw.githubusercontent.com/launchdarkly/mcp-server/main/README.md",
+    "https://raw.githubusercontent.com/launchdarkly/mcp-server/main/LICENSE",
+    "https://api.github.com/repos/launchdarkly/mcp-server"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

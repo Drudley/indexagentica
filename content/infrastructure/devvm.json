@@ -1,0 +1,40 @@
+{
+  "id": "devvm",
+  "name": "devvm",
+  "category": "infrastructure",
+  "summary": "Open-source MIT per-project microVMs (Lima) that give you or a coding agent an isolated toolchain sandbox on macOS or Linux, with network allowlists.",
+  "url": "https://devvm.dev/",
+  "repo": "https://github.com/devvmhq/devvm",
+  "docs": "https://devvm.dev/docs/",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "lima",
+    "agents",
+    "local",
+    "isolation"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "maintainer": "devvmhq",
+  "description": "Repository devvmhq/devvm (MIT, not archived, created 2026-11-06, last pushed 2026-11-25T15:16:45Z = 2026-11-25 16:16:45 Europe/Stockholm). Official site and README: 'One VM for every project' — an isolated sandbox with the project’s toolchain, ready for you or a coding agent. You `cd` into a project folder and run `devvm`; it detects toolchains from project files (for example a package.json gets Node) and can run Claude Code, Codex, opencode, pi and Cursor CLI inside the VM. Official wording on the homepage: it is free and open source under the MIT license. https://devvm.dev/pricing returned HTTP 404 on 2026-11-29; no hosted-cloud pricing was found. Requirements: macOS 13+ or Linux, arm64 or x86_64, Lima 2.2+; README: tested on Apple silicon Macs and on Linux arm64/x86_64, but not yet on Intel Macs. Safety docs (https://devvm.dev/docs/safety/): network tiers including an allowlist of what the VM can reach, and `.git` protection; official homepage copy says a VM is kept from ~/.ssh, ~/.aws and ~/Documents and talks to the internet only what its allowlist allows. Install disclosure: macOS `brew trust --formula devvmhq/tap/devvm` then `brew install devvmhq/tap/devvm` (also installs Lima); Linux (and macOS) `curl -fsSL https://github.com/devvmhq/devvm/releases/latest/download/install.sh | bash`, which official docs say asks before installing Lima, QEMU or access to /dev/kvm. Releases are signed with a documented minisign key. Those install commands were not executed. A 0.2.0-rc.1 prerelease is documented separately. No hosted MCP endpoint is documented. No telemetry statement was found in the README. Nothing was installed or run.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI; no account or hosted MCP endpoint documented. Official install is Homebrew or curl|bash (not run). README: MIT, free, Lima-backed VMs on macOS/Linux. No account created."
+  },
+  "sources": [
+    "https://devvm.dev/",
+    "https://devvm.dev/docs/",
+    "https://devvm.dev/docs/safety/",
+    "https://devvm.dev/docs/getting-started/install/",
+    "https://github.com/devvmhq/devvm",
+    "https://raw.githubusercontent.com/devvmhq/devvm/main/README.md",
+    "https://raw.githubusercontent.com/devvmhq/devvm/main/LICENSE",
+    "https://api.github.com/repos/devvmhq/devvm"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

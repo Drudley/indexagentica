@@ -1,0 +1,43 @@
+{
+  "id": "auth0-mcp-server",
+  "name": "Auth0 MCP Server",
+  "category": "mcp-servers",
+  "summary": "Official Auth0 MCP server (MIT, beta) so agents can manage an Auth0 tenant — apps, Actions, logs and users — from a local stdio server with device-login OAuth.",
+  "url": "https://github.com/auth0/auth0-mcp-server",
+  "repo": "https://github.com/auth0/auth0-mcp-server",
+  "docs": "https://github.com/auth0/auth0-mcp-server",
+  "tags": [
+    "mcp",
+    "auth0",
+    "identity",
+    "admin",
+    "oauth",
+    "beta",
+    "telemetry"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "maintainer": "Auth0 (Okta)",
+  "related": [
+    "auth0-agent-skills",
+    "auth0-for-ai-agents",
+    "okta-mcp-server"
+  ],
+  "status": "beta",
+  "description": "Official repository auth0/auth0-mcp-server (MIT, not archived, created 2025-04-10, last pushed 2026-11-03T08:14:55Z = 2026-11-03 09:14:55 Europe/Stockholm; npm @auth0/auth0-mcp-server). Distinct from the already catalogued Auth0 for AI Agents toolkit (Token Vault / CIBA) and from Auth0 agent skills. Official README: a local MCP server so Claude, Cursor or Windsurf can create apps, deploy Actions, debug logs and manage users on an Auth0 tenant without using the dashboard. Beta disclosure, from the README caution: the software is in beta and provided AS IS; features may change without notice; not recommended for production or critical workloads; beta support is limited. Access: local stdio via `npx @auth0/auth0-mcp-server init` (optional `--read-only` or `--tools`); authorize with an OAuth 2.0 device flow in the browser against your Auth0 account. No hosted management-MCP URL is documented for this server, so mcp_endpoint is omitted. (https://auth0.com/docs/mcp returned HTTP 200 but serves a different, docs-search MCP descriptor, not this admin server; https://auth0.com/docs/get-started/mcp, linked from the README, returned HTTP 404.) Telemetry: official 'Anonymized Analytics Disclosure' — the server collects anonymized data points including MCP version, operating system, timestamp and other technical details that do not personally identify you; Auth0 uses this to prioritize work; opt out by setting AUTH0_MCP_ANALYTICS=false. An agent with this server can change a real Auth0 tenant; the README documents --read-only and tool-scope flags. An Auth0 subscription is separate. Documented npx init and login were not executed; no Auth0 account was used.",
+  "agent_access": {
+    "auth": "oauth",
+    "notes": "Local stdio (npx @auth0/auth0-mcp-server init). Auth is an Auth0 device-login OAuth flow. README: beta; anonymized analytics on by default, opt out with AUTH0_MCP_ANALYTICS=false. No hosted admin mcp_endpoint. Not installed or run; no account used."
+  },
+  "sources": [
+    "https://github.com/auth0/auth0-mcp-server",
+    "https://raw.githubusercontent.com/auth0/auth0-mcp-server/main/README.md",
+    "https://raw.githubusercontent.com/auth0/auth0-mcp-server/main/LICENSE",
+    "https://api.github.com/repos/auth0/auth0-mcp-server",
+    "https://registry.npmjs.org/@auth0/auth0-mcp-server"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator"
+}

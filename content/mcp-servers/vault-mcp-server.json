@@ -1,0 +1,40 @@
+{
+  "id": "vault-mcp-server",
+  "name": "Vault MCP Server",
+  "category": "mcp-servers",
+  "summary": "Official HashiCorp Vault MCP server (MPL-2.0) for local secret and mount management over stdio or HTTP. README warns it can expose Vault secrets to the client and LLM.",
+  "url": "https://github.com/hashicorp/vault-mcp-server",
+  "repo": "https://github.com/hashicorp/vault-mcp-server",
+  "docs": "https://github.com/hashicorp/vault-mcp-server",
+  "tags": [
+    "mcp",
+    "vault",
+    "secrets",
+    "hashicorp",
+    "local",
+    "security"
+  ],
+  "license": "MPL-2.0",
+  "pricing": "open-source",
+  "maintainer": "HashiCorp / IBM",
+  "related": [
+    "hashicorp-agent-skills"
+  ],
+  "description": "Official repository hashicorp/vault-mcp-server (MPL-2.0, not archived, created 2025-06-19, last pushed 2026-11-27T05:48:57Z = 2026-11-27 06:48:57 Europe/Stockholm). README: an MCP server for HashiCorp Vault that manages secrets and mounts, over stdio (default) or Streamable HTTP (`./vault-mcp-server http`, default 127.0.0.1:8080, path /mcp). Tools documented for KV mounts (list/read/write/delete secrets) and PKI (issuers, roles, issue certificate) plus mount create/list/delete. Security disclosures, from the README: intended for local use only and 'should only be deployed in trusted networks with trusted clients'; in HTTP mode always set MCP_ALLOWED_ORIGINS to restrict browser origins (CORS protection, not a network allowlist); 'Depending on the query, the MCP server may expose certain Vault data, including Vault secrets, to the MCP client and LLM. Do not use the MCP server with untrusted MCP clients or LLMs.' Review outputs before acting. A legal note states use of a third-party MCP client or LLM is under that client’s terms, and IBM is not responsible for those tools. Auth: VAULT_TOKEN is required, with VAULT_ADDR (default http://127.0.0.1:8200) and optional VAULT_NAMESPACE; HTTP mode can take VAULT_ADDR, X-Vault-Token and X-Vault-Namespace headers. No public hosted Vault MCP URL is documented, so mcp_endpoint is omitted. A Vault server and token of your own are required; Vault product licenses and support are separate. Documented builds, Docker and inspector commands were not executed; no Vault token was used.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Local stdio or HTTP (default 127.0.0.1). Auth is a Vault token (VAULT_TOKEN / X-Vault-Token). README: local/trusted use only; it can expose Vault secrets to the client and LLM. No hosted mcp_endpoint. Not built or run; no token used."
+  },
+  "sources": [
+    "https://github.com/hashicorp/vault-mcp-server",
+    "https://raw.githubusercontent.com/hashicorp/vault-mcp-server/main/README.md",
+    "https://raw.githubusercontent.com/hashicorp/vault-mcp-server/main/LICENSE",
+    "https://api.github.com/repos/hashicorp/vault-mcp-server",
+    "https://developer.hashicorp.com/vault/docs"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}

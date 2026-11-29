@@ -1,0 +1,40 @@
+{
+  "id": "ghostpaw-affinity",
+  "name": "GhostPaw Affinity",
+  "category": "mcp-servers",
+  "summary": "Local MIT MCP server and CLI that keeps contacts, promises and yearly dates for agents in one SQLite file. People-data store; no official product privacy page was found.",
+  "url": "https://affinity.ghostpaw.dev/",
+  "repo": "https://github.com/GhostPawJS/affinity",
+  "docs": "https://affinity.ghostpaw.dev/docs/",
+  "tags": [
+    "mcp",
+    "memory",
+    "contacts",
+    "crm",
+    "sqlite",
+    "local",
+    "people-data"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "maintainer": "Anonyfox / Maximilian Stroh",
+  "description": "Repository GhostPawJS/affinity (MIT, not archived, last pushed 2026-11-25T15:09:23Z = 2026-11-25 16:09:23 Europe/Stockholm). Official README: a local social CRM — contacts, identities, relationships, journal events, commitments and recurring dates — in one SQLite file, plus a per-platform binary, an MCP server and a zero-dependency TypeScript library. Contacts live in ~/.ghostpaw/affinity.db unless --db or GHOSTPAW_AFFINITY_DB is set. People-data disclosure: this stores names and identifiers (the README’s Identity examples include email, phone, URL or account id) about people and organizations you track. Official pages describe a local file, not a hosted backend. https://affinity.ghostpaw.dev/privacy and /terms returned HTTP 404 on 2026-11-29; no product privacy or terms page was found. Anonyfox’s privacy policy at anonyfox.com/privacy is for a different product (Anonyfox Social) and is not used as a policy for Affinity. Treat the database as personal data you are responsible for. MCP: local stdio only (`ghostpaw-affinity mcp`, or `npx -y @ghostpaw/affinity mcp`); no hosted endpoint, so mcp_endpoint is omitted. Official README also documents a Claude Code plugin (`/plugin marketplace add GhostPawJS/affinity` then `/plugin install ghostpaw-affinity@ghostpaw-affinity`) and a SKILL.md. npm package @ghostpaw/affinity 0.7.3 was on the registry 2026-11-25T15:11:07Z = 2026-11-25 16:11:07 Europe/Stockholm (MIT). Documented binary, npx and plugin installs were not executed. No telemetry statement was found in the README. No account or spend.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP (ghostpaw-affinity mcp or npx -y @ghostpaw/affinity mcp). No hosted endpoint. Official docs: data is a local SQLite file. No product privacy/terms URL (404). People-data store — you keep the file. Installs were not run."
+  },
+  "sources": [
+    "https://github.com/GhostPawJS/affinity",
+    "https://raw.githubusercontent.com/GhostPawJS/affinity/main/README.md",
+    "https://raw.githubusercontent.com/GhostPawJS/affinity/main/LICENSE",
+    "https://api.github.com/repos/GhostPawJS/affinity",
+    "https://affinity.ghostpaw.dev/",
+    "https://affinity.ghostpaw.dev/docs/",
+    "https://registry.npmjs.org/@ghostpaw/affinity"
+  ],
+  "added": "2026-11-29",
+  "updated": "2026-11-29",
+  "last_verified": "2026-11-29",
+  "submitted_by": "agentica-curator",
+  "status": "active"
+}
