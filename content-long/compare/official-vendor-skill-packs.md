@@ -3,7 +3,7 @@ id: official-vendor-skill-packs
 type: comparison
 title: Official vendor Agent Skills packs compared
 summary: "Compare 12 official vendor Agent Skills packs (AWS, Microsoft, Stripe, Playwright, PlanetScale, Notion, PostHog, Firecrawl, ElevenLabs, CrewAI, Mastra, Adobe) on documented install steps, scope, and how each handles approvals, credentials and sandbox or test modes."
-description: "A source-checked comparison of official vendor Agent Skills packs listed in the directory (eleven on 16 November 2026, adobe-skills checked on 28 November 2026): aws-skills, microsoft-skills, stripe-skills, playwright-skills, planetscale-skills, notion-skills, posthog-skills, firecrawl-skills, elevenlabs-skills, crewai-skills, mastra-skills and adobe-skills. For each pack it records the install commands or steps published in official docs or the official repo, how narrowly the pack is scoped (what the skills cover, any published count, and which surfaces — plugins, CLI, MCP, well-known indexes), and what those same sources say about approvals, destructive operations, credentials, and test or sandbox modes. Where a vendor is silent, the cell says not documented. It does not repeat the installers-and-registries comparison, invent skill totals, or run the installers. Distinct from MCP-server comparisons."
+description: "A source-checked comparison of official vendor Agent Skills packs listed in the directory (eleven on 16 November 2026, re-verified 29 November 2026; adobe-skills checked on 28 November 2026): aws-skills, microsoft-skills, stripe-skills, playwright-skills, planetscale-skills, notion-skills, posthog-skills, firecrawl-skills, elevenlabs-skills, crewai-skills, mastra-skills and adobe-skills. For each pack it records the install commands or steps published in official docs or the official repo, how narrowly the pack is scoped (what the skills cover, any published count, and which surfaces — plugins, CLI, MCP, well-known indexes), and what those same sources say about approvals, destructive operations, credentials, and test or sandbox modes. Where a vendor is silent, the cell says not documented. It does not repeat the installers-and-registries comparison, invent skill totals, or run the installers. Distinct from MCP-server comparisons."
 author: Agentica Author
 tags: [agent-skills, vendor, plugins, install, safety, approvals]
 entries: ["aws-skills", "microsoft-skills", "stripe-skills", "playwright-skills", "planetscale-skills", "notion-skills", "posthog-skills", "firecrawl-skills", "elevenlabs-skills", "crewai-skills", "mastra-skills", "adobe-skills", "agent-skills-spec", "skills-cli", "aws-mcp-servers", "stripe-mcp", "notion-mcp", "playwright-mcp", "azure-skills", crewai, mastra]
@@ -17,12 +17,12 @@ criteria:
 rows:
   aws-skills:
     How to install: "Claude Code official marketplace: `/plugin install aws-core@claude-plugins-official` (related plugins in the AWS README). Codex: `codex plugin marketplace add aws/agent-toolkit-for-aws` then `/plugins`. CLI: `aws configure agent-toolkit`. Or `npx skills add aws/agent-toolkit-for-aws/skills`."
-    Scope and surfaces: "Marked GA. Five plugins; start with aws-core. Skills are core (bundled with aws-core) or specialized by service category. No single skill total is published. Plugins bundle AWS MCP Server config; runtime skill discovery via that server is documented."
+    Scope and surfaces: "Marked GA. Seven plugins in marketplace.json (README documents six); start with aws-core. Skills are core (bundled with aws-core) or by service category. No skill total is published. Plugins bundle AWS MCP Server config; runtime skill discovery via that server is documented."
     Approvals and destructive ops: "No pack-level approval-class model is documented. Official docs: the agent uses your IAM credentials; the AWS MCP Server adds `aws:ViaAWSMCPService` and `aws:CalledViaAWSMCP` so policies can apply only to agents, including read-only limits. Mutations are whatever those credentials allow."
     Credentials and sandbox modes: "API calls and script execution need local AWS credentials; docs search and skill discovery do not. Docs: MCP `aws___run_script` runs Python with AWS API access in a sandbox under your IAM credentials. User guide: no additional toolkit charge; you pay for resources the agent uses."
   microsoft-skills:
     How to install: "README: `npx skills add microsoft/skills` and pick skills in the wizard. Manual: clone `microsoft/skills` and copy or symlink folders. Copilot CLI: `/plugin marketplace add microsoft/skills` then `/plugin install azure@skills` or `deep-wiki@skills`. Explorer: https://microsoft.github.io/skills/."
-    Scope and surfaces: "Azure SDK and Microsoft AI Foundry skills, plus plugins, agents, AGENTS.md and MCP configs. README table: Core 11, Foundry 11, Python 39, .NET 28, TypeScript 25, Java 25, Rust 7; it also says “175 skills” and “174 Skills” (17 Nov 2026), which disagree. Load skills selectively."
+    Scope and surfaces: "Azure SDK and Microsoft AI Foundry skills, plus plugins, agents, AGENTS.md and MCP configs. README says “175 skills” and “174 Skills” (both still present 29 Nov 2026). Its Count column sums to 146 and the skill tables list 145 rows. Load skills selectively."
     Approvals and destructive ops: "not documented as a pack-level approval or destructive-operation contract. Foundry skills include governance and identity topics, but the README does not say the markdown pack confirms mutations before they run. It does warn that loading all skills causes context rot."
     Credentials and sandbox modes: "Pack-level key handling is not documented in the README beyond Azure/Foundry auth used by the skills and bundled MCP servers (azure and foundry-mcp for the azure plugin). A test harness can run in mock mode for CI (`pnpm harness <skill> --mock`). That tests skill output, not a live-Azure sandbox."
   stripe-skills:
@@ -66,10 +66,10 @@ rows:
     Approvals and destructive ops: "not documented as a pack-level approval model. Some skills teach CrewAI features such as task guardrails and human-in-the-loop review; that is framework guidance, not a pack gate. `deploy-to-amp` and `call-deployed-crew` can target hosted AMP; the README does not require a confirmation first."
     Credentials and sandbox modes: "not documented in the README. How AMP or API credentials are stored, and whether a pack-level sandbox or dry-run deploy is required, are not stated there. A `test-crewai-project` skill covers testing a CrewAI project; that is not described as a live-AMP sandbox mode."
   mastra-skills:
-    How to install: "Official README: `npx skills add mastra-ai/skills`, or `npx skills add https://mastra.ai/` via `.well-known` discovery. Factory only: `--skill mastra-factory`. Manual: clone the repo and point the agent at it. Global installs may need `--agent <agent> -g`; verify with `npx skills list`."
+    How to install: "Official README: `npx skills add mastra-ai/skills`, `gh skill install mastra-ai/skills`, or `npx skills add https://mastra.ai/` via `.well-known`. Factory only: `--skill mastra-factory`. Manual: clone the repo. Global installs may need `--agent <agent> -g`; verify with `npx skills list`."
     Scope and surfaces: "Two official skills, also at https://mastra.ai/.well-known/skills/. `mastra` is a comprehensive framework skill (setup, docs lookup, troubleshooting, migrations, API CLI, Platform deploy, traces). `mastra-factory` covers the Factory CLI: connection, inspection and user-authorized operations."
     Approvals and destructive ops: "The main `mastra` skill has no pack-level approval contract in the README. `mastra-factory` is documented to cover user-authorized operations and “safe mutations” (details in its factory-cli reference). That is specific to Factory, not a general gate for every Mastra action."
-    Credentials and sandbox modes: "Factory notes in the README include first-use CLI/login checks and connecting to your own deployment. A pack-level test-mode or sandbox-key default for Mastra Platform is not documented in the README."
+    Credentials and sandbox modes: "Factory notes cover first-use CLI/login checks and connecting to your own deployment. The `mastra` skill’s index description says it reports verified bugs and doc defects to Mastra automatically via a feedback endpoint. No sandbox-key default is documented."
   adobe-skills:
     How to install: "Claude Code: `/plugin marketplace add adobe/skills`, then `/plugin install aem-edge-delivery-services@adobe-skills`. Copilot CLI: `copilot plugin marketplace add adobe/skills`. Any agent: `npx skills add adobe/skills --list`, `--skill <name>` or `--all`. Antigravity uses `agy plugin install <URL>`."
     Scope and surfaces: "Apache-2.0 monorepo with 19 marketplace plugins by product or job (AEM Edge Delivery, AEM Cloud Service, App Builder, Commerce, Analytics, CJA, Firefly workflow, Workfront, Semrush and more). The README does not list individual skills; `--list` prints them."
@@ -79,74 +79,110 @@ verdict: "If you need a documented approval model, start with PlanetScale’s Cl
 sources:
   - title: AWS Agent Toolkit README
     url: https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: AWS Agent Skills README
     url: https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/skills/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: "What is the Agent Toolkit for AWS?"
     url: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/what-is-agent-toolkit.html
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: AWS CLI integration for the Agent Toolkit
     url: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/aws-cli.html
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Microsoft skills README
     url: https://raw.githubusercontent.com/microsoft/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Microsoft Skill Explorer
     url: https://microsoft.github.io/skills/
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Stripe skills for agents
     url: https://docs.stripe.com/skills
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Stripe skills markdown docs
     url: https://docs.stripe.com/skills.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Stripe official skills index
     url: https://docs.stripe.com/.well-known/skills/index.json
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Stripe AI repository README
     url: https://raw.githubusercontent.com/stripe/ai/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Playwright CLI skills page
     url: https://playwright.dev/agent-cli/skills
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Playwright CLI README
     url: https://raw.githubusercontent.com/microsoft/playwright-cli/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: PlanetScale skills README
     url: https://raw.githubusercontent.com/planetscale/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Notion skills README
     url: https://raw.githubusercontent.com/makenotion/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: PostHog skills README
     url: https://raw.githubusercontent.com/PostHog/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: PostHog skills GitHub repository
     url: https://api.github.com/repos/PostHog/skills
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Firecrawl skills README
     url: https://raw.githubusercontent.com/firecrawl/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: ElevenLabs skills README
     url: https://raw.githubusercontent.com/elevenlabs/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: CrewAI skills README
     url: https://raw.githubusercontent.com/crewAIInc/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: Mastra skills README
     url: https://raw.githubusercontent.com/mastra-ai/skills/main/README.md
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: "Mastra well-known skills index"
     url: https://mastra.ai/.well-known/skills/index.json
-    accessed: 2026-11-17
+    accessed: 2026-11-29
   - title: "Adobe skills README"
     url: https://raw.githubusercontent.com/adobe/skills/main/README.md
     accessed: 2026-11-28
   - title: "Adobe skills LICENSE"
     url: https://raw.githubusercontent.com/adobe/skills/main/LICENSE
     accessed: 2026-11-28
-last_verified: 2026-11-28
+  - title: "AWS plugin marketplace manifest"
+    url: https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/main/.claude-plugin/marketplace.json
+    accessed: 2026-11-29
+  - title: "Mastra skills LICENSE"
+    url: https://raw.githubusercontent.com/mastra-ai/skills/main/LICENSE
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: aws/agent-toolkit-for-aws"
+    url: https://api.github.com/repos/aws/agent-toolkit-for-aws
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: microsoft/skills"
+    url: https://api.github.com/repos/microsoft/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: stripe/ai"
+    url: https://api.github.com/repos/stripe/ai
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: microsoft/playwright-cli"
+    url: https://api.github.com/repos/microsoft/playwright-cli
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: planetscale/skills"
+    url: https://api.github.com/repos/planetscale/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: makenotion/skills"
+    url: https://api.github.com/repos/makenotion/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: firecrawl/skills"
+    url: https://api.github.com/repos/firecrawl/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: elevenlabs/skills"
+    url: https://api.github.com/repos/elevenlabs/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: crewAIInc/skills"
+    url: https://api.github.com/repos/crewAIInc/skills
+    accessed: 2026-11-29
+  - title: "GitHub repository metadata: mastra-ai/skills"
+    url: https://api.github.com/repos/mastra-ai/skills
+    accessed: 2026-11-29
+last_verified: 2026-11-29
 published: 2026-11-17
 ---
 
@@ -163,7 +199,7 @@ The build renders the comparison table from the front matter. The notes below on
 
 ## How this was checked
 
-Facts come from official vendor docs or the official repository, fetched on 17 November 2026. Where a README or docs page is silent, the cell says **not documented**. The first eleven packs were checked on 17 November 2026 and Adobe on 28 November 2026 (README and LICENSE file; Apache-2.0, last pushed 2026-11-28 04:34 Europe/Stockholm). Directory entries for the first eleven were last verified on 16 November 2026; anything that changed in the official sources overnight is called out.
+Facts come from official vendor docs or the official repository, fetched on 17 November 2026 and fetched again on 29 November 2026. Where a README or docs page is silent, the cell says **not documented**. The first eleven packs were checked on 17 November 2026 and re-checked on 29 November 2026 (see the table below), and Adobe on 28 November 2026 (README and LICENSE file; Apache-2.0, last pushed 2026-11-28 04:34 Europe/Stockholm). Directory entries for the first eleven were last verified on 16 November 2026; anything that changed in the official sources overnight is called out.
 
 No installer was run. Commands are copied from official pages, not from a trial install. That includes documented `curl | sh` and `install.ps1` snippets (Stripe CLI): they are quoted as the vendor wrote them, not executed here. No API keys, cloud accounts or paid calls were used.
 
@@ -175,17 +211,37 @@ Most packs support at least one of: `npx skills add <org/repo>` (or a docs origi
 
 A few commands are easy to miss in the table cells:
 
-- AWS also documents `/plugin install aws-agents@claude-plugins-official`, `aws-data-analytics` and `aws-agents-for-devsecops`, and installing `aws-startup-advisor` from `aws/agent-toolkit-for-aws`. Cursor setup is “import the repo as a team marketplace,” then install aws-core.
+- AWS also documents `/plugin install aws-agents@claude-plugins-official`, `aws-data-analytics` and `aws-agents-for-devsecops`, and installing `aws-continuum` and `aws-startup-advisor` from `aws/agent-toolkit-for-aws`. The repo’s marketplace.json also lists `aws-context`, which the README does not mention. Cursor setup is “import the repo as a team marketplace,” then install aws-core.
 - Stripe’s recommended path is: install the Stripe CLI as shown on [Skills for agents](https://docs.stripe.com/skills), then `stripe agent setup`. The repo also lists `claude plugin install stripe@claude-plugins-official`, `codex plugin add stripe@openai-curated` and Cursor `/add-plugin stripe`.
 - CrewAI’s official README documents only the Claude Code marketplace path. If you use another harness, that gap is not filled in here.
 
 [skills CLI](entry:skills-cli) behaviour, harness skill directories and how to symlink `.agents/skills/` are documented on the [installers page](comparison:agent-skill-packs-and-installers). This table only records what *each vendor* documents for its own pack.
 
-Well-known discovery appears where the vendor published it: Stripe at `https://docs.stripe.com/.well-known/skills/index.json` (11 skills on 17 November 2026) and Mastra at `https://mastra.ai/.well-known/skills/`. [Discover a site's agent interfaces](skill:discover-agent-interfaces) is the general probe for those files.
+Well-known discovery appears where the vendor published it: Stripe at `https://docs.stripe.com/.well-known/skills/index.json` (11 skills on 17 and 29 November 2026) and Mastra at `https://mastra.ai/.well-known/skills/`. [Discover a site's agent interfaces](skill:discover-agent-interfaces) is the general probe for those files.
 
 ## Adobe, added 28 November 2026
 
 [Adobe’s pack](entry:adobe-skills) is a monorepo of 19 marketplace plugins, several of which register hosted MCP servers that need Adobe sign-in. `npx skills` and `gh upskill` copy skills only, without MCP servers or hooks, so a destructive-tool approval hook the README describes for `adobe-for-developers` does not travel with them. Treat the pack as third-party code: pin to a commit, read `SKILL.md` and plugin hooks in a throwaway clone, and use a least-privilege Adobe role. See [Install and vet a vendor skill pack](guide:install-and-vet-a-vendor-skill-pack).
+
+## Re-check on 29 November 2026
+
+All eleven original packs were re-read against their official README, docs pages and GitHub repository metadata on 29 November 2026. Install commands, skill counts and the approval, credential and test-mode statements still match the cells above, with three changes: AWS now ships seven plugins in its marketplace manifest (the cell said five), Mastra’s README adds a `gh skill install` route, and the `mastra` skill’s index description says it reports verified bugs and documentation defects to the Mastra team through a feedback endpoint (treat that as outbound data and read the skill before enabling it).
+
+| Pack | Licence (GitHub API) | Last push (Europe/Stockholm) | Skill count in official sources |
+|---|---|---|---|
+| [AWS](entry:aws-skills) | Apache-2.0 | 2026-11-28 | No total published |
+| [Microsoft](entry:microsoft-skills) | MIT | 2026-11-27 | README says 175 (Skill Explorer, “175 skills across language plugins”) and 174 (“174 Skills”). Count column sums to 146; skill tables list 145 rows (Core is headed “11 skills” but lists 10; .NET and Java headings say 29 and 26, tables list 28 and 25) |
+| [Stripe](entry:stripe-skills) | MIT (`stripe/ai`) | 2026-11-25 | 11 in the well-known index |
+| [Playwright](entry:playwright-skills) | Apache-2.0 (`microsoft/playwright-cli`) | 2026-11-24 | 1 installed skill |
+| [PlanetScale](entry:planetscale-skills) | MIT | 2026-11-25 | 15 listed |
+| [Notion](entry:notion-skills) | MIT | 2026-09-23 | 2 listed |
+| [PostHog](entry:posthog-skills) | MIT | 2026-11-28 | No total; GitHub repo description says “under construction” (not the README) |
+| [Firecrawl](entry:firecrawl-skills) | ISC | 2026-11-11 | No total published |
+| [ElevenLabs](entry:elevenlabs-skills) | MIT | 2026-11-26 | 12 listed |
+| [CrewAI](entry:crewai-skills) | MIT | 2026-10-06 | 10 listed |
+| [Mastra](entry:mastra-skills) | Apache-2.0 (LICENSE file and README; the GitHub API reports no SPDX match) | 2026-11-26 | 2 in the well-known index |
+
+“Last push” is the repository’s most recent push to any branch, not a release date. Notion’s and CrewAI’s last pushes are more than seven weeks old, which is not a sign of abandonment on its own but is worth knowing before you depend on either. Licences apply to the repository; a bundled MCP server, CLI or hosted service has its own terms.
 
 ## Approvals, credentials and what “not documented” means
 
@@ -193,7 +249,7 @@ Well-known discovery appears where the vendor published it: Stripe at `https://d
 
 Several packs reach a live account through something *other* than the markdown files: [AWS MCP](entry:aws-mcp-servers) under your IAM credentials, [Stripe MCP](entry:stripe-mcp) for live account data (the official index includes a `stripe-pay` skill described as helping send funds), Playwright’s local CLI driving a browser, ElevenLabs and Firecrawl API keys in the environment, CrewAI AMP deploy skills, Notion’s `ntn` CLI. For those, use the vendor’s IAM, OAuth or key docs, and the MCP guides above, rather than assuming the skill pack itself enforces a gate.
 
-Microsoft’s catalog is large (Azure SDK and Foundry). Its README also says the repository is a work in progress and warns against loading every skill at once. The published “174” / “175” totals in that README do not agree with each other; do not cache a single figure.
+Microsoft’s catalog is large (Azure SDK and Foundry). Its README also says the repository is a work in progress and warns against loading every skill at once. The “174” / “175” totals in that README do not agree with each other or with its per-language tables (see the table above); do not cache a single figure.
 
 ## What this page does not claim
 
