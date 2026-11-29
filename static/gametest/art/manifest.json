@@ -15887,6 +15887,11 @@
             655
           ]
         }
+      },
+      "polish_2026_11_29": {
+        "builder": "art/tools/build_remake64_polish_buildings.py (wraps build_remake64_buildings.py)",
+        "changed": "pixels only: lime-plaster walls (plaster ramp) with cool eave shadows, timbers in the dirt ramp, true reds/violets -> accent_0/accent_1, roofs redrawn: thatch (barn, barn_v, coop, shed, herb_shed, hut), slate (smithy, tannery, house_large), clay shingles (house_small, house_01, house_01_5x5, weaver), wood shingles (carpenter); keep masonry recoloured to sandstone (no red bricks)",
+        "unchanged": "paths, keys, canvas sizes, origins, base_y, footprints, doors, blocked_edges, roof_fade_trigger"
       }
     },
     "art/objects/remake_props_map.json": {
@@ -18385,7 +18390,7 @@
         "export_scale": 2,
         "palette": "art/palette/master64.hex"
       },
-      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (4.0 px) per frame, so it never slides."
+      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (3.9 px) per frame, so it never slides."
     }
   },
   "atlasPages": [

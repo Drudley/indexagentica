@@ -166,5 +166,5 @@
     "export_scale": 2,
     "palette": "art/palette/master64.hex"
   },
-  "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (4.0 px) per frame, so it never slides."
+  "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (3.9 px) per frame, so it never slides."
 }
