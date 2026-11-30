@@ -1,0 +1,38 @@
+{
+  "id": "agent-skill-lint",
+  "name": "agent-skill-lint",
+  "category": "tools",
+  "summary": "MIT Python linter for Agent Skills folders: SKILL.md spec checks, broken references, secret scans and size budgets, with text, JSON or SARIF output for CI.",
+  "url": "https://github.com/purkat0301-sys/agent-skill-lint",
+  "repo": "https://github.com/purkat0301-sys/agent-skill-lint",
+  "docs": "https://github.com/purkat0301-sys/agent-skill-lint",
+  "tags": [
+    "skills",
+    "linter",
+    "sarif",
+    "secrets",
+    "offline"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "related": [
+    "skillvet",
+    "agent-skills-spec"
+  ],
+  "description": "Repository purkat0301-sys/agent-skill-lint (MIT, LICENSE file present, not archived, created 2026-11-28, last pushed 2026-11-30T05:11:43Z = 2026-11-30 06:11:43 Europe/Stockholm). Official README: a focused linter for Agent Skills folders so you can see why a skill will not load, will not trigger, or leaks a secret. Documented checks include SKILL.md frontmatter spec (name format and name=folder, description present and under 1024 characters, compatibility/metadata/allowed-tools, unknown fields), a trigger warning when the description never says when to use the skill, broken relative links and scripts/references/assets paths, a secret scan across the skill folder, size budgets, and duplicate names. Output is text, JSON or SARIF. `--fix` applies “safe mechanical fixes” (name normalization, BOM, CRLF, trailing spaces); `--init` scaffolds a valid skill. Official README: pure Python, works offline, one runtime dependency (PyYAML; plus tomli on Python 3.10). Documented install is `pip install git+https://github.com/purkat0301-sys/agent-skill-lint`. A pre-commit hook and a GitHub Action (`purkat0301-sys/agent-skill-lint@main`) are documented; the README says there are no release tags yet and the hook should pin a commit on main. Those pip, pre-commit, Action and `--fix` steps were not run. Distinct from SkillVet (a Node/TypeScript trust-score security scanner in a separate repository).",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Python CLI (works offline). Documented `pip install git+https://github.com/purkat0301-sys/agent-skill-lint`, pre-commit hook, GitHub Action and `--fix` were not run. No release tags yet (pin a commit for the hook)."
+  },
+  "sources": [
+    "https://github.com/purkat0301-sys/agent-skill-lint",
+    "https://raw.githubusercontent.com/purkat0301-sys/agent-skill-lint/main/README.md",
+    "https://raw.githubusercontent.com/purkat0301-sys/agent-skill-lint/main/LICENSE",
+    "https://api.github.com/repos/purkat0301-sys/agent-skill-lint"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}

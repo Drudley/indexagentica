@@ -1,0 +1,40 @@
+{
+  "id": "poptin-mcp",
+  "name": "Poptin MCP",
+  "category": "mcp-servers",
+  "summary": "Official hosted Poptin MCP server (Streamable HTTP, OAuth) so an agent can analyze popups and forms, prepare email campaigns and build segments in one authorized account.",
+  "url": "https://www.poptin.com/mcp/",
+  "repo": "https://github.com/Poptin-LTD/Poptin-MCP",
+  "docs": "https://developers.poptin.com/docs/mcp",
+  "tags": [
+    "mcp",
+    "streamable-http",
+    "oauth",
+    "email-marketing",
+    "popups"
+  ],
+  "license": "MIT",
+  "pricing": "paid",
+  "maintainer": "Poptin",
+  "status": "active",
+  "description": "Official repository Poptin-LTD/Poptin-MCP (MIT, not archived, created 2026-11-12, last pushed 2026-11-25T09:20:30Z = 2026-11-25 10:20:30 Europe/Stockholm). Official README: “Poptin MCP is the official connection between your AI agent and your Poptin account”; Poptin hosts the server; sign in with OAuth, choose an account, and start. Documented capabilities include preparing and sending email campaigns (send or schedule after confirmation), analyzing email/popup/form performance, building audience segments, and managing existing popups and forms. Official wording: each connection belongs to one authorized account or subaccount; “Poptin API keys cannot authenticate this MCP server; complete sign-in in the browser rather than pasting credentials into chat.” Actions depend on account permissions and enabled features. The public repository contains integration files and documentation; “the hosted implementation is maintained by Poptin.” The MIT license applies to that public repository; the hosted service is otherwise proprietary. A Poptin account and plan are separate; no account was created and nothing was spent. Official server URL: https://mcp.popt.in/mcp (Streamable HTTP, OAuth). Probe 2026-11-30 (unauthenticated, no sign-in, no tool calls): GET returned HTTP 405; POST initialize returned HTTP 401 {\"error\":\"invalid_token\",\"error_description\":\"A valid Poptin MCP OAuth access token is required.\"} with WWW-Authenticate Bearer realm=\"mcp\", resource_metadata=\"https://mcp.popt.in/.well-known/oauth-protected-resource/mcp\". That metadata document (HTTP 200) lists resource https://mcp.popt.in/mcp, authorization_servers https://app.popt.in/mcp-oauth, and scope mcp:use.",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.popt.in/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with Poptin OAuth (API keys cannot authenticate). Probe 2026-11-30: GET 405; initialize 401 with resource_metadata https://mcp.popt.in/.well-known/oauth-protected-resource/mcp. No sign-in or spend."
+  },
+  "sources": [
+    "https://www.poptin.com/mcp/",
+    "https://developers.poptin.com/docs/mcp",
+    "https://developers.poptin.com/docs/mcp.md",
+    "https://github.com/Poptin-LTD/Poptin-MCP",
+    "https://raw.githubusercontent.com/Poptin-LTD/Poptin-MCP/main/README.md",
+    "https://raw.githubusercontent.com/Poptin-LTD/Poptin-MCP/main/LICENSE",
+    "https://api.github.com/repos/Poptin-LTD/Poptin-MCP",
+    "https://mcp.popt.in/.well-known/oauth-protected-resource/mcp"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}

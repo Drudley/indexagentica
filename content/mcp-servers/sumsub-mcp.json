@@ -1,0 +1,39 @@
+{
+  "id": "sumsub-mcp",
+  "name": "Sumsub MCP Server",
+  "category": "mcp-servers",
+  "summary": "Official Sumsub MCP server (OAuth) so agents can run KYC, compliance and monitoring tools on a Sumsub account, with a separate Sandbox URL that official docs limit to test data.",
+  "url": "https://docs.sumsub.com/docs/mcp-server",
+  "docs": "https://docs.sumsub.com/docs/mcp-server",
+  "tags": [
+    "mcp",
+    "streamable-http",
+    "oauth",
+    "kyc",
+    "identity",
+    "people-data",
+    "sandbox"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "maintainer": "Sumsub",
+  "status": "active",
+  "description": "Official Sumsub MCP documentation (https://docs.sumsub.com/docs/mcp-server and the markdown twin .md, both HTTP 200, fetched 2026-11-30): connect an MCP-compatible agent to a Sumsub account so it can perform operations allowed by the user’s existing role, including onboarding, compliance operations, transaction monitoring and configuration discovery. People-data disclosure: in Production the tools can create applicants, fetch applicant data and timelines, issue verification links, and list monitored transactions — that is live applicant/KYC data. A Sumsub account is required, and the role must have the “Use MCP server” permission. Official Production base URL: https://api.sumsub.com/mcp/. Official Sandbox base URL: https://api.sumsub.com/mcp/sandbox/. Official “Test in Sandbox” wording: the Sandbox server “provides the same tools as the Production MCP server but works only with your Sandbox data: the system does not perform real checks, and no billing is generated.” Sandbox and Production connections “are authorized separately. An agent connected to Sandbox has no access to your Production data, and vice versa.” When you authorize an agent in Sandbox, the consent screen shows the banner “You're connecting to Sandbox. The app will only get access to Sandbox data.” Official changelog (November 2026): the Sandbox MCP server is available at that Sandbox URL and needs no separate manual activation. Cursor is documented with `npx mcp-remote` against the server URL; that command was not run. Official docs also describe a built-in feedback tool that sends capability suggestions to the Sumsub team; it was not called (the server was not authorized). Probe 2026-11-30 (unauthenticated, no sign-in, no tool calls): GET and POST initialize on both https://api.sumsub.com/mcp/ and https://api.sumsub.com/mcp/sandbox/ returned HTTP 401 {\"error\":true,\"status\":401,\"message\":\"Authentication required\"}, with WWW-Authenticate resource_metadata for https://api.sumsub.com/.well-known/oauth-protected-resource/mcp and …/mcp/sandbox respectively. Sandbox metadata (HTTP 200) lists authorization_servers https://oidc-sandbox.sumsub.com and scope mcp. No account was used and nothing was spent. The hosted service is proprietary.",
+  "agent_access": {
+    "llms_txt": "https://docs.sumsub.com/llms.txt",
+    "mcp_endpoint": "https://api.sumsub.com/mcp/",
+    "auth": "oauth",
+    "notes": "OAuth. Production https://api.sumsub.com/mcp/; Sandbox https://api.sumsub.com/mcp/sandbox/ (test data only; official docs: no real checks and no billing; no Production data access). Probe 2026-11-30: GET and initialize 401 on both, with OAuth resource_metadata. No sign-in. Production tools can touch live applicant/KYC data."
+  },
+  "sources": [
+    "https://docs.sumsub.com/docs/mcp-server",
+    "https://docs.sumsub.com/docs/mcp-server.md",
+    "https://docs.sumsub.com/changelog/november-2026",
+    "https://docs.sumsub.com/llms.txt",
+    "https://api.sumsub.com/.well-known/oauth-protected-resource/mcp/sandbox"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}

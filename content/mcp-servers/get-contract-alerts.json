@@ -1,0 +1,38 @@
+{
+  "id": "get-contract-alerts",
+  "name": "Get Contract Alerts",
+  "category": "mcp-servers",
+  "summary": "Hosted Streamable HTTP MCP server to search UK, European and US public tenders without a sign-in, plus optional weekday email alerts after a no-card trial.",
+  "url": "https://getcontractalerts.com/",
+  "docs": "https://getcontractalerts.com/ai-assistants",
+  "tags": [
+    "mcp",
+    "streamable-http",
+    "procurement",
+    "tenders",
+    "government-contracts"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "maintainer": "Get Contract Alerts (sole trader, Poland)",
+  "status": "active",
+  "description": "Vendor-affiliated GitHub issue #65 was independently checked on official Get Contract Alerts pages (the issue text was not used as a source). Official llms.txt: a remote Streamable HTTP MCP server at https://getcontractalerts.com/mcp with “no sign-in” for search; “Tool start_tender_alerts requests alerts for the user's own email after they agree; they confirm by email before anything else is sent.” Official price: “$5 / €5 / £5 per month after a 7-day free trial; no card needed to start; cancel any time,” with email and Slack alerts plus tender search included. Terms of service (last updated 25 November 2026, HTTP 200): the service is for businesses, not personal use; Get Contract Alerts is the trading name of a sole trader registered in Poland; it reads public-sector notices (including Contracts Finder, Find a Tender and TED), uses an AI model to judge fit, and emails matches, usually Monday to Friday; “AI can make mistakes and source notices can change. Always read the official notice and documents before deciding to bid.” Subscriptions renew until cancelled; payments are handled by Stripe, with Link as merchant of record. Official coverage page: US federal solicitations from SAM.gov and public state/local bid sources, plus UK and European sources including TED and national portals; “Coverage reviewed 23 November 2026.” Probe 2026-11-30 (unauthenticated, no tool calls except initialize and tools/list; no signup): GET /mcp returned HTTP 405; POST initialize returned HTTP 200 (serverInfo name “get-contract-alerts”, title “Get Contract Alerts”, version 1.1.0); tools/list returned six tools (search_tenders, find_matching_tenders, get_tender_details, get_market_coverage, start_tender_alerts, list_supported_countries). start_tender_alerts was not called. The hosted service is proprietary (no public server repository was documented).",
+  "agent_access": {
+    "llms_txt": "https://getcontractalerts.com/llms.txt",
+    "mcp_endpoint": "https://getcontractalerts.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP. Official docs: tender search needs no Get Contract Alerts account. Probe 2026-11-30: GET 405, initialize 200, tools/list 6 tools. start_tender_alerts was not called (it requests weekday email alerts after the user agrees and confirms by email). No signup or spend."
+  },
+  "sources": [
+    "https://getcontractalerts.com/",
+    "https://getcontractalerts.com/ai-assistants",
+    "https://getcontractalerts.com/coverage",
+    "https://getcontractalerts.com/llms.txt",
+    "https://getcontractalerts.com/terms",
+    "https://getcontractalerts.com/privacy"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "github-copilot-evals",
+  "name": "GitHub Copilot Evals",
+  "category": "evals-observability",
+  "summary": "Public-preview GitHub Copilot Evals: create, run and compare repeatable tests for Copilot skills, custom agents and MCP tools, using a local Vally runner.",
+  "url": "https://github.github.io/evals/",
+  "repo": "https://github.com/github/evals",
+  "docs": "https://github.github.io/evals/",
+  "tags": [
+    "evals",
+    "github-copilot",
+    "preview",
+    "mcp",
+    "skills"
+  ],
+  "license": "LicenseRef-GitHub-Limited-Use-Source-License",
+  "pricing": "paid",
+  "maintainer": "GitHub",
+  "related": [
+    "github-copilot-cli",
+    "github-copilot-cloud-agent"
+  ],
+  "status": "beta",
+  "description": "Official GitHub changelog (17 November 2026) and repository github/evals (not archived, created 2026-10-27, last pushed 2026-11-29T17:59:41Z = 2026-11-29 18:59:41 Europe/Stockholm). Official README title: “GitHub Copilot Evals (Preview).” Public preview for GitHub Copilot Individual, Business and Enterprise plans. Official changelog: create an eval for a skill, custom agent or MCP tool; run it and see which checks passed and failed; “You approve each run before it starts”; compare runs before and after a customization. “GitHub Copilot Evals uses Vally, an extensible local eval tool, as its evaluation engine” (Vally docs at https://microsoft.github.io/vally/, HTTP 200; the changelog’s aka.ms short links were not used as sources). Official install routes: Visual Studio Marketplace extension GitHub.copilot-evals; Copilot CLI `copilot plugin marketplace add github/evals` then `copilot plugin install eval@github-copilot-evals`; in the GitHub Copilot app, add the github/evals marketplace and install the plugin. Official README: `/eval` commands and the Evals Canvas currently require Copilot CLI experimental mode (`/settings experimental on`). The plugin includes six skills (create, review, improve, run, compare, setup), an Evals Canvas, and a bundled local stdio MCP server `copilot-evals` (15 tools). Official “Runs and costs”: each eval run or grader test asks you to review execution effects and token/credit costs before running; setup scripts, tools, custom graders and AI judges can execute code and incur charges under your normal local permissions; “A passing check doesn't guarantee the AI will get it right every time.” Saved results are written to `.copilot/evals/results` in the project. Runner minimums include Node.js 24.0.0 (CLI Plugin) / 22.15.0 (VS Code) and `@microsoft/vally-cli` 0.21.0. Those installs were not run and no eval was executed. License: the repository LICENSE is the “GitHub Limited Use Source License” Version 1.0 (Copyright 2026 GitHub, Inc.). It is source-available, “not an open-source license approved by the Open Source Initiative”; use is limited to Authorized Tooling and commercial exploitation is forbidden. GitHub’s license API reports SPDX NOASSERTION. A Copilot plan is required; no account was used in this check.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Needs a GitHub Copilot plan and sign-in. Documented installs (VS Marketplace GitHub.copilot-evals; Copilot CLI plugin github/evals; Copilot app marketplace) were not run. Bundled MCP server is local stdio (copilot-evals), not a public URL. Official docs: approve each run; runs can execute code and use Copilot credits. Public preview."
+  },
+  "sources": [
+    "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/",
+    "https://github.github.io/evals/",
+    "https://github.com/github/evals",
+    "https://raw.githubusercontent.com/github/evals/main/README.md",
+    "https://raw.githubusercontent.com/github/evals/main/LICENSE",
+    "https://api.github.com/repos/github/evals",
+    "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-evals",
+    "https://microsoft.github.io/vally/"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}

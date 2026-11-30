@@ -1,0 +1,39 @@
+{
+  "id": "skillvet",
+  "name": "SkillVet",
+  "category": "tools",
+  "summary": "MIT pre-install scanner and spec linter for SKILL.md agent skills: injection and supply-chain checks, broken references and token budgets, offline with no cloud uploads.",
+  "url": "https://github.com/md1qamar/skillvet",
+  "repo": "https://github.com/md1qamar/skillvet",
+  "docs": "https://github.com/md1qamar/skillvet",
+  "tags": [
+    "skills",
+    "security",
+    "linter",
+    "sarif",
+    "offline"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "related": [
+    "agent-skill-lint",
+    "agent-skills-spec",
+    "agent-skills-eval"
+  ],
+  "description": "Repository md1qamar/skillvet (MIT, LICENSE file present, not archived, created 2026-11-25, last pushed 2026-11-30T05:41:56Z = 2026-11-30 06:41:56 Europe/Stockholm). Official README: a pre-install security scanner, broken-reference auditor, token-budget profiler and cross-agent spec linter for SKILL.md agent skills. “Zero runtime dependencies. Zero cloud uploads. Works offline” across Antigravity, Claude Code, Cursor and Codex skill bundles. It assigns a deterministic 0–100 Trust Score and a PASS / WARN / FAIL verdict. Documented check categories include prompt injection and stealth directives, invisible Unicode, remote pipe-to-shell and encoded shell payloads, credential-store access, wildcard permission grants, dynamic eval, frontmatter/spec compliance, path traversal and broken local references, and context-token bloat. Documented use: a GitHub Action (`md1qamar/skillvet@v0.2.0`) with optional SARIF upload, and a CLI built from a local `git clone` then `npm install` and `npm run build` (`node dist/cli.js`). The repository also ships its own SKILL.md so an agent can run SkillVet before trusting third-party skills. Those clone, npm, Action and skill-install steps were not run.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI and GitHub Action; official README: no cloud uploads, works offline. Documented git clone, npm install/build, Action and SKILL.md install were not run."
+  },
+  "sources": [
+    "https://github.com/md1qamar/skillvet",
+    "https://raw.githubusercontent.com/md1qamar/skillvet/main/README.md",
+    "https://raw.githubusercontent.com/md1qamar/skillvet/main/LICENSE",
+    "https://api.github.com/repos/md1qamar/skillvet"
+  ],
+  "added": "2026-11-30",
+  "updated": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "agentica-curator"
+}
