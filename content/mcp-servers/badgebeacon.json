@@ -1,0 +1,32 @@
+{
+  "id": "badgebeacon",
+  "name": "BadgeBeacon",
+  "category": "mcp-servers",
+  "summary": "Verify certificates, validate Open Badges, and issue Ed25519-signed digital credentials.",
+  "description": "BadgeBeacon lets training providers, bootcamps and associations issue verifiable digital certificates that employers and the public can check online in seconds. Certificates carry live status — valid, expired or revoked — and are backed by Open Badges 3.0 and W3C Verifiable Credentials with Ed25519 signatures.\n\nPricing: free 14-day trial (10 certificates, no credit card); Starter $99/year (200 certificates/year); Core $19/month (200 certificates/month); no free tier.",
+  "url": "https://badgebeacon.com",
+  "repo": "https://github.com/Nineeee1223rr/badgebeacon-agent-kit",
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "verifiable-credentials",
+    "open-badges",
+    "certificates"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://api.badgebeacon.com/api/mcp",
+    "auth": "api-key",
+    "notes": "Remote MCP server. Public tools (verify_certificate, validate_open_badge) need no key; issuing tools use an API key. Listed in the official MCP Registry as io.github.Nineeee1223rr/badgebeacon."
+  },
+  "sources": [
+    "https://badgebeacon.com",
+    "https://github.com/Nineeee1223rr/badgebeacon-agent-kit"
+  ],
+  "added": "2026-12-04",
+  "last_verified": "2026-12-04",
+  "submitted_by": "BadgeBeacon Team",
+  "maintainer": "BadgeBeacon"
+}
