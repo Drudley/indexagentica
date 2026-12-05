@@ -1,0 +1,41 @@
+{
+  "id": "humanshot-geo-probe",
+  "name": "HumanShot GEO Probe",
+  "category": "apis",
+  "summary": "Pay-per-call x402 API that submits a question to the ChatGPT website from South Korea, Japan or the US and returns the answer and sources; unpaid 402 shows 0.06 USDC on Solana.",
+  "url": "https://humanshot.dev/en/",
+  "docs": "https://humanshot.dev/llms-full.txt",
+  "tags": [
+    "x402",
+    "api",
+    "geo",
+    "regional-search",
+    "chatgpt",
+    "usdc",
+    "solana",
+    "skills"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "HumanShot",
+  "description": "HumanShot's llms.txt: “GEO Probe helps GEO teams compare what ChatGPT surfaces across regions. It submits questions to the ChatGPT website in a browser in South Korea, Japan, or the United States and returns the answers, available sources, and session information.” It also notes that the OpenAI API can return different answers and sources for the same question. Endpoint: POST https://humanshot.dev/v1/chat (body: prompt, region KR/JP/US, optional sessionId and timeoutSeconds). Discovery published by the vendor: llms.txt, llms-full.txt, openapi.json, /.well-known/x402, /.well-known/x402.json, /.well-known/api-catalog, /.well-known/ai-catalog.json, an agent skill at /skills/humanshot-geo-probe/SKILL.md (npx skills add https://humanshot.dev), /v1/regions and /health. Probe 2026-12-05 (no payment made): an unpaid request to /v1/chat returned HTTP 402 with a Payment-Required header and JSON body: x402Version 2, scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, amount 60000 of mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (USDC, 6 decimals = 0.06 USDC), maxTimeoutSeconds 60, with a feePayer in extra. Disclosures: (1) The product automates the ChatGPT website in a browser rather than calling OpenAI's API; whether that is permitted under OpenAI's terms was not assessed, and answers depend on a third-party site that can change. (2) Prompts you send are run on the vendor's infrastructure and under their account/session handling; do not send confidential text. (3) Payment is real USDC on Solana mainnet per search; no payment was sent here. (4) Operator identity is not stated in the pages checked and https://humanshot.dev/terms and /privacy returned HTTP 404, so no terms or privacy policy could be cited. No account created; no spend.",
+  "agent_access": {
+    "llms_txt": "https://humanshot.dev/llms.txt",
+    "openapi": "https://humanshot.dev/openapi.json",
+    "auth": "other",
+    "notes": "x402 on Solana (USDC). Probe 2026-12-05: unpaid POST /v1/chat 402, x402 v2 exact, 60000 base units (0.06 USDC). Runs searches in a ChatGPT website browser session per region (KR/JP/US). /terms and /privacy 404. No payment sent."
+  },
+  "sources": [
+    "https://humanshot.dev/en/",
+    "https://humanshot.dev/llms.txt",
+    "https://humanshot.dev/llms-full.txt",
+    "https://humanshot.dev/openapi.json",
+    "https://humanshot.dev/.well-known/x402",
+    "https://humanshot.dev/.well-known/x402.json"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

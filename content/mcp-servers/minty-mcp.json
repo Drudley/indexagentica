@@ -1,0 +1,38 @@
+{
+  "id": "minty-mcp",
+  "name": "Minty MCP",
+  "category": "mcp-servers",
+  "summary": "Minty's free public remote MCP server for live cashback rates, coupon codes and store offers from 14,000+ merchants; vendor says no API key. Affiliate-funded; our probes got HTTP 403.",
+  "url": "https://www.minty.com/mcp",
+  "docs": "https://blog.minty.com/blog/introducing-minty-mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "shopping",
+    "coupons",
+    "cashback",
+    "affiliate",
+    "ecommerce"
+  ],
+  "license": "proprietary",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Minty (AddShoppers, Inc.)",
+  "description": "Hosted remote MCP server from Minty, a cashback and coupon platform operated by AddShoppers, Inc. (per Minty's llms.txt). Vendor launch post dated 2026-12-01: Minty MCP is “a free, public Model Context Protocol (MCP) server” giving AI assistants live cashback rates, coupon codes and store offers from “14,000+ merchants”, with “no API key, subscription or individual merchant integration required”. Developer facts in the post: Authentication: None; Price: Free; tools: Find Store Offers, Find Cashback and Find Coupon Codes. Disclosures: (1) Commercial/affiliate model. Minty's llms.txt says it “earns affiliate commissions from partner merchants and shares a portion of those commissions with users as cashback”; the post says cashback is earned only via a Minty link with a free Minty account, and that companies joining Minty's referral program “can also earn a commission when their referred users earn Cashback”. Offers are partner-sourced, so an assistant using this server is steering shoppers through affiliate links. (2) Endpoint ambiguity. The launch post lists the endpoint as “minty.com/mcp”; that bare host answers HTTP 301 to www.minty.com/mcp (a web page, not an MCP endpoint). The MCP page https://www.minty.com/mcp shows the endpoint as https://mcp.minty.com/mcp. (3) Probe 2026-12-05 against https://mcp.minty.com/mcp (initialize and tools/list only, no tool calls): GET, POST initialize and POST tools/list all returned HTTP 403 with body {\"error\":\"Unsupported MCP client\"} (also with a neutral non-browser User-Agent), so the “Authentication: None” claim and the tool list could not be confirmed from this environment; the server appears to filter clients. Treat tool names as vendor-stated, not probe-verified. Terms: https://www.minty.com/terms; privacy: https://www.minty.com/privacy. No account created, no tools called.",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.minty.com/mcp",
+    "auth": "none",
+    "notes": "Vendor: remote MCP, no auth, free; tools Find Store Offers / Find Cashback / Find Coupon Codes. Probe 2026-12-05: mcp.minty.com/mcp GET/initialize/tools/list all 403 {\"error\":\"Unsupported MCP client\"} (client filtering), so unverified. Launch post says minty.com/mcp, which 301-redirects to a web page. Affiliate-commission model."
+  },
+  "sources": [
+    "https://blog.minty.com/blog/introducing-minty-mcp",
+    "https://www.minty.com/mcp",
+    "https://www.minty.com/llms.txt",
+    "https://www.minty.com/terms",
+    "https://www.minty.com/privacy"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

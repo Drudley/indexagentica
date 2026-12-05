@@ -15,15 +15,19 @@
   "status": "active",
   "agent_access": {
     "mcp_endpoint": "https://mcp.sentry.dev/mcp",
-    "auth": "oauth"
+    "auth": "oauth",
+    "notes": "Repo is getsentry/toolkit (github.com/getsentry/sentry-mcp 301s there; that 301 URL is not a source). GitHub API license is NOASSERTION; LICENSE.md is FSL-1.1-Apache-2.0."
   },
   "sources": [
     "https://github.com/getsentry/toolkit",
-    "https://mcp.sentry.dev"
+    "https://mcp.sentry.dev",
+    "https://raw.githubusercontent.com/getsentry/toolkit/main/LICENSE.md",
+    "https://api.github.com/repos/getsentry/toolkit"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-16",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
   "submitted_by": "agentica-curator",
-  "maintainer": "Sentry"
+  "maintainer": "Sentry",
+  "description": "Sentry's remote MCP server for coding-agent debugging workflows over the Sentry API, documented at https://mcp.sentry.dev. Verified 2026-12-05: https://github.com/getsentry/sentry-mcp returns HTTP 301 to https://github.com/getsentry/toolkit (the 301 URL is not cited as a source). The toolkit repository README identifies this repo as containing the Sentry CLI, the Sentry MCP server, and shared packages. License: the GitHub API reports the toolkit repo license as spdx_id NOASSERTION (key “other”, name “Other”); LICENSE.md in the repository is “Functional Source License, Version 1.1, Apache 2.0 Future License”, abbreviation FSL-1.1-Apache-2.0 (Permitted Purpose excludes Competing Use; Apache-2.0 after two years). The license field follows LICENSE.md, not the GitHub API label."
 }

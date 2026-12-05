@@ -1,0 +1,38 @@
+{
+  "id": "atlas-cloud",
+  "name": "Atlas Cloud",
+  "category": "apis",
+  "summary": "Pay-as-you-go unified AI API with 600+ LLM, image, video, audio and 3D models behind one key and OpenAI/Anthropic/Gemini-compatible formats; official MCP server, skills and CLI.",
+  "url": "https://www.atlascloud.ai/",
+  "docs": "https://www.atlascloud.ai/docs/llms.txt",
+  "tags": [
+    "inference-api",
+    "openai-compatible",
+    "llm",
+    "video-generation",
+    "image-generation",
+    "mcp",
+    "skills",
+    "gateway"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "Atlas Cloud",
+  "description": "Atlas Cloud's llms.txt: “a unified AI API platform for developers” whose catalog lists 600+ models from ByteDance, Google, OpenAI, Anthropic, Alibaba, Kuaishou, DeepSeek, MiniMax and others; one API key and one prepaid balance. Base URL https://api.atlascloud.ai; auth Authorization: Bearer $ATLASCLOUD_API_KEY. LLMs accept OpenAI Chat Completions, Completions, Responses, Images, Anthropic Messages (/v1/messages) and Google Gemini formats; media jobs are asynchronous (submit, then poll a prediction id or use a webhook). Billing (llms.txt): pay-as-you-go from a prepaid balance with a $25 minimum top-up; prices are per token, image, second of video or character of audio and listed on the pricing page. Agent integrations named by the vendor: an MCP server (`npx -y atlascloud-mcp`, npm package atlascloud-mcp; it validates parameters against each model's schema before submitting), skills (`npx skills add AtlasCloudAI/atlas-cloud-skills`) and a CLI (`brew install AtlasCloudAI/tap/atlascloud`). The llms.txt tells agents to read the key from ATLASCLOUD_API_KEY, never ask users to paste it in chat, not run a paid generation just to test a connection, and use GET /public/v1/balance as a read-only key check; every docs page is available as Markdown by appending .md. Disclosures: (1) Paid, prepaid-balance service: image, video and 3D generation calls spend real money and require an account and top-up. (2) Resale/gateway: model availability, rates and data handling depend on Atlas Cloud and the upstream providers; the vendor's model descriptions may mention other platforms' prices that do not apply. (3) MCP and skills install via npx and brew were not run here. (4) Terms/privacy URLs were not located (https://www.atlascloud.ai/terms returned HTTP 404), so none are cited. Verified 2026-12-05: llms.txt, docs/mcp-server.md and pricing/models returned HTTP 200. No account created; no spend.",
+  "agent_access": {
+    "llms_txt": "https://www.atlascloud.ai/llms.txt",
+    "auth": "api-key",
+    "notes": "Bearer API key (ATLASCLOUD_API_KEY); prepaid balance, $25 minimum top-up. OpenAI-, Anthropic- and Gemini-style endpoints at api.atlascloud.ai; async media jobs. Official MCP (npx atlascloud-mcp), skills and CLI named in llms.txt, not run. Terms/privacy page not found. No key created, no spend."
+  },
+  "sources": [
+    "https://www.atlascloud.ai/",
+    "https://www.atlascloud.ai/llms.txt",
+    "https://www.atlascloud.ai/docs/mcp-server.md",
+    "https://www.atlascloud.ai/pricing/models"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

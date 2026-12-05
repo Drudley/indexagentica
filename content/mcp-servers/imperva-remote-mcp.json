@@ -1,0 +1,33 @@
+{
+  "id": "imperva-remote-mcp",
+  "name": "Imperva Remote MCP Server (Thales)",
+  "category": "mcp-servers",
+  "summary": "Thales Imperva's hosted, read-only Beta MCP server (mcp.imperva.com/mcp) for attack analytics, Cloud WAF config, docs search and usage; API ID and key auth, OAuth planned.",
+  "url": "https://www.imperva.com/blog/a-new-way-to-work-with-imperva/",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "security",
+    "waf",
+    "attack-analytics",
+    "beta",
+    "api-key"
+  ],
+  "license": "proprietary",
+  "pricing": "unknown",
+  "status": "beta",
+  "maintainer": "Thales Imperva",
+  "description": "Remote MCP server from Imperva (Thales), announced in a vendor blog post dated 2026-12-03. Per the post: “Six read-only toolsets behind one endpoint, mcp.imperva.com/mcp. The server is fully hosted by Imperva”. Toolsets named: Attack Analytics (incidents, attack trends, top attackers), Cloud WAF Configuration (policies and rules per site, coverage gaps), Documentation Search (Imperva's public documentation) and Management (purchased vs used licensed resources, billing periods, sub-accounts); the post says six toolsets in total and names these four. Auth and scope: “In Beta, you authenticate with an API ID and API Key tied to your existing Imperva role”, requests run under that role, and “every call is read-only during the Beta”; OAuth sign-in is “planned as the standard way to authenticate”, more toolsets from H1 2027 and write actions (“approved actions”, with human review) are stated roadmap items for Q1 2027. Data handling per the post: the server is a gateway with no LLM of its own; “Imperva never sees your prompts or chat history; only structured tool calls reach the server”. Disclosures: (1) Beta; roadmap dates are vendor statements. (2) Requires an existing Imperva account and API credentials; pricing/entitlement for the MCP server is not stated (the post points to account teams). (3) Returned results include security telemetry such as attacker IPs and site configuration, which then flow to the user's chosen AI provider. Probe 2026-12-05 (no credentials, no tool calls): GET and POST initialize to https://mcp.imperva.com/mcp returned HTTP 403 with {\"errMsg\":\"Failed to authorize request\",\"errCode\":0} and Imperva anti-bot cookies (Set-Cookie visid_incap_…), so the unauthenticated rejection is 403 rather than 401 and tools/list could not be checked. No account created.",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.imperva.com/mcp",
+    "auth": "api-key",
+    "notes": "Beta: API ID + API Key tied to the user's Imperva role; read-only. OAuth planned; write actions planned Q1 2027 (vendor). Probe 2026-12-05: unauthenticated GET/initialize 403 {\"errMsg\":\"Failed to authorize request\"} (not 401, no OAuth metadata); tools/list not reachable. Needs an Imperva account."
+  },
+  "sources": [
+    "https://www.imperva.com/blog/a-new-way-to-work-with-imperva/"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

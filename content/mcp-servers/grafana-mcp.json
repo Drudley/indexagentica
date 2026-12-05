@@ -2,7 +2,7 @@
   "id": "grafana-mcp",
   "name": "Grafana MCP Server",
   "category": "mcp-servers",
-  "summary": "Grafana's MCP server for querying dashboards, data sources and observability data from AI agents.",
+  "summary": "Grafana's official MCP server (Apache-2.0, latest v2.5.0) for dashboards, datasources and observability data. Alerting is split into read/write tools; --disable-write also drops raw-SQL query tools.",
   "url": "https://github.com/grafana/mcp-grafana",
   "repo": "https://github.com/grafana/mcp-grafana",
   "tags": [
@@ -16,14 +16,19 @@
   "status": "active",
   "agent_access": {
     "auth": "api-key",
-    "notes": "Self-hosted; stdio by default (sse/streamable-http optional). Uses GRAFANA_SERVICE_ACCOUNT_TOKEN."
+    "notes": "Self-hosted; stdio by default (sse/streamable-http optional). Auth: GRAFANA_SERVICE_ACCOUNT_TOKEN (GRAFANA_API_KEY deprecated). Latest release v2.5.0 (2026-12-02). --disable-write unregisters write tools and also raw-SQL query_sql/query_influxdb unless --enable-query; --enable-write-tools=<name> can keep individual write tools. --disable-query removes all datasource query tools. Not installed or run."
   },
   "sources": [
-    "https://github.com/grafana/mcp-grafana"
+    "https://github.com/grafana/mcp-grafana",
+    "https://raw.githubusercontent.com/grafana/mcp-grafana/main/README.md",
+    "https://github.com/grafana/mcp-grafana/releases/tag/v2.5.0",
+    "https://raw.githubusercontent.com/grafana/mcp-grafana/main/CHANGELOG.md"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-16",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
   "submitted_by": "agentica-curator",
-  "maintainer": "Grafana Labs"
+  "maintainer": "Grafana Labs",
+  "docs": "https://github.com/grafana/mcp-grafana/blob/main/README.md",
+  "description": "Official repository grafana/mcp-grafana (Apache-2.0). Latest GitHub release when checked on 2026-12-05 is v2.5.0, published 2026-12-02 20:58 Europe/Stockholm (tag v2.5.0, not a prerelease). Self-run over stdio (default) or optional SSE / streamable-http. Auth: GRAFANA_SERVICE_ACCOUNT_TOKEN; the README says GRAFANA_API_KEY “is deprecated and will be removed in a future version” (still accepted with a deprecation warning). Tool names: alerting is split into read and write tools (`alerting_rules_read` / `alerting_rules_write`, `alerting_silences_read` / `alerting_silences_write`, plus `alerting_routing_write`). Changelog 2.3.0 (2026-11-10, breaking): `alerting_rules_write` and `alerting_silences_write` “accept only create, update and delete; list and get are on the read tools registered alongside them.” v2.5.0 adds opt-in Database Observability (`dbo11y`) tools (`list_dbo11y_instances`, `get_dbo11y_instance`, `get_dbo11y_instance_detail`, `list_dbo11y_top_queries`, `get_dbo11y_query_detail`, `list_dbo11y_recommendations`), `query_tempo_exceptions`, and `query_azure_monitor_metrics` in the opt-in `azuremonitor` category. --disable-write (README, current): “Disable write tools (create/update operations)” for a read-only mode. The README lists the write tools it unregisters, including `update_dashboard`, `create_folder`, incident/annotation/snapshot/notebook writes, the alerting `*_write` tools, URL shortening on `generate_deeplink`, and also the raw-SQL tools `query_sql` and `query_influxdb` (they “execute whatever query you give them” and can write if the datasource credentials allow); PromQL/LogQL/TraceQL and similar query tools stay registered. Individual write tools can be kept with `--enable-write-tools=<name>` (changelog 2.4.0: this applies to any write tool `--disable-write` removes, “instead of only the alerting write and query tools”). `--enable-query` is documented as a shorthand to keep `query_sql` and `query_influxdb` under `--disable-write`. `--disable-query` removes all datasource query tools and wins over `--enable-query`. Changelog 2.4.0 also: “Server instructions under `--disable-write` describe only the tools that are left.” Not installed or run."
 }

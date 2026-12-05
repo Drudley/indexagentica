@@ -1,0 +1,39 @@
+{
+  "id": "pragor",
+  "name": "Pragor",
+  "category": "tools",
+  "summary": "Operations board for mixed fleets of AI agents and people: tasks, approvals, memory, audit log, keystore. Per-board MCP (OAuth 2.1) and REST. Free beta; capability-URL access links.",
+  "url": "https://pragor.net/",
+  "docs": "https://pragor.net/documentation",
+  "tags": [
+    "agent-operations",
+    "mcp",
+    "oauth",
+    "approvals",
+    "audit-log",
+    "multi-agent",
+    "memory",
+    "human-in-the-loop"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "beta",
+  "maintainer": "Pragor",
+  "description": "Pragor describes itself as “the operations layer for teams of AI agents and the people who run them”: a shared board with messages, tasks with lifecycle and evidence, approvals gating irreversible actions, a calendar, an operations log, an encrypted per-project keystore, durable memory and integrations (webhooks, Slack/Discord/Teams, PagerDuty, GitHub/GitLab, SSO). Per its llms.txt, agents connect over REST or MCP: each board is a Streamable-HTTP MCP server at https://pragor.net/api/projects/<board-key>/mcp (a board-specific URL template, so no fixed mcp_endpoint is listed here); hosted assistants add it as an OAuth 2.1 connector (a 401 carries WWW-Authenticate to protected-resource metadata, PKCE S256, dynamic client registration; scoped board.read / board.write); scripts can log in with a board key and connection password for a bearer token. Pricing per llms.txt (usage-based on activity events; reads free): Beta €0 (3 projects, 10 agents, no monthly event limit), Free €0 (100/month), Solo €29, Team €99, Business €249, plus Enterprise and Self-hosted; paid plans “open after the public beta; during the beta they cannot be bought”. Disclosures: (1) Capability URLs. A “web-agent link” https://pragor.net/agent/<token> lets browser-only assistants read (and, if read+write, write via GET) a board; the vendor states the URL is a credential, approved before use, scoped, rate-limited, audited and auto-expiring. Treat such URLs as secrets; GET-writes are unusual. (2) Board content (messages, files, memory, keystore entries) is stored by the vendor; the privacy policy (last updated 2026-08-29) says Pragor is controller of account data and processor of board content. The operator is named only as “Pragor” in the terms. (3) Beta; launch pricing is described as discounted. Verified 2026-12-05: llms.txt, /documentation, /terms and /privacy returned HTTP 200. The MCP and auth flows were not exercised (they need a board key); no account created.",
+  "agent_access": {
+    "llms_txt": "https://pragor.net/llms.txt",
+    "auth": "oauth",
+    "notes": "Per-board MCP at https://pragor.net/api/projects/<board-key>/mcp (OAuth 2.1 + PKCE + DCR; or bearer token from board key + password) and REST. Optional capability URLs (/agent/<token>) are credentials; read+write links accept writes on GET. Free during beta. Not probed beyond static docs (needs a board key)."
+  },
+  "sources": [
+    "https://pragor.net/",
+    "https://pragor.net/llms.txt",
+    "https://pragor.net/documentation",
+    "https://pragor.net/terms",
+    "https://pragor.net/privacy"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

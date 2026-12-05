@@ -1,0 +1,38 @@
+{
+  "id": "heams",
+  "name": "HEAMS (Holistic Evaluation of Agent Memory Systems)",
+  "category": "evals-observability",
+  "summary": "Apache-2.0 open framework to evaluate agent memory systems on performance, privacy, security, user sovereignty and efficiency; YAML-configured runs with Mem0, HippoRAG and Letta plugins.",
+  "url": "https://milatechtransfer.github.io/heams/",
+  "repo": "https://github.com/milatechtransfer/heams",
+  "docs": "https://milatechtransfer.github.io/heams/",
+  "tags": [
+    "evals",
+    "agent-memory",
+    "benchmark",
+    "privacy",
+    "python",
+    "mem0",
+    "letta",
+    "locomo"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "milatechtransfer",
+  "description": "Repository milatechtransfer/heams (Apache-2.0 per GitHub; created 2026-10-08; last pushed 2026-12-04; 11 stars when checked; not archived). README: “an open framework for evaluating memory systems for AI agents holistically”, reporting five dimensions side by side rather than as one score: performance, privacy, security, user sovereignty and efficiency. Benchmarks listed: LoCoMo, BEAM, MPBench, LongMemEval, Evo-Memory (single-turn), Transparency, Contextual Integrity, STALE, Erasability & Editability and Retention policy. Memory systems: built-in in_context and no_memory baselines plus plugins milamem, mem0, hipporag and letta, an example plugin and a privacy wrapper. Agents, memory systems and benchmarks are declared in YAML; `make setup` installs the plugins and `uv run heams memory list` lists them. Disclosures: (1) Licensing is mixed: code is Apache-2.0, two repo datasets are CC BY 4.0, and downloaded upstream benchmark datasets keep their own licenses; the README says some restrict use (LoCoMo is non-commercial, BEAM is share-alike), so check before commercial use. (2) The docs quick start needs OPENAI_API_KEY (agents and LLM-as-judge evaluators use OpenAI models) and a Hugging Face token or login for the gated GPQA dataset used by the Evo-Memory smoke run, so runs cost API money and send benchmark text to those providers. (3) Early project (about two months old); results depend on the plugin versions. Verified 2026-12-05: repo, README, LICENSE and docs site returned HTTP 200. Installs and runs were not executed.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Python framework (make setup; uv run heams ...). Needs OPENAI_API_KEY and, for the Evo-Memory smoke run, Hugging Face access to gated GPQA. Upstream datasets keep own licenses (LoCoMo non-commercial). No hosted service. Not installed or run."
+  },
+  "sources": [
+    "https://github.com/milatechtransfer/heams",
+    "https://raw.githubusercontent.com/milatechtransfer/heams/main/README.md",
+    "https://raw.githubusercontent.com/milatechtransfer/heams/main/LICENSE",
+    "https://milatechtransfer.github.io/heams/"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

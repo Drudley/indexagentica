@@ -1,0 +1,38 @@
+{
+  "id": "mosaic-ai-mcp",
+  "name": "Mosaic AI MCP Server",
+  "category": "mcp-servers",
+  "summary": "Mosaic AI's hosted, OAuth-protected MCP server with six read-only tools over enriched support tickets, CRM, Jira/Linear, Slack and Gong data, incl. SQL SELECT queries. Needs a Mosaic AI account.",
+  "url": "https://www.getmosaic.ai/blog/mosaic-ai-mcp-server",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "oauth",
+    "customer-support",
+    "crm",
+    "zendesk",
+    "salesforce",
+    "jira",
+    "sql"
+  ],
+  "license": "proprietary",
+  "pricing": "unknown",
+  "status": "active",
+  "maintainer": "Mosaic AI",
+  "description": "Remote MCP server from Mosaic AI (getmosaic.ai). Vendor post published 2026-12-03: the server “runs at https://mcp.ask-ai.co/mcp and exposes six read-only tools”: knowledge tools (search connected content, return source-linked documents, list saved filters) and data tools (list available sources, inspect schemas, resolve names such as customer accounts, and run SQL SELECT queries). Data it can reach depends on what the customer connected in Mosaic AI: Zendesk, Salesforce and Jira Service Management tickets plus ServiceNow cases and incidents; Salesforce accounts, contacts and opportunities; Jira and Linear issues; Slack messages and Gong calls. Each data query reads one source type; results are capped at 50 rows and flagged if truncated (counts are over all matching records). Disclosures: (1) Customer and employee data. Tickets, CRM contacts, Slack messages and Gong call data contain people data; results returned to the connecting AI client leave Mosaic AI's boundary and are then handled under that client's terms. (2) Account required. This is an add-on to an existing Mosaic AI deployment, not a public data service; pricing is not published on the pages checked. (3) Vendor benchmark claim (“roughly one-sixth of the token cost… 16% faster… 109 questions”) is vendor-reported and was not reproduced. Probe 2026-12-05 (no tool calls): GET https://mcp.ask-ai.co/mcp and POST initialize both returned HTTP 401; /.well-known/oauth-protected-resource returns resource https://mcp.ask-ai.co with authorization server https://auth.ask-ai.co and scopes openid, profile, email, offline_access. tools/list was not reachable without sign-in, so the tool names and the “six read-only” count are vendor-stated. Legal: https://www.getmosaic.ai/terms-and-conditions and https://www.getmosaic.ai/privacy-policy (both HTTP 200). No account created.",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.ask-ai.co/mcp",
+    "auth": "oauth",
+    "notes": "OAuth (protected-resource metadata lists auth.ask-ai.co; scopes openid profile email offline_access). Probe 2026-12-05: GET and initialize 401; tools/list not reachable unauthenticated. Six read-only tools per vendor; data reaches tickets, CRM contacts, Slack, Gong (people data). Needs a Mosaic AI account; pricing not published."
+  },
+  "sources": [
+    "https://www.getmosaic.ai/blog/mosaic-ai-mcp-server",
+    "https://mcp.ask-ai.co/.well-known/oauth-protected-resource",
+    "https://www.getmosaic.ai/terms-and-conditions",
+    "https://www.getmosaic.ai/privacy-policy"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

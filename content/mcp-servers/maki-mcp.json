@@ -1,0 +1,37 @@
+{
+  "id": "maki-mcp",
+  "name": "Maki MCP Server",
+  "category": "mcp-servers",
+  "summary": "Maki's hosted OAuth MCP server (EU and US regions) to find, build, publish and invite candidates to AI-interview screenings from Claude, ChatGPT, Cursor and others. Handles candidate personal data.",
+  "url": "https://www.makipeople.com/blog/maki-mcp-server",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "oauth",
+    "hiring",
+    "recruiting",
+    "screening",
+    "hr",
+    "people-data"
+  ],
+  "license": "proprietary",
+  "pricing": "unknown",
+  "status": "active",
+  "maintainer": "Maki",
+  "description": "Remote MCP server from Maki (makipeople.com), an AI candidate-screening platform. Vendor post (Dec 2026) says to add Maki as a remote MCP server, “paste the URL for your region, and sign in with your Maki account”: Europe https://mcp-eu.makipeople.com/mcp, United States https://mcp-us.makipeople.com/mcp. Requires “a Maki account and screenings enabled for your organization”. Documented capabilities: read open screenings and their questions, check whether a named person took a screening and with what status and score; draft a screening from a job description and publish it; invite candidates by email; list who finished and compare scorecards. Disclosures: (1) People data and hiring. The tools read candidate names, emails, statuses and scores and can send invitation emails to named people; the post says “the hiring decision stays with your team”. Anyone connecting an assistant should treat this as a human-resources / employment-decision context with its own legal duties. (2) Write actions exist (create, publish, invite), not only reads; the post's examples chain create, publish and three invitations in one request. (3) Pricing is not stated on the pages checked. Probe 2026-12-05 (no tool calls): GET https://mcp-eu.makipeople.com/mcp and POST initialize returned HTTP 401 with WWW-Authenticate: Bearer realm=\"OAuth\", resource_metadata=\"https://mcp-eu.makipeople.com/.well-known/oauth-protected-resource/mcp\"; that metadata names authorization server https://mcp-eu.makipeople.com (resource_name “Maki Mochi”). The US endpoint also answers HTTP 401. Tool names and counts were not visible without sign-in. Legal: https://www.makipeople.com/legal/privacy-policy and https://www.makipeople.com/legal/terms-of-use. No account created.",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp-eu.makipeople.com/mcp",
+    "auth": "oauth",
+    "notes": "OAuth with Maki account. EU https://mcp-eu.makipeople.com/mcp (probed 2026-12-05: GET/initialize 401 with resource_metadata); US https://mcp-us.makipeople.com/mcp (401). Needs screenings enabled for the org. Tools can create/publish screenings and email candidates; reads candidate names, emails, scores (people data). Tool list not visible unauthenticated."
+  },
+  "sources": [
+    "https://www.makipeople.com/blog/maki-mcp-server",
+    "https://mcp-eu.makipeople.com/.well-known/oauth-protected-resource/mcp",
+    "https://www.makipeople.com/legal/privacy-policy",
+    "https://www.makipeople.com/legal/terms-of-use"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

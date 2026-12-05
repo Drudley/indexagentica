@@ -1,0 +1,41 @@
+{
+  "id": "valuedge-mcp",
+  "name": "ValuEdge MCP",
+  "category": "mcp-servers",
+  "summary": "Hosted remote MCP for ValuEdge: stock valuation, fundamentals, screener, portfolio and watchlist tools, trading journal and backtests. OAuth for private tools; no LICENSE in the docs repo.",
+  "url": "https://valuedge.app/connect",
+  "repo": "https://github.com/kkfir13/valuedge-mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "oauth",
+    "stocks",
+    "valuation",
+    "screener",
+    "portfolio",
+    "backtesting",
+    "finance"
+  ],
+  "license": "NOASSERTION",
+  "pricing": "freemium",
+  "status": "active",
+  "maintainer": "ValuEdge (kkfir13)",
+  "description": "Hosted remote MCP server from ValuEdge (valuedge.app); the GitHub repo kkfir13/valuedge-mcp (created 2026-10-20, 1 star) is connection documentation, not the backend. Endpoint (README and server.json): https://valuedge.app/mcp, Streamable HTTP, “no key to copy or paste”; “public ticker discovery can be available without login; private and metered operations require ValuEdge OAuth”; “existing ValuEdge plan allowances and user-granted scopes apply”. README: free and signup Trial keep a US screening allowance; fundamental and international screening need an eligible Lite, Premium or Unlimited account (so freemium). Tools probed 2026-12-05 (initialize and tools/list only; no tool calls; no login): initialize returned HTTP 200 (serverInfo valuedge-mcp 1.0.0) and tools/list returned 33 tools, including search_securities, get_stock_valuation, get_stock_fundamentals, compare_stocks, screen_stocks, portfolio tools (get_my_portfolio, record_my_portfolio_transaction, edit_my_portfolio_transaction, remove_my_portfolio_transaction, remove_my_portfolio_holding), watchlist and Smart Alert tools (add_to_my_watchlist, create_my_watchlist, manage_my_smart_alert_monitoring), trading journal and backtest tools (analyze_trading_performance, get_closed_trades, preview_backtest, run_backtest, get_backtest_result) and send_feedback. A bare GET returns HTTP 406 “Client must accept text/event-stream” (not an auth failure). Disclosures: (1) Financial data. Portfolio holdings, transactions and trading journals are personal financial data; the README says private data returned to third-party AI clients “may be processed under those clients' privacy policies”. (2) Write tools exist for the user's own ValuEdge watchlists and manual portfolio records, gated by OAuth and explicit user confirmation per the README; the README says the server does not place orders, move funds or edit broker-synced transactions. (3) License gap: the repo has no LICENSE file (README: “No license is specified”; GitHub reports none) and the hosted backend is proprietary; do not assume open source. (4) Not investment advice; the README says valuation outputs are model estimates and screener results are bounded candidate sets. (5) The README says an earlier third-party client test hit a Cloudflare HTTP 403 (browser_signature_banned); our probes were not blocked. Legal: https://valuedge.app/privacy and https://valuedge.app/terms. Registry listing: https://registry.modelcontextprotocol.io/?q=io.github.kkfir13%2Fvaluedge.",
+  "agent_access": {
+    "mcp_endpoint": "https://valuedge.app/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP. Public ticker discovery needs no login; private/metered tools need ValuEdge OAuth. Probe 2026-12-05: initialize 200 unauthenticated, tools/list 33 tools (incl. portfolio/watchlist write tools and run_backtest); bare GET 406 (needs Accept: text/event-stream). Docs repo has no LICENSE; hosted service proprietary. No tool calls made."
+  },
+  "sources": [
+    "https://valuedge.app/connect",
+    "https://github.com/kkfir13/valuedge-mcp",
+    "https://raw.githubusercontent.com/kkfir13/valuedge-mcp/main/README.md",
+    "https://raw.githubusercontent.com/kkfir13/valuedge-mcp/main/server.json",
+    "https://valuedge.app/privacy",
+    "https://valuedge.app/terms"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

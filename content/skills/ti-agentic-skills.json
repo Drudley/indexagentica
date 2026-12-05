@@ -1,0 +1,38 @@
+{
+  "id": "ti-agentic-skills",
+  "name": "TI Agentic Skills",
+  "category": "skills",
+  "summary": "Texas Instruments' open Agent Skills for Processor SDK Linux on Sitara MPUs (setup, builds, device tree, boot, deploy, diagnostics) plus a local docs MCP server. BSD-3-Clause; installs via npx skills.",
+  "url": "https://github.com/TexasInstruments/ti-agentic-skills",
+  "repo": "https://github.com/TexasInstruments/ti-agentic-skills",
+  "tags": [
+    "skills",
+    "agent-skills",
+    "embedded",
+    "linux",
+    "yocto",
+    "device-tree",
+    "mcp",
+    "texas-instruments"
+  ],
+  "license": "BSD-3-Clause",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "Texas Instruments",
+  "description": "Repository TexasInstruments/ti-agentic-skills (BSD-3-Clause per GitHub and LICENSE; created 2026-11-24; 10 stars when checked; not archived). README: “an open, growing collection of Agent Skills and Model Context Protocol (MCP) integrations” for TI processors and SDKs. Initial release: Linux SDK skills for Sitara MPUs (catalog lists skills such as ti-linux-sdk-quick-start, ti-linux-build-source, ti-linux-boot-chain, ti-linux-custom-board-port, ti-linux-device-tree-overlay, ti-linux-deploy-image, ti-linux-remoteproc, ti-linux-kernel-module, ti-linux-pru, ti-linux-gpio-pinmux and a read-only ti-linux-diagnostic board snapshot) and a ti-processor-sdk-docs MCP server that searches and reads TI Processor SDK documentation. Install per docs/install.md: `npx skills add TexasInstruments/ti-agentic-skills --skill <name> -a claude-code -y` (also -a codex, cursor and others), a Claude Code plugin marketplace, `tools/install.sh` for offline copies, or `setup-linux-sdk.sh --workspace <dir> --sdk <path>` which writes .claude/skills, a target profile and a .mcp.json. Disclosures: (1) Some skills drive build and deployment steps on the developer's machine and target board (kernel/U-Boot builds, writing SD cards, loading remote-processor firmware); review before allowing an agent to run them. (2) The docs MCP is a local stdio server that needs Python 3.10+ and internet access to software-dl.ti.com; it is not a hosted endpoint. (3) One-command setup is designed for Claude Code only; other agents install skills with the Skills CLI and register the MCP themselves. (4) Early project; README says further platforms are planned. Documented installs and scripts were not executed.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Install: npx skills add TexasInstruments/ti-agentic-skills --skill <name> -a <agent>; or setup-linux-sdk.sh (Claude Code). Bundled docs MCP is local stdio (Python 3.10+, fetches from software-dl.ti.com). Some skills run builds, SD-card writes and board-side commands. Not installed or run."
+  },
+  "sources": [
+    "https://github.com/TexasInstruments/ti-agentic-skills",
+    "https://raw.githubusercontent.com/TexasInstruments/ti-agentic-skills/master/README.md",
+    "https://raw.githubusercontent.com/TexasInstruments/ti-agentic-skills/master/docs/install.md",
+    "https://raw.githubusercontent.com/TexasInstruments/ti-agentic-skills/master/docs/CATALOG.md",
+    "https://raw.githubusercontent.com/TexasInstruments/ti-agentic-skills/master/LICENSE"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

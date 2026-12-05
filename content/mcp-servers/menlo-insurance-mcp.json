@@ -1,0 +1,37 @@
+{
+  "id": "menlo-insurance-mcp",
+  "name": "Menlo Insurance MCP",
+  "category": "mcp-servers",
+  "summary": "Remote MCP from licensed broker Menlo Insurance: public product and quote-link tools plus customer-authorized quote tools for application answers and documents. No policy purchase in chat.",
+  "url": "https://www.menloinsurance.com/ai-assistants",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "insurance",
+    "quotes",
+    "broker",
+    "people-data",
+    "commercial-insurance"
+  ],
+  "license": "proprietary",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Menlo Insurance Services",
+  "description": "Remote MCP server from Menlo Insurance Services, an independent licensed brokerage (17 US states per its llms.txt). Menlo's “Use Menlo in AI assistants” page gives https://www.menloinsurance.com/mcp as a remote HTTP server for any MCP app (“No client ID or secret is needed”) and has ChatGPT and Claude install links. Page statements: you choose which quote to share on Menlo's website, browsing products needs no connection, “You can complete your application and review quotes in chat. Purchasing a policy happens separately”, and “A Menlo broker reviews applications from apps other than ChatGPT and Claude before we contact carriers.” Menlo's llms.txt says it is “paid a commission by the carrier that writes the policy and charge[s] no broker fees” (the user pays no fee to use the connector; premiums are separate). Probe 2026-12-05 (initialize and tools/list only; no tool calls): bare GET returned HTTP 405 {\"message\":\"Use POST for this stateless MCP endpoint.\"}; POST initialize returned HTTP 200 without credentials (serverInfo menlo-insurance 0.5.0) and tools/list returned 12 tools: list_products, get_quote_link, start_quote, get_current_page, answer_quote_page, review_quote_application, submit_quote_request, get_quote_status, get_missing_questions, answer_additional_questions, attach_quote_document, get_connected_quote_profile. The server instructions say list_products and get_quote_link are public and the rest work on one quote the customer authorized on Menlo's website; new requests begin with the customer's name and preferred email or phone, which “create or update its CRM lead”. Disclosures: (1) People data. Insurance applications can contain personal, business, property and claims details and uploaded documents, and the customer's contact details create a lead in Menlo's CRM; submit_quote_request is described as for use only after the customer has seen the application answers and consented. (2) Brokerage context: sales intent; Menlo earns carrier commission on placed policies. (3) Quote authorization happens on Menlo's website, so an agent cannot complete the flow on its own. Legal: https://www.menloinsurance.com/privacy and https://www.menloinsurance.com/terms. No quote started; no data submitted.",
+  "agent_access": {
+    "llms_txt": "https://www.menloinsurance.com/llms.txt",
+    "mcp_endpoint": "https://www.menloinsurance.com/mcp",
+    "auth": "other",
+    "notes": "Probe 2026-12-05: bare GET 405 (POST only, stateless); initialize 200 and tools/list 12 tools without credentials. list_products/get_quote_link public; other tools act on a quote the customer authorized on Menlo's website. No client ID/secret. Collects insurance application data and creates a CRM lead; broker reviews non-ChatGPT/Claude apps. No tools called."
+  },
+  "sources": [
+    "https://www.menloinsurance.com/ai-assistants",
+    "https://www.menloinsurance.com/llms.txt",
+    "https://www.menloinsurance.com/privacy",
+    "https://www.menloinsurance.com/terms"
+  ],
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
+  "submitted_by": "agentica-curator"
+}

@@ -3,7 +3,7 @@
   "name": "Buildkite MCP Server",
   "category": "mcp-servers",
   "summary": "Official Buildkite MCP server exposing pipelines, builds, jobs, logs, annotations and Test Engine results, hosted (OAuth or token) or self-run, with read-only routes.",
-  "description": "Buildkite recommends the hosted remote server at `https://mcp.buildkite.com/mcp` (OAuth, for interactive AI tools); headless agents can use `https://mcp.buildkite.com/direct` with a Buildkite API token as a bearer token, and `https://mcp.buildkite.com/mcp/readonly` restricts access to read-only. Remote endpoints update automatically and have their own rate limit. The open-source Go server runs locally over stdio or HTTP with `--read-only` and `--enabled-toolsets`; a `retries` toolset can retry failed jobs without full build-write access, and `compare_builds` explains what changed since a build last passed.",
+  "description": "Buildkite recommends the hosted remote server at `https://mcp.buildkite.com/mcp` (OAuth, for interactive AI tools); headless agents can use `https://mcp.buildkite.com/direct` with a Buildkite API token as a bearer token, and `https://mcp.buildkite.com/mcp/readonly` restricts access to read-only. Remote endpoints update automatically and have their own rate limit. The open-source Go server runs locally over stdio or HTTP with `--read-only` and `--enabled-toolsets`; a `retries` toolset can retry failed jobs without full build-write access, and `compare_builds` explains what changed since a build last passed. The repository README (verified 2026-12-05) refers to a “minimum-access mode” in several tool descriptions: `get_job_diagnostics` and `get_job_concurrency` are “available in `builds` and `retries`, including read-only and minimum-access modes”; the Test Scheduler pool tools (`list_test_pools`, `get_test_pool`, `get_test_pool_metrics`) “are available in read-only mode, but excluded from minimum-access mode.” The README does not define what minimum-access mode is, and no flag or configuration for it is documented there.",
   "url": "https://buildkite.com/docs/apis/mcp-server",
   "repo": "https://github.com/buildkite/buildkite-mcp-server",
   "docs": "https://buildkite.com/docs/apis/mcp-server",
@@ -22,7 +22,7 @@
     "mcp_endpoint": "https://mcp.buildkite.com/mcp",
     "auth": "oauth",
     "llms_txt": "https://buildkite.com/docs/llms.txt",
-    "notes": "Token pass-through endpoint: https://mcp.buildkite.com/direct (Authorization: Bearer <Buildkite API token>). Read-only: https://mcp.buildkite.com/mcp/readonly."
+    "notes": "Token pass-through endpoint: https://mcp.buildkite.com/direct (Authorization: Bearer <Buildkite API token>). Read-only: https://mcp.buildkite.com/mcp/readonly. README mentions a “minimum-access mode” (some tools included or excluded) but does not define it or document a flag."
   },
   "related": [
     "github-mcp-server",
@@ -31,11 +31,12 @@
   ],
   "sources": [
     "https://buildkite.com/docs/apis/mcp-server",
-    "https://github.com/buildkite/buildkite-mcp-server"
+    "https://github.com/buildkite/buildkite-mcp-server",
+    "https://raw.githubusercontent.com/buildkite/buildkite-mcp-server/main/README.md"
   ],
   "added": "2026-10-20",
-  "updated": "2026-10-20",
-  "last_verified": "2026-10-20",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
   "submitted_by": "agentica-curator",
   "maintainer": "Buildkite"
 }

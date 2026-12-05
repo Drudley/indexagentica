@@ -2,10 +2,10 @@
   "id": "fivetran-mcp",
   "name": "Fivetran MCP Server",
   "category": "mcp-servers",
-  "summary": "Fivetran's MCP server exposing the Fivetran API (connections, destinations, syncs) to agents, read-only by default via FIVETRAN_SCOPE; run it yourself with uvx or Docker. MIT.",
+  "summary": "Fivetran MCP: a hosted remote server (public preview, api.fivetran.com/mcp, OAuth, admin-enabled scopes) and the MIT self-run local server exposing the Fivetran API, read-only by default.",
   "url": "https://github.com/fivetran/fivetran-mcp",
   "repo": "https://github.com/fivetran/fivetran-mcp",
-  "docs": "https://fivetran.com/docs/getting-started",
+  "docs": "https://fivetran.com/docs/mcp-server",
   "tags": [
     "mcp",
     "fivetran",
@@ -17,20 +17,24 @@
   "license": "MIT",
   "pricing": "open-source",
   "maintainer": "Fivetran",
-  "description": "Repository fivetran/fivetran-mcp (MIT, not archived). README: an MCP server to ask questions about your Fivetran environment such as whether a Postgres connection last synced successfully or any connections are broken. It exposes list_endpoints and get_schema discovery tools plus one execution tool per allowed resource/action pair (for example connections_read, connections_write, destinations_delete), generated from the Fivetran OpenAPI definition. Safety disclosure from the README: FIVETRAN_SCOPE defaults to `read` and can be raised to `read/write` or `read/write/delete`; because the manifest carries every API endpoint, credential endpoints (system keys, user API keys, which can outlive the session) are reachable within whatever scope you grant and are controlled only by DISALLOWED_ACTIONS (README gives a recommended denylist). Write and delete tools carry advisory confirmation text only; the server does not enforce confirmation. Access: run it yourself, no hosted endpoint (none listed). `uvx --from git+https://github.com/fivetran/fivetran-mcp fivetran-mcp` (README warns the PyPI names fivetran-mcp and mcp-fivetran belong to unrelated projects, so install from the git URL), needing Python 3.10+, FIVETRAN_API_KEY and FIVETRAN_API_SECRET. A streamable-http mode exists, but the README says its OAuth resource-server support is scaffolding only and not yet functional, so HTTP mode works today only with header forwarding. Free software; a Fivetran account and plan are separate. No telemetry statement was found. Documented installs were not executed; no Fivetran account or keys were used.",
+  "description": "Repository fivetran/fivetran-mcp (MIT, not archived). README: an MCP server to ask questions about your Fivetran environment such as whether a Postgres connection last synced successfully or any connections are broken. It exposes list_endpoints and get_schema discovery tools plus one execution tool per allowed resource/action pair (for example connections_read, connections_write, destinations_delete), generated from the Fivetran OpenAPI definition. Safety disclosure from the README: FIVETRAN_SCOPE defaults to `read` and can be raised to `read/write` or `read/write/delete`; because the manifest carries every API endpoint, credential endpoints (system keys, user API keys, which can outlive the session) are reachable within whatever scope you grant and are controlled only by DISALLOWED_ACTIONS (README gives a recommended denylist). Write and delete tools carry advisory confirmation text only; the server does not enforce confirmation. Access (local server): run it yourself. `uvx --from git+https://github.com/fivetran/fivetran-mcp fivetran-mcp` (README warns the PyPI names fivetran-mcp and mcp-fivetran belong to unrelated projects, so install from the git URL), needing Python 3.10+, FIVETRAN_API_KEY and FIVETRAN_API_SECRET. A streamable-http mode exists, but the README says its OAuth resource-server support is scaffolding only and not yet functional, so HTTP mode works today only with header forwarding. Free software; a Fivetran account and plan are separate. No telemetry statement was found. Documented installs were not executed; no Fivetran account or keys were used. Update 2026-12-05 — hosted remote server: Fivetran's blog (“Announcing Fivetran's Remote MCP Server”) and docs (https://fivetran.com/docs/mcp-server, “Public Preview”) say Fivetran hosts an MCP server at https://api.fivetran.com/mcp, available to all accounts including trials at no extra cost, with nothing to install and no API key. An account administrator must enable it and choose a scope (read-only, read and write, or read, write and delete); each user signs in with OAuth and calls run as that user with their own permissions. Probe 2026-12-05 (no credentials, no tool calls): GET and POST initialize to https://api.fivetran.com/mcp returned HTTP 401 with WWW-Authenticate Bearer realm api.fivetran.com, as_uri https://fivetran.com/.well-known/oauth-authorization-server, resource_metadata https://api.fivetran.com/.well-known/oauth-protected-resource/mcp and scope “api:read api:write api:delete”. Disclosures: the remote server is public preview; write and delete scopes can create connections and trigger syncs when an admin allows them; the open-source MIT license covers the local server, not the hosted service. The remote endpoint was not signed in to.",
   "agent_access": {
-    "auth": "api-key",
-    "notes": "Self-run stdio (uvx from the git URL, or pip/Docker); FIVETRAN_API_KEY + FIVETRAN_API_SECRET, scope read by default (FIVETRAN_SCOPE, DISALLOWED_ACTIONS). Optional streamable-http mode uses header forwarding; OAuth there is non-functional scaffolding per README. No hosted endpoint. Not installed or run."
+    "mcp_endpoint": "https://api.fivetran.com/mcp",
+    "auth": "oauth",
+    "notes": "Hosted (public preview): https://api.fivetran.com/mcp, OAuth; admin enables and picks scope (read / read+write / read+write+delete); probe 2026-12-05 GET/initialize 401 with resource_metadata. Local MIT server (uvx from git URL): FIVETRAN_API_KEY + SECRET, scope read by default; HTTP mode OAuth is scaffolding only. Not run."
   },
   "sources": [
     "https://github.com/fivetran/fivetran-mcp",
     "https://raw.githubusercontent.com/fivetran/fivetran-mcp/main/README.md",
     "https://api.github.com/repos/fivetran/fivetran-mcp",
-    "https://fivetran.com/docs/getting-started"
+    "https://fivetran.com/docs/getting-started",
+    "https://fivetran.com/docs/mcp-server",
+    "https://www.fivetran.com/blog/announcing-fivetrans-remote-mcp-server",
+    "https://api.fivetran.com/.well-known/oauth-protected-resource/mcp"
   ],
   "added": "2026-11-28",
-  "updated": "2026-11-28",
-  "last_verified": "2026-11-28",
+  "updated": "2026-12-05",
+  "last_verified": "2026-12-05",
   "submitted_by": "agentica-curator",
   "status": "active"
 }
