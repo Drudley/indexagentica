@@ -17499,7 +17499,8 @@
         "authoring_px_per_tile": 64,
         "export_scale": 2,
         "palette": "art/palette/master64.hex"
-      }
+      },
+      "corpse_note": "Corpse = row 0, column 6, drawn with the same origin as the live frames (frame bottom = target-ring centre). Since 2026-12-05 (QA R22-I2) its lowest opaque row is at y=104 of 112, like the standing feet; there is no separate corpse offset field."
     },
     "art/creatures/boar_young/boar_young_sheet.json": {
       "id": "boar_young",
@@ -17665,7 +17666,8 @@
         "authoring_px_per_tile": 64,
         "export_scale": 2,
         "palette": "art/palette/master64.hex"
-      }
+      },
+      "corpse_note": "Corpse = row 0, column 6, drawn with the same origin as the live frames (frame bottom = target-ring centre). Since 2026-12-05 (QA R22-I2) its lowest opaque row is at y=58 of 64, like the standing feet; there is no separate corpse offset field."
     },
     "art/creatures/rabbit/rabbit_sheet.json": {
       "id": "rabbit",
@@ -18119,94 +18121,94 @@
       "anims_note": "Inclusive column ranges within the facing row (idle and walk loop; attack plays once: crouch, lunge with open jaws, recover). Corpse is row 0 column 6 only (frame index 6), faces right (E); column 6 of rows 1-7 is transparent. Attack is in every row.",
       "frame_index_formula": "row * 10 + column",
       "body": {
-        "x": 60,
-        "y": 38,
-        "w": 24,
-        "h": 68
+        "x": 56,
+        "y": 36,
+        "w": 32,
+        "h": 72
       },
       "body_by_facing": {
         "S": {
-          "x": 60,
-          "y": 38,
-          "w": 24,
-          "h": 68
+          "x": 56,
+          "y": 36,
+          "w": 32,
+          "h": 72
         },
-        "W": {
-          "x": 18,
-          "y": 32,
-          "w": 104,
-          "h": 64
+        "SE": {
+          "x": 32,
+          "y": 38,
+          "w": 80,
+          "h": 70
         },
         "E": {
           "x": 22,
           "y": 32,
-          "w": 104,
-          "h": 64
-        },
-        "N": {
-          "x": 60,
-          "y": 22,
-          "w": 24,
-          "h": 82
-        },
-        "SE": {
-          "x": 36,
-          "y": 40,
-          "w": 76,
-          "h": 64
-        },
-        "SW": {
-          "x": 32,
-          "y": 40,
-          "w": 76,
-          "h": 64
+          "w": 106,
+          "h": 68
         },
         "NE": {
-          "x": 36,
-          "y": 24,
-          "w": 76,
-          "h": 80
+          "x": 32,
+          "y": 22,
+          "w": 80,
+          "h": 86
+        },
+        "N": {
+          "x": 56,
+          "y": 20,
+          "w": 32,
+          "h": 88
         },
         "NW": {
           "x": 32,
-          "y": 24,
-          "w": 76,
-          "h": 80
+          "y": 22,
+          "w": 80,
+          "h": 86
+        },
+        "W": {
+          "x": 16,
+          "y": 32,
+          "w": 106,
+          "h": 68
+        },
+        "SW": {
+          "x": 32,
+          "y": 38,
+          "w": 80,
+          "h": 70
         }
       },
-      "body_note": "Frame-local px (top-left of the frame), from the idle frame-0 silhouette inset by the 1 art-px outline; use for click / hit tests. The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
+      "body_note": "Frame-local px (top-left of the frame), union of the opaque idle + walk pixels of each facing inset by the 1 art-px outline (2 px); use for click / hit tests. Regenerated 2026-11-29 (QA R21-L1). The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
       "sprite_px_by_facing": {
         "S": [
-          28,
-          72
+          36,
+          76
         ],
         "W": [
-          108,
-          68
+          110,
+          72
         ],
         "E": [
-          108,
-          68
+          110,
+          72
         ],
         "N": [
-          28,
-          86
+          36,
+          92
         ],
         "SE": [
-          80,
-          68
+          84,
+          74
         ],
         "SW": [
-          80,
-          68
+          84,
+          74
         ],
         "NE": [
-          80,
-          84
+          84,
+          90
         ],
         "NW": [
-          80,
-          84
+          84,
+          90
         ]
       },
       "corpse_px": [
@@ -18230,7 +18232,8 @@
         "export_scale": 2,
         "palette": "art/palette/master64.hex"
       },
-      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 3.8 art px (7.6 px) per frame, so it never slides."
+      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 3.8 art px (7.6 px) per frame, so it never slides.",
+      "corpse_note": "Corpse = row 0, column 6, drawn with the same origin as the live frames (frame bottom = target-ring centre). Since 2026-12-05 (QA R22-I2) its lowest opaque row is at y=104 of 112, like the standing feet; there is no separate corpse offset field."
     },
     "art/creatures/wolf_young/wolf_young_sheet.json": {
       "id": "wolf_young",
@@ -18288,94 +18291,94 @@
       "anims_note": "Inclusive column ranges within the facing row (idle and walk loop; attack plays once: crouch, lunge with open jaws, recover). Corpse is row 0 column 6 only (frame index 6), faces right (E); column 6 of rows 1-7 is transparent. Attack is in every row.",
       "frame_index_formula": "row * 10 + column",
       "body": {
-        "x": 34,
-        "y": 24,
-        "w": 12,
-        "h": 34
+        "x": 32,
+        "y": 22,
+        "w": 16,
+        "h": 38
       },
       "body_by_facing": {
         "S": {
-          "x": 34,
-          "y": 24,
-          "w": 12,
-          "h": 34
+          "x": 32,
+          "y": 22,
+          "w": 16,
+          "h": 38
         },
-        "W": {
-          "x": 10,
-          "y": 20,
-          "w": 56,
-          "h": 34
+        "SE": {
+          "x": 20,
+          "y": 24,
+          "w": 40,
+          "h": 36
         },
         "E": {
           "x": 14,
           "y": 20,
           "w": 56,
-          "h": 34
-        },
-        "N": {
-          "x": 34,
-          "y": 14,
-          "w": 12,
-          "h": 44
-        },
-        "SE": {
-          "x": 20,
-          "y": 24,
-          "w": 42,
-          "h": 34
-        },
-        "SW": {
-          "x": 18,
-          "y": 24,
-          "w": 42,
-          "h": 34
+          "h": 36
         },
         "NE": {
           "x": 20,
           "y": 16,
-          "w": 42,
-          "h": 42
+          "w": 40,
+          "h": 44
+        },
+        "N": {
+          "x": 32,
+          "y": 14,
+          "w": 16,
+          "h": 46
         },
         "NW": {
-          "x": 18,
+          "x": 20,
           "y": 16,
-          "w": 42,
-          "h": 42
+          "w": 40,
+          "h": 44
+        },
+        "W": {
+          "x": 10,
+          "y": 20,
+          "w": 56,
+          "h": 36
+        },
+        "SW": {
+          "x": 20,
+          "y": 24,
+          "w": 40,
+          "h": 36
         }
       },
-      "body_note": "Frame-local px (top-left of the frame), from the idle frame-0 silhouette inset by the 1 art-px outline; use for click / hit tests. The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
+      "body_note": "Frame-local px (top-left of the frame), union of the opaque idle + walk pixels of each facing inset by the 1 art-px outline (2 px); use for click / hit tests. Regenerated 2026-11-29 (QA R21-L1). The origin stays at the frame bottom (base_y_px); standing feet sit on ground_line_px.",
       "sprite_px_by_facing": {
         "S": [
-          16,
-          38
+          20,
+          42
         ],
         "W": [
           60,
-          38
+          40
         ],
         "E": [
           60,
-          38
+          40
         ],
         "N": [
-          16,
-          48
+          20,
+          50
         ],
         "SE": [
-          46,
-          38
+          44,
+          40
         ],
         "SW": [
-          46,
-          38
+          44,
+          40
         ],
         "NE": [
-          46,
-          46
+          44,
+          48
         ],
         "NW": [
-          46,
-          46
+          44,
+          48
         ]
       },
       "corpse_px": [
@@ -18400,7 +18403,8 @@
         "export_scale": 2,
         "palette": "art/palette/master64.hex"
       },
-      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (3.9 px) per frame, so it never slides."
+      "gait": "diagonal-pair trot: FL with HR, FR with HL. Walk 0: FL+HR planted forward, FR+HL planted back; 1: FL+HR under the body, FR+HL swing (body up 1 art px); 2 and 3 mirror 0 and 1. A planted paw moves back exactly 2.0 art px (3.9 px) per frame, so it never slides.",
+      "corpse_note": "Corpse = row 0, column 6, drawn with the same origin as the live frames (frame bottom = target-ring centre). Since 2026-12-05 (QA R22-I2) its lowest opaque row is at y=58 of 64, like the standing feet; there is no separate corpse offset field."
     }
   },
   "atlasPages": [

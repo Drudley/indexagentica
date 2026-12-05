@@ -162,5 +162,6 @@
     "authoring_px_per_tile": 64,
     "export_scale": 2,
     "palette": "art/palette/master64.hex"
-  }
+  },
+  "corpse_note": "Corpse = row 0, column 6, drawn with the same origin as the live frames (frame bottom = target-ring centre). Since 2026-12-05 (QA R22-I2) its lowest opaque row is at y=58 of 64, like the standing feet; there is no separate corpse offset field."
 }
