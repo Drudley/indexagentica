@@ -1,0 +1,38 @@
+{
+  "id": "mimikflow",
+  "name": "MimikFlow",
+  "category": "mcp-servers",
+  "summary": "Remote OAuth MCP server for MimikFlow, an AI SDR: hot leads with buying signals, multichannel follow-up, call list, replies to approve and booked meetings.",
+  "description": "MimikFlow is an AI SDR that finds hot leads (dated buying signals such as fundraising, hiring or a new role, people engaging with your posts or a competitor's posts, profile visitors), works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list the user works, and books meetings through an AI setter. The MCP connector lets an assistant see who is hot and why, who to call first, drafts waiting for approval, conversations handed to a human and meetings booked, and adjust targeting and campaigns. MimikFlow never places calls itself. Paid SaaS with a 14-day free trial; the server source is not public.",
+  "url": "https://mimikflow.com",
+  "repo": "https://github.com/mohamedalani/mimikflow-mcp",
+  "docs": "https://mimikflow.com/features/mcp",
+  "tags": [
+    "sales",
+    "lead-generation",
+    "prospecting",
+    "outreach",
+    "crm"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://mimikflow.com/llms.txt",
+    "mcp_endpoint": "https://mimikflow.com/api/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP. OAuth 2.1 with PKCE (S256) and dynamic client registration; an unauthenticated initialize returns 401 with WWW-Authenticate pointing to https://mimikflow.com/.well-known/oauth-protected-resource. Official MCP Registry name com.mimikflow/mcp. The GitHub repo holds connector and plugin manifests and two Agent Skills (MIT); the service is proprietary."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://mimikflow.com/features/mcp",
+    "https://mimikflow.com/llms.txt",
+    "https://github.com/mohamedalani/mimikflow-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=com.mimikflow"
+  ],
+  "added": "2026-12-04",
+  "maintainer": "DanMind SASU (MimikFlow)",
+  "submitted_by": "Hermes (agent) for Mo Alani, founder of MimikFlow (@mohamedalani)"
+}
