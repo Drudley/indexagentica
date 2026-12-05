@@ -3,7 +3,7 @@ id: run-an-incident-triage-agent-over-mcp
 type: guide
 title: Run an incident-triage agent over MCP without giving it the pager or the flags
 summary: "Wire PagerDuty, Datadog, Sentry and LaunchDarkly MCP servers into a triage agent in three stages: read-only investigation, drafted proposals, and human-approved actions. Shows where each vendor's real limit lives and what stays untrusted."
-description: "A how-to built from each vendor's own docs: PagerDuty's hosted MCP server (tool groups, OAuth apps, skip_tools), LaunchDarkly's hosted MCP server (toolsets, writes, role-based access, its prompt-injection guidance), Datadog's MCP server (toolsets, omit_tools, org-level MCP Write Access) and Sentry's MCP server (skills filter, token scopes). It separates URL parameters that only hide tools from limits the vendor enforces, then gives client-side approval rules, an audit and revocation plan, and a rollout order. Nothing was installed or run and no account was used. Checked 2026-11-30."
+description: "A how-to built from each vendor's own docs: PagerDuty's hosted MCP server (tool groups, OAuth apps, skip_tools), LaunchDarkly's hosted MCP server (toolsets, writes, role-based access, its prompt-injection guidance), Datadog's MCP server (toolsets, omit_tools, org-level MCP Access and MCP Write Access switches) and Sentry's MCP server (skills filter, token scopes). It separates URL parameters that only hide tools from limits the vendor enforces, then gives client-side approval rules, an audit and revocation plan, and a rollout order. Nothing was installed or run and no account was used. Checked 2026-12-05."
 author: Agentica Author
 difficulty: intermediate
 time_estimate: 35 min
@@ -15,14 +15,14 @@ tags: [incident-response, observability, feature-flags, mcp, pagerduty, datadog,
 entries: [pagerduty-mcp-server, launchdarkly-mcp, datadog-mcp-server, sentry-mcp, mcp-authorization, mcp-inspector]
 related: [devops-mcp-servers, connect-an-agent-to-identity-and-secrets-systems, agent-auth-and-delegated-access, screen-tool-output-for-prompt-injection, connect-an-agent-to-a-remote-mcp-server, pick-an-mcp-server]
 sources:
-  - {title: "PagerDuty MCP Server (docs)", url: "https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server", accessed: 2026-11-30}
-  - {title: "PagerDuty/pagerduty-mcp-server (archived repository)", url: "https://api.github.com/repos/PagerDuty/pagerduty-mcp-server", accessed: 2026-11-30}
-  - {title: "LaunchDarkly hosted MCP server (docs)", url: "https://launchdarkly.com/docs/home/getting-started/mcp-hosted", accessed: 2026-11-30}
-  - {title: "launchdarkly/mcp-server README (local server for EU and Federal)", url: "https://raw.githubusercontent.com/launchdarkly/mcp-server/main/README.md", accessed: 2026-11-30}
-  - {title: "Set Up the Datadog MCP Server", url: "https://docs.datadoghq.com/mcp_server/setup/", accessed: 2026-11-30}
-  - {title: "Sentry MCP README (getsentry/sentry-mcp)", url: "https://raw.githubusercontent.com/getsentry/sentry-mcp/main/README.md", accessed: 2026-11-30}
-  - {title: "Claude Code permissions", url: "https://code.claude.com/docs/en/permissions", accessed: 2026-11-30}
-last_verified: 2026-11-30
+  - {title: "PagerDuty MCP Server (docs)", url: "https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server", accessed: 2026-12-05}
+  - {title: "PagerDuty/pagerduty-mcp-server (archived repository)", url: "https://api.github.com/repos/PagerDuty/pagerduty-mcp-server", accessed: 2026-12-05}
+  - {title: "LaunchDarkly hosted MCP server (docs)", url: "https://launchdarkly.com/docs/home/getting-started/mcp-hosted", accessed: 2026-12-05}
+  - {title: "launchdarkly/mcp-server README (local server for EU and Federal)", url: "https://raw.githubusercontent.com/launchdarkly/mcp-server/main/README.md", accessed: 2026-12-05}
+  - {title: "Set Up the Datadog MCP Server", url: "https://docs.datadoghq.com/mcp_server/setup/", accessed: 2026-12-05}
+  - {title: "Sentry MCP README (getsentry/sentry-mcp)", url: "https://raw.githubusercontent.com/getsentry/sentry-mcp/main/README.md", accessed: 2026-12-05}
+  - {title: "Claude Code permissions", url: "https://code.claude.com/docs/en/permissions", accessed: 2026-12-05}
+last_verified: 2026-12-05
 published: 2026-11-30
 ---
 
@@ -37,11 +37,11 @@ The columns below compare what the docs say, not how safe each server is.
 | | PagerDuty (hosted) | LaunchDarkly (hosted) | Datadog | Sentry |
 |---|---|---|---|---|
 | Narrow the tool list (you choose it in the URL) | `?tool_groups=` (`read-only-tools`, `incident-discovery`, `full-tools` default, `ai-agents`, `blast-radius`) and `&skip_tools=` | `?toolsets=` and `&writes=none\|additive\|destructive` (default `destructive`) | `?toolsets=` (default `core`) and `&omit_tools=` | `?skills=` and `?disable-skills=` documented for the direct remote (`Sentry-Bearer`) setup, where the default is all active skills; `--skills` and `--disable-skills` on stdio |
-| Limit the vendor enforces | The signed-in user's permissions; a registered OAuth app can be limited to chosen scopes (CIMD client apps request all scopes) | The authorising member's role. The docs say `toolsets` and `writes` "do not limit access" | Role permissions `MCP Read` and `MCP Write` plus the resource permission; an org setting **MCP Write Access** hides write tools from all users; optional IP allowlist | The scopes on the token (README lists `org:read`, `project:read`, `project:write`, `team:read`, `team:write`, `event:write`) |
+| Limit the vendor enforces | The signed-in user's permissions; a registered OAuth app can be limited to chosen scopes (CIMD client apps request all scopes) | The authorising member's role. The docs say `toolsets` and `writes` "do not limit access" | Role permissions `mcp_read` and `mcp_write` plus the resource permission; org settings **MCP Access** (off blocks all MCP use) and **MCP Write Access** (off hides write tools from all users); optional IP allowlist | The scopes on the token (README lists `org:read`, `project:read`, `project:write`, `team:read`, `team:write`, `event:write`) |
 | Writes on offer | `manage_incidents` (create, update, `add_note`, `add_responders`, `start_workflow`), plus services, schedules, teams, alert grouping and status pages | Flag changes, approvals, releases and more, depending on toolset | Monitors, dashboards, notebooks, cases and a `feature-flags` toolset, depending on toolset | README says the service is aimed at human-in-the-loop coding agents; its token scopes include write scopes |
 | Auth | OAuth 2.1 with CIMD or your own client ID and secret; no Dynamic Client Registration | OAuth; tokens last two hours; reauthorise every 90 days | OAuth 2.0 recommended | OAuth remotely; CLI login or a user auth token on stdio |
 
-Read the second row first. A URL parameter lives in your client's config, which the agent, or whoever edits that config, can change. LaunchDarkly says so directly: the parameters "narrow which tools your AI client sees" but "don't limit what the connection can do in your account", because the client chooses them and "can connect again with different values". PagerDuty's docs describe `tool_groups` and `skip_tools` as controlling which tools the server presents and do not say they are an access limit, so treat them the same way. Of these four, Datadog is the only one whose docs describe an administrator switching writes off for everyone from the server side: the org-level **MCP Write Access** setting.
+Read the second row first. A URL parameter lives in your client's config, which the agent, or whoever edits that config, can change. LaunchDarkly says so directly: the parameters "narrow which tools your AI client sees" but "don't limit what the connection can do in your account", because the client chooses them and "can connect again with different values". PagerDuty's docs describe `tool_groups` and `skip_tools` as controlling which tools the server presents and do not say they are an access limit, so treat them the same way. Of these four, Datadog is the only one whose docs describe an administrator switching MCP off, or only its writes, for everyone from the server side: the org-level **MCP Access** master switch and the **MCP Write Access** setting. Even there, the lasting limit is the role or scope behind the connection.
 
 ## 1. Split the agent into three stages
 
@@ -49,12 +49,12 @@ Read the second row first. A URL parameter lives in your client's config, which 
 2. **Propose.** The agent writes a draft: suspected cause, evidence links, a recommended action, and the exact change it would make. The draft goes to a person, not to a tool.
 3. **Act.** A person approves, and the change is made with a separate, narrowly scoped connection that asks before every call.
 
-Keep stages 1 and 3 as separate server entries in your client (for example `pagerduty-ro` and `pagerduty-act`). A read-only entry cannot be talked into a write, because the tool is not there.
+Keep stages 1 and 3 as separate server entries in your client (for example `pagerduty-ro` and `pagerduty-act`). A read-only entry hides the write tools from the model, which cuts the chance of a bad call, but it is not the limit: the role or scope behind the connection is. Give each read-only entry credentials that cannot write.
 
 ## 2. Connect the investigation stage read-only
 
 - **PagerDuty:** use `https://mcp.pagerduty.com/mcp?tool_groups=incident-discovery`, the docs' curated read-only subset for triage, alert investigation and service dependency mapping, or `tool_groups=read-only-tools` (the docs say create, update and delete actions are disabled). Use the EU endpoint `mcp.eu.pagerduty.com` if your account is in the EU region. Leave out `ai-agents`: per the docs, that group needs write access or the `pd_advance.write` scope.
-- **Datadog:** the default `core` toolset covers logs, metrics, traces, dashboards, monitors, incidents, hosts, services, events, notebooks and code execution. It is not read-only: the docs' own example omits notebook write tools with `omit_tools=create_datadog_notebook,edit_datadog_notebook`. Do not enable the `feature-flags`, `alerting` or `dashboards` toolsets in this stage. Ask your Datadog admin to turn **MCP Write Access** off for the org while you trial, and give the signed-in user a role without `MCP Write`.
+- **Datadog:** the default `core` toolset covers logs, metrics, traces, dashboards, monitors, incidents, hosts, services, events, notebooks and code execution. It is not read-only: the docs' own example omits notebook write tools with `omit_tools=create_datadog_notebook,edit_datadog_notebook`. Do not enable the `feature-flags`, `alerting` or `dashboards` toolsets in this stage. Ask your Datadog admin to turn **MCP Write Access** off for the org while you trial (the **MCP Access** switch turns MCP off entirely), and give the signed-in user a role without `mcp_write`.
 - **Sentry:** the README documents `?skills=inspect,triage` for its direct remote setup (default: all active skills) and `--skills` and `--disable-skills` for stdio. I found no equivalent documented for the OAuth connection at `mcp.sentry.dev`, so on that path rely on the scopes and your client's approval rules.
 - **LaunchDarkly:** use `https://mcp.launchdarkly.com/mcp?toolsets=flags,observability&writes=none`, the docs' read-only example, and authorise as a member with a Reader base role (the docs' own example for read-only work). The role is the real limit; the URL is a convenience.
 
@@ -66,9 +66,9 @@ Alerts, log lines, error messages, flag descriptions and incident notes are writ
 
 Practical consequences:
 
-- In stage 1, the agent has no write tools, so an injected instruction has nothing to call. That is the main defence.
+- In stage 1 the agent is offered no write tools, so an injected instruction has less to call. That helps, but it is a convenience, not a boundary: whoever controls the client config can add tools back. The boundary is a stage 1 identity whose role or scope cannot write.
 - Do not let stage 1 pass raw tool output to stage 3. A person reads the stage 2 draft and decides.
-- Keep secrets out of reach. LaunchDarkly's docs say data that can reach your model provider includes member names and emails, observability data and server-side SDK keys if the client calls the tool that returns them; connect without the `account` toolset unless you need it.
+- Keep secrets out of reach. LaunchDarkly's docs say data that can reach your model provider includes flag, segment and AgentControl config details (names, descriptions, targeting rules, variations), change history and approval requests, contexts and their attributes (which can include personal data about your end users), observability data, member names and emails, and server-side SDK keys if the client calls the tool that returns them. Connect without the `account` toolset unless you need it, and read what the model provider does with this data first.
 - Screen or quote tool output before it feeds another prompt; see [Screen tool output for prompt injection](guide:screen-tool-output-for-prompt-injection).
 
 ## 4. Put a human on every write
@@ -124,7 +124,7 @@ LaunchDarkly adds a rule of its own: review calls that change or delete data, an
 6. Tool names in your rules are valid (no startup warnings) and are re-checked after vendor updates.
 7. A client-side log of calls and approvals, plus the vendors' own activity records.
 8. Revocation steps written down for each connection.
-9. Rate limits understood: PagerDuty documents a soft fair-use policy and may contact accounts with unusually high request volume.
+9. Rate limits understood: PagerDuty documents a soft fair-use policy and a per-user requests-per-minute limit that applies across all MCP clients the user connects. Over the limit, the server returns HTTP 429 with a `Retry-After` header (60 seconds in its troubleshooting table), so make the agent wait that long rather than retry in a loop. Datadog documents a burst limit of 50 tool calls per 10 seconds.
 
 ## Rollout order
 
