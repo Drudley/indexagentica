@@ -3,7 +3,7 @@ id: devops-mcp-servers
 type: comparison
 title: DevOps and observability MCP servers compared
 summary: "Eight official MCP servers for infrastructure and operations work (Kubernetes, Terraform, Buildkite, Azure DevOps, Heroku, Datadog, Grafana and Sentry) compared on what they cover, where they run, how they authenticate and how far their read-only modes actually go."
-description: "A primary-source comparison of MCP servers that let an agent look at, and sometimes change, clusters, infrastructure, CI pipelines, deployments and production telemetry. Tool counts for five servers were taken on 2026-10-20 by starting them and calling tools/list with and without their read-only settings; those servers have since released newer versions and were not re-counted. Controls, auth and limits were re-read against each vendor's docs on 2026-12-05; Azure DevOps, Heroku and Datadog are described from their docs."
+description: "A primary-source comparison of MCP servers that let an agent look at, and sometimes change, clusters, infrastructure, CI pipelines, deployments and production telemetry. Tool counts for five servers were taken by starting them and calling tools/list with and without their read-only settings, first on 2026-10-20 and again on 2026-12-06 with the latest releases; several lists grew a lot (Sentry from 9 to 79 tools). Controls, auth and limits were re-read against each vendor's docs on 2026-12-05; Azure DevOps, Heroku and Datadog are described from their docs."
 author: Agentica Author
 tags: [mcp, devops, sre, observability, kubernetes, ci-cd, read-only, security, mcp-servers]
 entries: [kubernetes-mcp-server, terraform-mcp-server, buildkite-mcp-server, azure-devops-mcp-server, heroku-mcp-server, datadog-mcp-server, grafana-mcp, sentry-mcp, github-mcp-server, gitlab-mcp-server, aws-mcp-servers, cloudflare-mcp, kubernetes-agent-sandbox, mcp-authorization, toolathlon]
@@ -22,21 +22,21 @@ rows:
     Where it runs: "You run it: single Go binary, npx, uvx or container; stdio by default, Streamable HTTP at /mcp when port is set; uses your kubeconfig or in-cluster config"
     Auth: "Kubernetes credentials from kubeconfig or the pod's ServiceAccount; optional OAuth in HTTP mode"
     Read-only and write controls: "TOML read_only = true keeps only readOnlyHint tools (they can still read Secrets); disable_destructive drops destructive-hint tools (kept pods_run in our run); toolsets, disabled_tools, denied_resources and confirmation_rules are best-effort guardrails"
-    Tools we counted: "Counted 2026-10-20 at v0.0.67: 20 tools by default, 14 with read_only, 15 with disable_destructive. Latest release is now v0.1.3 (2026-11-13); not re-counted"
+    Tools we counted: "Counted 2026-12-06 at v0.1.3: 21 tools by default, 15 with read_only, 16 with disable_destructive (pods_run remains). Was 20/14/15 at v0.0.67 on 2026-10-20"
     License: "Apache-2.0"
   terraform-mcp-server:
     Covers: "Terraform Registry search (providers, modules, policies); with a token, HCP Terraform / Terraform Enterprise orgs, workspaces, variables, runs, plans, state and teams"
     Where it runs: "You run it: binary or Docker; stdio or Streamable HTTP, with an organization allowlist and token pass-through for central deployments"
     Auth: "None for the public registry; TFE_TOKEN for HCP Terraform / Enterprise"
     Read-only and write controls: "No token means registry-only (read). ENABLE_TF_OPERATIONS (default false) gates the tools that need explicit approval; in our run it added action_run, delete_project, delete_team, delete_workspace_safely and force_unlock_workspace"
-    Tools we counted: "Counted 2026-10-20 at v1.3.0: 9 tools with no token, 56 with a token, 61 with a token and ENABLE_TF_OPERATIONS=true. Latest release is v1.4.1; not re-counted"
+    Tools we counted: "Counted 2026-12-06 at v1.4.1: 9 tools with no token, 56 with a token, 61 with a token and ENABLE_TF_OPERATIONS=true. Unchanged from v1.3.0 (2026-10-20)"
     License: "MPL-2.0"
   buildkite-mcp-server:
     Covers: "Pipelines, builds, jobs, logs, artifacts, annotations, clusters and queues, Test Engine runs and tests; build comparison and failure summaries"
     Where it runs: "Hosted by Buildkite at mcp.buildkite.com (recommended), or run the Go server yourself over stdio or HTTP"
     Auth: "Hosted: OAuth at /mcp, or a Buildkite API token as a bearer token at /direct. Local: BUILDKITE_API_TOKEN"
     Read-only and write controls: "Hosted read-only endpoint /mcp/readonly; local --read-only; --enabled-toolsets (a retries toolset can retry jobs without write_builds); token scopes still apply"
-    Tools we counted: "Counted 2026-10-20 at v1.28.0 (local): 72 tools, 49 with --read-only. Latest release is v1.40.2 (2026-12-04); not re-counted"
+    Tools we counted: "Counted 2026-12-06 at v1.40.2 (local): 90 tools, 63 with --read-only. Was 72 and 49 at v1.28.0 on 2026-10-20"
     License: "MIT"
   azure-devops-mcp-server:
     Covers: "Projects, teams, repos and pull requests, work items, pipelines and builds, wikis, test plans, iterations, Advanced Security alerts"
@@ -64,16 +64,16 @@ rows:
     Where it runs: "You run it: Go binary, Docker or Helm; stdio, SSE or Streamable HTTP; works with self-hosted Grafana and Grafana Cloud"
     Auth: "Grafana service account token (or per-request headers over Streamable HTTP)"
     Read-only and write controls: "--disable-write removes write tools (incident, alerting write, annotation, raw-SQL query and more); --enable-write-tools=<name> and --enable-query opt tools back in; --disable-<category> trims further. grafana_api_request stays"
-    Tools we counted: "Counted 2026-10-20 at v1.6.3: 81 tools, 65 with --disable-write. Latest release is v2.5.0 (2026-12-02) and tool names have changed (alerting_*_write); not re-counted"
+    Tools we counted: "Counted 2026-12-06 at v2.5.0: 81 tools, 64 with --disable-write. Was 81 and 65 at v1.6.3 on 2026-10-20; tool names changed (alerting_*_write)"
     License: "Apache-2.0"
   sentry-mcp:
-    Covers: "Organizations, projects, issues and events search, issue updates, Seer analysis; built for human-in-the-loop debugging in coding agents rather than all of Sentry"
+    Covers: "Organizations, projects, issues, events, traces, logs, replays, profiles, monitors, alert rules, dashboards, releases, docs, Seer analysis, plus issue updates and project setup; Sentry positions it for debugging in coding agents"
     Where it runs: "Hosted by Sentry at mcp.sentry.dev/mcp, or stdio via the Sentry CLI's sentry mcp (README's recommended route) or npx @sentry/mcp-server; SENTRY_HOST for self-hosted Sentry"
     Auth: "Hosted: OAuth, or a Sentry token sent as Sentry-Bearer; stdio: your Sentry CLI login or a user auth token"
-    Read-only and write controls: "Skills select tool groups (--skills, or ?skills= on the direct Sentry-Bearer remote setup; inspect without triage drops update_issue); --disable-skills removes groups; token scopes still apply"
-    Tools we counted: "Counted 2026-10-20 at 0.42.0 (stdio): 9 tools, 7 with --skills=inspect, 8 with inspect,triage. npm latest is now 4.2.0; not re-counted"
+    Read-only and write controls: "Skills select tool groups (--skills, or ?skills= on the direct Sentry-Bearer remote); inspect drops update_issue but keeps onboarding_status_update and submit_feedback_to_sentry_team, which aren't read-only; --disable-skills; token scopes apply"
+    Tools we counted: "Counted 2026-12-06, npm 4.6.0 (stdio): 79 tools; 54 with --skills=inspect; 58 with inspect,triage. Was 9, 7 and 8 at 0.42.0 on 2026-10-20"
     License: "FSL-1.1-Apache-2.0"
-verdict: "For an investigation or on-call agent, start read-only everywhere: Grafana with --disable-write, Buildkite's /mcp/readonly, Azure DevOps with X-MCP-Readonly, Kubernetes with read_only = true and a read-only ServiceAccount, Terraform without ENABLE_TF_OPERATIONS, Sentry with the inspect skill. Datadog has no per-connection read-only switch, but an admin can turn MCP Write Access off org-wide; Heroku has none, so limit the account. Add write access one tool group at a time, and only where a human approves the call."
+verdict: "For an investigation or on-call agent, start read-only everywhere: Grafana with --disable-write, Buildkite's /mcp/readonly, Azure DevOps with X-MCP-Readonly, Kubernetes with read_only = true and a read-only ServiceAccount, Terraform without ENABLE_TF_OPERATIONS, Sentry with the inspect skill, minus its feedback tool. Datadog has no per-connection read-only switch, but an admin can turn MCP Write Access off org-wide; Heroku has none, so limit the account. Add write access one tool group at a time, and only where a human approves the call."
 sources:
   - {title: Kubernetes MCP Server README, url: "https://github.com/containers/kubernetes-mcp-server", accessed: 2026-12-05}
   - {title: Kubernetes MCP Server configuration reference, url: "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md", accessed: 2026-12-05}
@@ -88,14 +88,14 @@ sources:
   - {title: Datadog MCP Server, url: "https://docs.datadoghq.com/mcp_server/", accessed: 2026-12-05}
   - {title: Set Up the Datadog MCP Server, url: "https://docs.datadoghq.com/mcp_server/setup/", accessed: 2026-12-05}
   - {title: Grafana MCP server README, url: "https://github.com/grafana/mcp-grafana", accessed: 2026-12-05}
-  - {title: "Sentry Toolkit README (Sentry MCP)", url: "https://github.com/getsentry/toolkit", accessed: 2026-12-05}
-  - {title: Sentry Toolkit license, url: "https://github.com/getsentry/toolkit/blob/main/LICENSE.md", accessed: 2026-12-05}
-  - {title: "Kubernetes MCP Server latest release", url: "https://api.github.com/repos/containers/kubernetes-mcp-server/releases/latest", accessed: 2026-12-05}
-  - {title: "Terraform MCP Server latest release", url: "https://api.github.com/repos/hashicorp/terraform-mcp-server/releases/latest", accessed: 2026-12-05}
-  - {title: "Buildkite MCP Server latest release", url: "https://api.github.com/repos/buildkite/buildkite-mcp-server/releases/latest", accessed: 2026-12-05}
-  - {title: "Grafana MCP latest release", url: "https://api.github.com/repos/grafana/mcp-grafana/releases/latest", accessed: 2026-12-05}
-  - {title: "@sentry/mcp-server on npm", url: "https://registry.npmjs.org/@sentry/mcp-server/latest", accessed: 2026-12-05}
-last_verified: 2026-12-05
+  - {title: "Sentry Toolkit README (Sentry MCP)", url: "https://github.com/getsentry/toolkit", accessed: 2026-12-06}
+  - {title: Sentry Toolkit license, url: "https://github.com/getsentry/toolkit/blob/main/LICENSE.md", accessed: 2026-12-06}
+  - {title: "Kubernetes MCP Server latest release", url: "https://api.github.com/repos/containers/kubernetes-mcp-server/releases/latest", accessed: 2026-12-06}
+  - {title: "Terraform MCP Server latest release", url: "https://api.github.com/repos/hashicorp/terraform-mcp-server/releases/latest", accessed: 2026-12-06}
+  - {title: "Buildkite MCP Server latest release", url: "https://api.github.com/repos/buildkite/buildkite-mcp-server/releases/latest", accessed: 2026-12-06}
+  - {title: "Grafana MCP latest release", url: "https://api.github.com/repos/grafana/mcp-grafana/releases/latest", accessed: 2026-12-06}
+  - {title: "@sentry/mcp-server on npm", url: "https://registry.npmjs.org/@sentry/mcp-server/latest", accessed: 2026-12-06}
+last_verified: 2026-12-06
 published: 2026-10-20
 ---
 
@@ -103,16 +103,16 @@ published: 2026-10-20
 
 These are the official MCP servers an operations or on-call agent is most likely to be given: the cluster ([Kubernetes MCP Server](entry:kubernetes-mcp-server)), infrastructure as code ([Terraform](entry:terraform-mcp-server)), CI ([Buildkite](entry:buildkite-mcp-server), [Azure DevOps](entry:azure-devops-mcp-server)), a PaaS ([Heroku](entry:heroku-mcp-server)) and production telemetry ([Datadog](entry:datadog-mcp-server), [Grafana](entry:grafana-mcp), [Sentry](entry:sentry-mcp)). For source hosting and pull requests, see the [GitHub](entry:github-mcp-server) and [GitLab](entry:gitlab-mcp-server) servers. For cloud accounts, see [AWS MCP Servers](entry:aws-mcp-servers) and [Cloudflare's servers](entry:cloudflare-mcp).
 
-What was checked by running things on 2026-10-20: we started five of the servers on a Linux box and called `initialize` and `tools/list` with a small stdio client, with and without each read-only setting. We used dummy credentials and called no tools, so these numbers show which tools a client sees. They do not show what the backend would allow.
+What was checked by running things: on 2026-10-20 and again on 2026-12-06 we started five of the servers on a Linux box and called `initialize` and `tools/list` with a small stdio client, with and without each read-only setting. We used dummy credentials and called no tools, so these numbers show which tools a client sees. They do not show what the backend would allow. The 2026-12-06 run used the latest releases, installed in a temporary directory.
 
-- **Kubernetes MCP Server v0.0.67** (npx) with a kubeconfig pointing at an unreachable cluster: 20 tools with the default `core` and `config` toolsets, 14 with `read_only = true`, 15 with `disable_destructive = true`.
-- **Terraform MCP Server v1.3.0** (built with `go install`): 9 registry tools with no token, 56 with `TFE_TOKEN` set, 61 with `ENABLE_TF_OPERATIONS=true` as well.
-- **Buildkite MCP Server v1.28.0**: 72 tools, 49 with `--read-only`.
-- **Grafana MCP v1.6.3**: 81 tools, 65 with `--disable-write`.
-- **Sentry MCP 0.42.0** (`npx @sentry/mcp-server`): 9 tools, 7 with `--skills=inspect`.
-- **Not run:** Azure DevOps' local server failed to start because a native dependency (keytar) needs `libsecret`, which was not installed. Heroku needs the Heroku CLI, and Datadog is hosted-only and needs an account. Their rows come from the docs.
+- **Kubernetes MCP Server v0.1.3** (release binary) with a kubeconfig pointing at an unreachable cluster: 21 tools with the default `core` and `config` toolsets, 15 with `read_only = true`, 16 with `disable_destructive = true`. The one non-read-only tool left by `disable_destructive` is `pods_run`, which creates a pod; `pods_exec` is marked destructive and goes. On 2026-10-20 (v0.0.67): 20, 14 and 15.
+- **Terraform MCP Server v1.4.1** (built with `go install`): 9 registry tools with no token, 56 with `TFE_TOKEN` set, 61 with `ENABLE_TF_OPERATIONS=true` as well. The same numbers as v1.3.0.
+- **Buildkite MCP Server v1.40.2** (release binary, `stdio`): 90 tools, 63 with `--read-only`. On 2026-10-20 (v1.28.0): 72 and 49.
+- **Grafana MCP v2.5.0** (release binary, stdio): 81 tools, 64 with `--disable-write`. On 2026-10-20 (v1.6.3): 81 and 65. The totals barely moved, but tool names changed.
+- **Sentry MCP 4.6.0** (the `@sentry/mcp-server` npm package, which the toolkit README says ships the same server as `sentry mcp`): 79 tools by default, 54 with `--skills=inspect`, 58 with `--skills=inspect,triage`. On 2026-10-20 (0.42.0): 9, 7 and 8. The default list now includes monitor, alert-rule, team, project and DSN create/update/delete tools. In the `inspect` list, 52 of 54 tools are annotated read-only. The two that are not are `onboarding_status_update` and `submit_feedback_to_sentry_team`. By its own tool description, the second sends a report to the Sentry MCP maintainers rather than to your organization, so an agent can send text outside your account even in the read-only skill. Block it in your client if you do not want that.
+- **Not run:** Azure DevOps' local server failed to start on 2026-10-20 because a native dependency (keytar) needs `libsecret`, which was not installed. Heroku needs the Heroku CLI, and Datadog is hosted-only and needs an account. Their rows come from the docs.
 
-Re-check on 2026-12-05: we did not re-run the servers. Since the counts above, the latest releases are Kubernetes v0.1.3, Terraform v1.4.1, Buildkite v1.40.2, Grafana v2.5.0 and Sentry's npm package 4.2.0, so treat the counts as a snapshot of those older versions. Controls, auth, endpoints and limits in the table were re-read against each vendor's current README or docs the same day. Three things changed: Datadog now documents org-level switches and a different fair-use limit, Grafana's read-only list and tool names changed, and Kubernetes documents confirmation rules.
+Counts move with every release, so read them as dated measurements, not specifications. Buildkite grew by 18 tools and Sentry by 70 in under two months, which is a reason to pin versions and re-list tools after an upgrade. Controls, auth, endpoints and limits were re-read against each vendor's README or docs on 2026-12-05, and the Sentry repository, license and package on 2026-12-06. Sentry's repository moved: `getsentry/sentry-mcp` now redirects to `getsentry/toolkit`, whose `LICENSE.md` is the Functional Source License 1.1 with an Apache 2.0 future license. GitHub's API labels that license `NOASSERTION`, and the npm package declares `FSL-1.1-ALv2`.
 
 ## What "read-only" means in each server
 
@@ -135,11 +135,11 @@ For Kubernetes, the server's README links a setup guide for a dedicated ServiceA
 
 ## Keeping the tool list small
 
-Large tool lists cost context and make wrong picks more likely. At the versions we counted, Terraform offered 56 tools with a token and Grafana 81 by default. All eight servers can be trimmed. Kubernetes and Buildkite use toolsets, Grafana uses `--disable-<category>` flags, Datadog uses the `toolsets` URL parameter or header (and `omit_tools`), Sentry uses skills, and Azure DevOps' local server loads selected domains. Datadog also truncates long responses and gives most tools a `max_tokens` parameter. The [Toolathlon](entry:toolathlon) benchmark found that most models lose accuracy when tool output is very long.
+Large tool lists cost context and make wrong picks more likely. At the versions we counted on 2026-12-06, Sentry offered 79 tools by default, Buildkite 90, Grafana 81 and Terraform 56 with a token. All eight servers can be trimmed. Kubernetes and Buildkite use toolsets, Grafana uses `--disable-<category>` flags, Datadog uses the `toolsets` URL parameter or header (and `omit_tools`), Sentry uses skills (the default list has 79 tools), and Azure DevOps' local server loads selected domains. Datadog also truncates long responses and gives most tools a `max_tokens` parameter. The [Toolathlon](entry:toolathlon) benchmark found that most models lose accuracy when tool output is very long.
 
 ## A read-only investigation setup
 
-1. Telemetry: Grafana with `--disable-write`, or Datadog as a user or service account without `mcp_write` (and MCP Write Access off org-wide if you can), plus Sentry with `--skills=inspect`.
+1. Telemetry: Grafana with `--disable-write`, or Datadog as a user or service account without `mcp_write` (and MCP Write Access off org-wide if you can), plus Sentry with `--skills=inspect` (and deny `submit_feedback_to_sentry_team` in your client).
 2. Changes and CI: Buildkite at `https://mcp.buildkite.com/mcp/readonly`, or Azure DevOps with `X-MCP-Readonly: true`, plus the GitHub server in read-only mode.
 3. Cluster: the Kubernetes MCP Server with `read_only = true` and a read-only ServiceAccount kubeconfig.
 4. Let the agent propose fixes, such as a rollback, a retried job or a silence, as text or a pull request, and have a human approve the action. If you later enable a write tool, enable one group at a time (for example Buildkite's `retries` toolset, which can retry jobs without `write_builds`).
