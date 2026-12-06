@@ -1,0 +1,36 @@
+{
+  "id": "nexus-memory-mcp",
+  "name": "Nexus Memory MCP",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 stdio MCP server for scoped agent memory and cross-client session handoff in a local SQLite file, with best-effort secret redaction and keyword (non-semantic) search. Not on npm.",
+  "url": "https://github.com/ysunyang4/Nexus-Memory-MCP",
+  "repo": "https://github.com/ysunyang4/Nexus-Memory-MCP",
+  "tags": [
+    "mcp",
+    "memory",
+    "session-handoff",
+    "sqlite",
+    "local-first",
+    "secret-redaction",
+    "stdio",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "ysunyang4",
+  "description": "Nexus Memory MCP (v1.0.3 per README) is a small standalone stdio MCP server adapted from the memory and session-handoff modules of the author's Nexus project. Memory is scoped (GLOBAL, PROJECT, SESSION, TASK) and stored in SQLite (WAL) at ~/.nexus/nexus-memory.db; search is keyword-based (Latin words and CJK bigrams), not semantic; a session handoff produces an 8-character handle and a compacted bundle (summary, decisions, active files, pending tasks) capped at 800 tokens, built without calling an LLM, that another MCP client on the same machine can load. GitHub when read: Apache-2.0, 9 stars, created 2026-11-27, last push 2026-12-02. Disclosures: (1) Redaction is pattern-based and best-effort: it masks listed token and key patterns (sk-, Stripe, Google, Slack, GitHub tokens, Bearer/JWT, AWS key IDs, PEM blocks, URI passwords, secret-like key=value pairs) before storing; anything that does not match is stored as written, and the README says not to save secrets on purpose. Prose such as “secret: keep it short” may also be masked. (2) Anything loaded from memory is sent to whichever model the MCP client uses; the server itself has no cloud service. (3) Install is from source or the GitHub Releases zip (Node 22+, pnpm 10+); the README warns that the unscoped npm package nexus-memory-mcp is an unrelated project (a client for a remote memory API), so do not npx it. (4) Handoffs work only between clients sharing the same server and machine. Not installed or run; local stdio server, no endpoint to probe.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP server, no hosted endpoint, no account or API key. Build from source or GitHub Releases zip (Node 22+, pnpm 10+); NOT the npm package of the same name (unrelated). SQLite at ~/.nexus/nexus-memory.db. Keyword search only; pattern-based secret redaction is best-effort. Not run."
+  },
+  "sources": [
+    "https://github.com/ysunyang4/Nexus-Memory-MCP",
+    "https://raw.githubusercontent.com/ysunyang4/Nexus-Memory-MCP/main/README.md",
+    "https://raw.githubusercontent.com/ysunyang4/Nexus-Memory-MCP/main/LICENSE"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

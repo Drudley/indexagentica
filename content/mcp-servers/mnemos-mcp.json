@@ -1,0 +1,41 @@
+{
+  "id": "mnemos-mcp",
+  "name": "Mnemos",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 local MCP memory server (PyPI mnemos-continuity) where the agent keeps memories and a journal in its own words in one SQLite file; optional scheduled 'dream' sessions via Claude Code.",
+  "url": "https://github.com/Riley-Coyote/mnemos-mcp",
+  "repo": "https://github.com/Riley-Coyote/mnemos-mcp",
+  "docs": "https://github.com/Riley-Coyote/mnemos-mcp/blob/main/docs/privacy-security.md",
+  "tags": [
+    "mcp",
+    "memory",
+    "sqlite",
+    "local-first",
+    "agent-identity",
+    "claude-code",
+    "hermes",
+    "openclaw",
+    "python",
+    "stdio"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Riley Coyote (Riley-Coyote/mnemos-mcp)",
+  "description": "Mnemos is a continuity memory for an AI agent: the agent decides what to keep and writes it “in its own words”, reads it back at the start of each session, lets memories fade unless used (and asks what a fading memory taught), and keeps a journal nothing else writes in. README: twelve tools; everything is one local SQLite file; “No account, no API key, no service of its own”. Install per README: pip install \"mnemos-continuity[mcp,embeddings]\" then mnemos embeddings download (about 90 MB model, fetched once); mnemos connect hermes --write wires it into Hermes and docs cover OpenClaw. GitHub when read: Apache-2.0, 281 stars, created 2026-10-27, last push 2026-12-02; the README calls it “very early”. Disclosures: (1) Not a document or code search index; the README says pointing a firehose at it buries its purpose, and its own test found plain files did about as well on facts. (2) Optional autonomy: a nightly “dream”, an hour of unprompted time and a half-hour of work are off until the person enables each one and, for now, run through Claude Code, so enabling them schedules unattended agent runs under your Claude account and usage limits. (3) Data egress: the README says nothing leaves the machine that you haven't been told about but lists a model provider and Gemini embeddings as options; docs/privacy-security.md enumerates each and how to disable it (not independently verified). (4) Uninstalling leaves the memory file in place by design. (5) The memory content may include personal facts about the user that the agent chooses to store. Not installed or run; no MCP endpoint probed (local stdio server).",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP server, no hosted endpoint: pip install \"mnemos-continuity[mcp,embeddings]\" (not run); 12 tools per README; one SQLite file, no account or API key. Embeddings model ~90 MB downloaded once; Gemini embeddings/model provider optional egress per docs. Optional scheduled sessions run through Claude Code."
+  },
+  "sources": [
+    "https://github.com/Riley-Coyote/mnemos-mcp",
+    "https://raw.githubusercontent.com/Riley-Coyote/mnemos-mcp/main/README.md",
+    "https://raw.githubusercontent.com/Riley-Coyote/mnemos-mcp/main/LICENSE",
+    "https://github.com/Riley-Coyote/mnemos-mcp/blob/main/docs/privacy-security.md",
+    "https://pypi.org/project/mnemos-continuity/"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

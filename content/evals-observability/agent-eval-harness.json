@@ -1,0 +1,36 @@
+{
+  "id": "agent-eval-harness",
+  "name": "agent-eval-harness",
+  "category": "evals-observability",
+  "summary": "MIT-licensed, self-hostable online eval harness: ingests OpenTelemetry traces, runs Python/LLM-judge evaluators on each trace and flags regressions. v0.1 with no API authentication.",
+  "url": "https://github.com/matt-rachlin/agent-eval-harness",
+  "repo": "https://github.com/matt-rachlin/agent-eval-harness",
+  "tags": [
+    "evals",
+    "observability",
+    "opentelemetry",
+    "otlp",
+    "regression-detection",
+    "llm-as-judge",
+    "duckdb",
+    "self-hosted",
+    "openapi"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "matt-rachlin",
+  "description": "agent-eval-harness (aeh) is an open-source, self-hostable, OpenTelemetry-native tool for “online evals on live agent traces”. Per the README: an OTLP/HTTP collector (agents point their exporter at /v1/traces on :8000), spans and trace summaries in one DuckDB file, Python evaluators written with an @evaluator decorator that run on each new trace, pluggable LLM-as-judge adapters (Anthropic, OpenAI, Ollama), regression detection via Welch's t-test (last 7 days vs prior 7 days, gated on sample size and effect size), replay of evaluators on historical traces, a typed REST API (OpenAPI 3.1) and a React dashboard on :3000; start with docker compose up -d. GitHub when read: MIT, 0 stars, created and last pushed 2026-12-01. Disclosures: (1) v0.1, first public release: the README says authentication on the API is planned for v0.2, so anything exposed beyond localhost lets any caller send or read traces; it states it is not a managed service and has no auth or SSO. (2) Traces can contain prompts, tool arguments and personal data; LLM-as-judge evaluators send trace content to the configured judge provider (Anthropic/OpenAI) unless Ollama is used. (3) Ingest throughput is bounded by DuckDB's single-writer model (README). (4) Evaluators are Python files imported from evals/ on boot, so they run arbitrary code with the server's privileges. (5) Comparisons with Langfuse, Phoenix and Braintrust in the README are the author's. Not installed or run (docker compose not executed); no hosted endpoint exists.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Self-hosted: docker compose up -d (not run) exposes OTLP/HTTP at :8000/v1/traces, REST API (OpenAPI 3.1) and UI at :3000. v0.1 has NO API authentication (planned v0.2): do not expose publicly. Evaluators are Python run on boot; LLM judges send traces to the configured provider. No MCP or llms.txt found."
+  },
+  "sources": [
+    "https://github.com/matt-rachlin/agent-eval-harness",
+    "https://raw.githubusercontent.com/matt-rachlin/agent-eval-harness/main/README.md"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

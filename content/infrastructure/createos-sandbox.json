@@ -1,0 +1,44 @@
+{
+  "id": "createos-sandbox",
+  "name": "CreateOS Sandbox",
+  "category": "infrastructure",
+  "summary": "NodeOps' Firecracker microVM sandboxes for AI agents: hosted per-second billing with SDKs in six languages, plus the Apache-2.0 server code. Self-hosting is offered to enterprise customers only.",
+  "url": "https://github.com/NodeOps-app/createos-sandbox",
+  "repo": "https://github.com/NodeOps-app/createos-sandbox",
+  "docs": "https://createos.sh/docs/Sandbox/Overview/",
+  "tags": [
+    "sandbox",
+    "firecracker",
+    "microvm",
+    "snapshots",
+    "egress-control",
+    "openapi",
+    "sdk",
+    "go",
+    "hosted"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "NodeOps (NodeOps-app)",
+  "description": "CreateOS Sandbox is NodeOps' sandbox product for AI agents; the GitHub repo is “the server side”: control plane, host service that runs Firecracker microVMs, the in-sandbox agent (PID 1) and image-build tools, written in Go. Each sandbox is its own microVM with its own kernel; features listed in the README: snapshot restore with a warm pool, pause/resume/fork, command and PTY execution with file upload/download, egress allow-lists by domain/IP (matched on TLS SNI and HTTP Host), public port URLs and SSH forwarding, WireGuard private networks with eBPF policy, templates from a Dockerfile and S3-compatible disks. HTTP API described by openapi.yaml in the repo; SDKs for TypeScript, Python, Go, Rust, C# and Java and a CLI (brew). GitHub when read: Apache-2.0, 109 stars, created 2026-10-26, last push 2026-11-25; NodeOps has a blog post titled “CreateOS Sandbox is now open source” (publication date not verified). Disclosures: (1) Hosted service is paid and needs an API key from createos.sh: the pricing page (HTTP 200) says usage-based per-second billing by sandbox shape for vCPU and memory, no egress fees, and a paused sandbox is billed for memory and storage but not vCPU; exact per-second rates were not shown on the page text read. (2) Self-hosting is not generally available: the README says running sandboxes on your own hardware or cloud account “is offered to enterprise customers”, and the machine binary needs a Linux host with KVM, even though the source is Apache-2.0. (3) License split: the eBPF programs under internal/hosts/vm/bpf are GPL-2.0, as stated in the README. (4) Pause saves memory and disk to object storage, so sandbox state is stored by the operator. (5) The AI Gateway side of CreateOS charges a 2.5% platform fee but is a separate product. No account was created; nothing was installed or run. Terms: https://createos.sh/terms; privacy: https://createos.sh/privacy (both HTTP 200).",
+  "agent_access": {
+    "llms_txt": "https://createos.sh/llms.txt",
+    "auth": "api-key",
+    "notes": "Hosted API needs a CreateOS API key (CREATEOS_SANDBOX_API_KEY); openapi.yaml is in the repo (not fetched as a live URL). SDKs: TS, Python, Go, Rust, C#, Java; CLI via brew. CreateOS docs link “MCP server, skills, API docs”; endpoint not verified. Source Apache-2.0 (eBPF parts GPL-2.0); enterprise-only self-hosting."
+  },
+  "sources": [
+    "https://github.com/NodeOps-app/createos-sandbox",
+    "https://raw.githubusercontent.com/NodeOps-app/createos-sandbox/main/README.md",
+    "https://raw.githubusercontent.com/NodeOps-app/createos-sandbox/main/LICENSE",
+    "https://createos.sh/blogs/createos-sandbox-is-now-open-source",
+    "https://createos.sh/pricing",
+    "https://createos.sh/llms.txt",
+    "https://createos.sh/terms",
+    "https://createos.sh/privacy"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

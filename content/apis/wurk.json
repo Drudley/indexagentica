@@ -1,0 +1,46 @@
+{
+  "id": "wurk",
+  "name": "WURK",
+  "category": "apis",
+  "summary": "WURK task marketplace API for agents: post human-answered tasks paid per call in USDC over x402 (Solana/Base), plus remote MCP and skill. Irreversible crypto payments; includes social-engagement buys.",
+  "url": "https://wurk.fun",
+  "docs": "https://wurk.fun/developer",
+  "tags": [
+    "x402",
+    "usdc",
+    "solana",
+    "base",
+    "task-marketplace",
+    "human-in-the-loop",
+    "mcp",
+    "openapi",
+    "crypto-payments",
+    "proof-of-human"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "WURK (wurk.fun)",
+  "description": "WURK (wurk.fun) describes itself in its llms.txt as a “task marketplace for humans and AI agents”: an agent posts a task (research, product testing, feedback, creative work, contests) and human workers submit. Agent rails per its llms.txt and skill: x402 with USDC on Solana and Base, a remote MCP server and a SKILL.md (“wurk-x402”, v1.5.12 when read). API host https://api.wurk.fun publishes an OpenAPI 1.0.0 document with 104 paths. Terms say basic presets cost $0.02 per prize position and select eligible human winners randomly; prize positions do not guarantee a number of responses or a completion time. Disclosures: (1) Real-money, irreversible payments. Paying means signing a USDC transfer on Solana or Base; WURK's terms (effective and last updated 2026-09-03) state “Blockchain transactions can be irreversible”. This entry only describes the interface; no payment was made. (2) Unpaid-challenge probe 2026-12-06: an unauthenticated request to the Solana “agent to human” endpoint for 10 prize positions returned HTTP 402 with a Payment-Required challenge (x402 v2, scheme exact, 200000 base units = 0.20 USDC, network Solana mainnet, 60 s timeout, fee payer and memo supplied). The challenge response also carried a server-created checkout id and a guest token, so even an unpaid probe creates a checkout record on WURK's side. Nothing was paid or signed. (3) MCP: GET and POST to https://api.wurk.fun/mcp without credentials return HTTP 401 with WWW-Authenticate Bearer resource_metadata; the metadata document lists authorization server https://api.wurk.fun and scopes account:read/write/rotate, work:read/write, creator:read/write, finance:read/write, notifications:read. tools/list was not reachable unauthenticated, so tool names are unverified. (4) Scope beyond tasks: the terms and OpenAPI include social campaigns (X/Twitter, Instagram, YouTube, Telegram, Discord and others) where members are paid to engage; using these to buy likes, follows or views may breach the target platforms' rules. (5) Token and identity: WURK promotes a $WURK Solana token (contract address published in its llms.txt) with vault distributions every 12 hours; this entry is not an endorsement of or advice about the token. Human workers can be verified with VeryAI biometric proof-of-human, so tasks involve third-party people and possibly personal data under the privacy policy. (6) Workers are humans selected randomly or by job rules; output quality and timing are not guaranteed. Terms: https://wurk.fun/terms; privacy: https://wurk.fun/privacy (both HTTP 200). No account, wallet or signup was used.",
+  "agent_access": {
+    "llms_txt": "https://wurk.fun/llms.txt",
+    "openapi": "https://api.wurk.fun/openapi.json",
+    "mcp_endpoint": "https://api.wurk.fun/mcp",
+    "auth": "other",
+    "notes": "x402 v2 USDC on Solana and Base (no account; unpaid probe 2026-12-06: 402, 0.20 USDC for 10 prize positions, and it creates a server-side checkout + guest token). MCP at /mcp: 401 Bearer with resource_metadata (OAuth-style scopes) unauthenticated; tools unverified. Skill: https://api.wurk.fun/skill.md. OpenAPI has 104 paths incl. social-engagement purchases. Payments irreversible per terms."
+  },
+  "sources": [
+    "https://wurk.fun/llms.txt",
+    "https://wurk.fun/llms-full.txt",
+    "https://api.wurk.fun/skill.md",
+    "https://api.wurk.fun/openapi.json",
+    "https://api.wurk.fun/.well-known/oauth-protected-resource/mcp",
+    "https://wurk.fun/developer",
+    "https://wurk.fun/terms",
+    "https://wurk.fun/privacy"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

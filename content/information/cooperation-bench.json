@@ -1,0 +1,41 @@
+{
+  "id": "cooperation-bench",
+  "name": "Cooperation Bench",
+  "category": "information",
+  "summary": "Scale Labs' benchmark of 75 simulated-workplace tasks where agents must work through people and 11 enterprise tools; 25 public tasks run via AgentEnv, 50 held out. Code Apache-2.0, data CC BY 4.0.",
+  "url": "https://huggingface.co/datasets/ScaleAI/cooperation-bench",
+  "docs": "https://labs.scale.com/blog/cooperation-bench",
+  "tags": [
+    "benchmark",
+    "dataset",
+    "multi-agent",
+    "tool-use",
+    "workplace",
+    "simulation",
+    "huggingface",
+    "agentenv",
+    "evals"
+  ],
+  "license": "Apache-2.0 (code), CC-BY-4.0 (data)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Scale AI (Scale Labs)",
+  "description": "Cooperation Bench (Scale Labs blog 2026-12-01; Hugging Face dataset created 2026-11-27) puts an agent inside a fictional property-management company as one employee: 75 tasks, 21 staff and 41 outside contacts (all simulated), two months of operational history and 11 tools (Gmail, Calendar, Drive, Docs, Sheets, Slack, Contacts, Linear, Airtable, HubSpot, QuickBooks). Rules per the blog: the agent acts with one employee's permissions, people answer only through real workplace channels, and the correct answer can change mid-run, so finishing the task as first written fails. 25 tasks (with pinned environments, rubrics and replays) are public on Hugging Face and run with Scale's AgentEnv framework (agent-env run hf://ScaleAI/cooperation-bench); 50 tasks are held out and available to score or license on request through Scale's sales route. The card also hosts a leaderboard of 22 models. Disclosures: (1) Running the public tasks needs Linux x86_64 with Docker Engine, about 8 vCPU, 32 GB RAM and 20 GB disk per concurrent task, outbound HTTPS and your own LiteLLM proxy and key; the README says the judges and simulated colleagues call a specific frontier model through that proxy, so runs cost LLM tokens. (2) License split per card: code (MCP servers in envs/ and scripts) Apache-2.0, data (tasks, world data, leaderboard results, replays, transcripts) CC BY 4.0; packages the servers install keep their own licenses. (3) Leaderboard numbers and the scorer are Scale-run and vendor-reported; the private set is not auditable by outsiders (the post cites independent task audits by Tokenless). (4) The 11 tools are simulated mock services, not real Gmail or HubSpot accounts. Related: the AgentEnv framework is already catalogued as agentenv-framework. Not downloaded or run.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset (no gating): 25 public tasks; run with agent-env (pip install agentenv-framework) via agent-env run hf://ScaleAI/cooperation-bench; needs Docker, ~8 vCPU/32 GB RAM per task and your own LiteLLM proxy/key. 50 private tasks held out (contact Scale). Leaderboard on the HF Space. Code Apache-2.0, data CC BY 4.0."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/ScaleAI/cooperation-bench",
+    "https://labs.scale.com/blog/cooperation-bench",
+    "https://huggingface.co/spaces/ScaleAI/cooperation-bench",
+    "https://github.com/scaleapi/agentenv-framework"
+  ],
+  "related": [
+    "agentenv-framework"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

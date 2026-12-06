@@ -1,0 +1,38 @@
+{
+  "id": "trajector-swe-20k",
+  "name": "Trajector-SWE-20K",
+  "category": "information",
+  "summary": "PublicAI's 20,000 consented, redacted real coding-agent sessions: 2,000-session open sample on Hugging Face, other 18,000 gated by manual request. ODC-BY; no re-hosting.",
+  "url": "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample",
+  "docs": "https://arxiv.org/abs/2612.02919",
+  "tags": [
+    "dataset",
+    "coding-agents",
+    "trajectories",
+    "reasoning",
+    "real-user-data",
+    "huggingface",
+    "swe",
+    "gated",
+    "neurips-2026"
+  ],
+  "license": "ODC-By-1.0",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "PublicAI (publicai-dev)",
+  "description": "Trajector-SWE-20K is a public dataset of 20,000 real coding-agent sessions collected with PublicAI's Trajector plugin from developers who authorized publication; released with the paper “Actions Without Reasons” (arXiv 2612.02919, submitted 2 Dec 2026, NeurIPS 2026 workshop), which reports 775K assistant turns and only 17.6 non-empty reasoning blocks per 100 turns and studies synthesizing the missing reasoning. Data: gzip JSONL, one session per line with session_id, model, thinking_effort, system, tools and messages. The open sample (publicai-dev/Trajector-SWE-20K-sample, 2,000 sessions, 78,053 assistant turns, 78,273 tool calls) is downloadable without login; the other 18,000 sessions are in publicai-dev/Trajector-SWE-20K, which is gated with manual approval (form asks name, business email, company, country and agreement to terms). Code for the paper: github.com/PublicAI01/action-grounded-reasoning. Disclosures: (1) Real developer data. Sessions were redacted (credentials, contact details, embedded files replaced by a frozen pattern-based pipeline; flagged sessions removed), but the card says redaction is pattern-based and not exhaustive, so residual credentials or personal details may remain; do not use the data to identify individuals or try any remaining credential; report residuals to opensource@publicai.io. The sample's extra screening skips lines without credential keywords. (2) License terms go beyond plain ODC-BY: the cards ask users not to re-host, mirror or re-upload the sessions anywhere, and derived models, statistics and annotations are allowed if they do not reproduce sessions and cite the dataset. (3) Access to the 18,000-session part needs a human-reviewed request, so an agent cannot fetch it autonomously. (4) Sessions come from Trajector plugin users; terms at https://trajector.publicai.io/terms (HTTP 200). (5) Dataset is mostly English and Chinese. Hugging Face metadata when read: the full repo was created 2026-09-04 and last modified 2026-11-07, the sample was created 2026-11-07; the paper and public sample are the Dec 2026 launch. Not downloaded here.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Open 2,000-session sample on Hugging Face (no login); the other 18,000 sessions are gated by manual approval (name, business email, company, agreement). Card asks: no re-hosting or re-upload, no use of residual credentials. Redaction pattern-based, not exhaustive. No API, MCP or llms.txt; use datasets / HF Hub."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample",
+    "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K",
+    "https://arxiv.org/abs/2612.02919",
+    "https://trajector.publicai.io/terms"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

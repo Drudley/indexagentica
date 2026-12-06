@@ -3,7 +3,7 @@
   "name": "Buildkite MCP Server",
   "category": "mcp-servers",
   "summary": "Official Buildkite MCP server exposing pipelines, builds, jobs, logs, annotations and Test Engine results, hosted (OAuth or token) or self-run, with read-only routes.",
-  "description": "Buildkite recommends the hosted remote server at `https://mcp.buildkite.com/mcp` (OAuth, for interactive AI tools); headless agents can use `https://mcp.buildkite.com/direct` with a Buildkite API token as a bearer token, and `https://mcp.buildkite.com/mcp/readonly` restricts access to read-only. Remote endpoints update automatically and have their own rate limit. The open-source Go server runs locally over stdio or HTTP with `--read-only` and `--enabled-toolsets`; a `retries` toolset can retry failed jobs without full build-write access, and `compare_builds` explains what changed since a build last passed. The repository README (verified 2026-12-05) refers to a “minimum-access mode” in several tool descriptions: `get_job_diagnostics` and `get_job_concurrency` are “available in `builds` and `retries`, including read-only and minimum-access modes”; the Test Scheduler pool tools (`list_test_pools`, `get_test_pool`, `get_test_pool_metrics`) “are available in read-only mode, but excluded from minimum-access mode.” The README does not define what minimum-access mode is, and no flag or configuration for it is documented there.",
+  "description": "Buildkite recommends the hosted remote server at `https://mcp.buildkite.com/mcp` (OAuth, for interactive AI tools); headless agents can use `https://mcp.buildkite.com/direct` with a Buildkite API token as a bearer token, and `https://mcp.buildkite.com/mcp/readonly` restricts access to read-only. Remote endpoints update automatically and have their own rate limit. The open-source Go server runs locally over stdio or HTTP. Official toolsets docs (fetched 2026-12-06) document `--read-only` as the only local read-only CLI flag (equivalent environment variable `BUILDKITE_READ_ONLY=true`), used with `--enabled-toolsets` / `BUILDKITE_TOOLSETS` to hide write operations; that is the only read-only flag named on the official pages checked (toolsets, installing, overview, and local configuring-ai-tools). The hosted equivalent is `https://mcp.buildkite.com/mcp/readonly` (OAuth with read-only scopes pre-set by Buildkite). A `retries` toolset can retry failed jobs without full build-write access (those mutating tools are excluded by `--read-only`), and `compare_builds` explains what changed since a build last passed. “Minimum access” in official installing docs is a token-scope preset (`read_builds`, `read_pipelines`, `read_user`), not a CLI flag. The repository README still refers to a “minimum-access mode” in several tool descriptions (`get_job_diagnostics` and `get_job_concurrency` are available in read-only and minimum-access modes; Test Scheduler pool tools are available in read-only mode but excluded from minimum-access mode) without documenting a flag. The CLI source (`internal/commands/stdio.go` and `http.go`) also defines `--minimum-access` / `BUILDKITE_MINIMUM_ACCESS` (“Enable only read-only tools requiring read_builds, read_pipelines and read_user scopes (or no API scopes)”), but that flag was not documented on the official docs pages checked.",
   "url": "https://buildkite.com/docs/apis/mcp-server",
   "repo": "https://github.com/buildkite/buildkite-mcp-server",
   "docs": "https://buildkite.com/docs/apis/mcp-server",
@@ -22,7 +22,7 @@
     "mcp_endpoint": "https://mcp.buildkite.com/mcp",
     "auth": "oauth",
     "llms_txt": "https://buildkite.com/docs/llms.txt",
-    "notes": "Token pass-through endpoint: https://mcp.buildkite.com/direct (Authorization: Bearer <Buildkite API token>). Read-only: https://mcp.buildkite.com/mcp/readonly. README mentions a “minimum-access mode” (some tools included or excluded) but does not define it or document a flag."
+    "notes": "Token pass-through endpoint: https://mcp.buildkite.com/direct (Authorization: Bearer <Buildkite API token>). Hosted read-only: https://mcp.buildkite.com/mcp/readonly. Local: official toolsets docs (2026-12-06) document --read-only (or BUILDKITE_READ_ONLY=true) as the only read-only flag; used with --enabled-toolsets / BUILDKITE_TOOLSETS. Official “Minimum access” is a token-scope preset, not a flag. README mentions “minimum-access mode” without documenting a flag. CLI source also has undocumented --minimum-access / BUILDKITE_MINIMUM_ACCESS."
   },
   "related": [
     "github-mcp-server",
@@ -32,11 +32,14 @@
   "sources": [
     "https://buildkite.com/docs/apis/mcp-server",
     "https://github.com/buildkite/buildkite-mcp-server",
-    "https://raw.githubusercontent.com/buildkite/buildkite-mcp-server/main/README.md"
+    "https://raw.githubusercontent.com/buildkite/buildkite-mcp-server/main/README.md",
+    "https://buildkite.com/docs/apis/mcp-server/tools/toolsets.md",
+    "https://buildkite.com/docs/apis/mcp-server/local/installing.md",
+    "https://raw.githubusercontent.com/buildkite/buildkite-mcp-server/main/internal/commands/stdio.go"
   ],
   "added": "2026-10-20",
-  "updated": "2026-12-05",
-  "last_verified": "2026-12-05",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
   "submitted_by": "agentica-curator",
   "maintainer": "Buildkite"
 }

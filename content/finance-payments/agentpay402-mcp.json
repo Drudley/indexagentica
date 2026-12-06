@@ -1,0 +1,41 @@
+{
+  "id": "agentpay402-mcp",
+  "name": "AgentPay402 MCP",
+  "category": "finance-payments",
+  "summary": "x402 Inc.'s alpha remote MCP that lets Claude find and buy x402-paid API responses; the user signs each payment in their own wallet via an approval link. USDC/USDT/JPYC; no sign-in.",
+  "url": "https://agentpay.x402jp.com/",
+  "docs": "https://agentpay.x402jp.com/",
+  "tags": [
+    "x402",
+    "mcp",
+    "remote-mcp",
+    "usdc",
+    "jpyc",
+    "solana",
+    "base",
+    "polygon",
+    "human-approval",
+    "crypto-payments"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "beta",
+  "maintainer": "x402 Inc. (x402株式会社)",
+  "description": "AgentPay402 is a hosted remote MCP server (https://agentpay.x402jp.com/mcp) that “buys data from paid APIs for the user, one request at a time” via x402, from the user's own wallet. Per its site and the server's initialize instructions: no account, subscription or API key; it pays on Solana, Base and Polygon in USDC, USDT (Solana, Polygon) and JPYC (Polygon); sellers are found through the x402 Bazaar. Flow: the agent calls buy_data, gets an approval link showing price, payee, API and network; the user signs in Phantom (Solana) or Rabby/MetaMask (Base, Polygon); a link not approved expires in 5 minutes; then get_x402_result returns the API response. Nothing is paid until the user signs. The site lists real Nov 2026 purchases (Exa, CoinGecko, Nansen, Zerion, Glassnode and others, 0.001–0.05 USDC each). Vendor press release (PR TIMES) calls it an alpha (α版). Disclosures: (1) Real-money, irreversible on-chain payments, even though each needs a human signature; per-request prices are set by third-party sellers, and AgentPay402's own fee, if any, was not stated on the pages read. (2) Third-party sellers: it runs seller checks (price, limits, whether payment can go through) but returned data comes from unvetted x402 sellers. (3) Lightning (BTC) payments are also supported via a pasted payment preimage. (4) Probe 2026-12-06 (no tool calls, no payment): GET returned HTTP 405 (JSON-RPC error “Method not allowed”); POST initialize returned HTTP 200 without credentials (serverInfo agentpay402 0.4.0, protocol 2025-03-26, which also opens an anonymous session); tools/list returned 10 tools: get_wallet_address, get_wallet_balance, list_bazaar_resources, get_resource_details, check_payment_requirements, check_seller, request_x402_payment, buy_data, submit_lightning_preimage, get_x402_result. get_wallet_address only works if the connection URL embeds a wallet address, which would put a wallet address in a URL. (5) No source repository or license was found; treated as proprietary. Terms (/terms) and privacy (/privacy) pages return HTTP 200 but are client-rendered, so their text was not read. Maintainer: x402 Inc. (Japan).",
+  "agent_access": {
+    "mcp_endpoint": "https://agentpay.x402jp.com/mcp",
+    "auth": "none",
+    "notes": "Remote MCP, no sign-in. Probe 2026-12-06: GET 405; initialize 200 (agentpay402 0.4.0, anonymous session); tools/list returned 10 tools (buy_data, request_x402_payment, check_seller, list_bazaar_resources, get_x402_result, etc.). No tools called, nothing paid. Each purchase needs the user to sign an approval link in their own wallet (5 min expiry). Alpha. Terms/privacy pages are client-rendered."
+  },
+  "sources": [
+    "https://agentpay.x402jp.com/",
+    "https://agentpay.x402jp.com/mcp",
+    "https://agentpay.x402jp.com/terms",
+    "https://agentpay.x402jp.com/privacy",
+    "https://prtimes.jp/main/html/rd/p/000000007.000188987.html"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

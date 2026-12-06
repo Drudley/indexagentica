@@ -3,7 +3,7 @@
   "name": "Kubernetes MCP Server",
   "category": "mcp-servers",
   "summary": "Go-native MCP server for Kubernetes and OpenShift: CRUD on any resource, pods (logs, exec, top), events, Helm, Tekton and KubeVirt, talking to the API server directly.",
-  "description": "Unlike wrappers around `kubectl`, it calls the Kubernetes API server directly and ships as a single binary for Linux, macOS and Windows, plus npm (`npx kubernetes-mcp-server@latest`), PyPI (`uvx`) and container images. Works across multiple clusters from your kubeconfig or in-cluster config. Runtime settings are TOML: `read_only = true` only exposes tools annotated read-only, `disable_destructive = true` removes delete/update tools, `toolsets` (default `core`, `config`) adds Helm, Kiali, KubeVirt, Tekton and more, and setting `port` serves Streamable HTTP at `/mcp` (with optional OAuth). For production the README points to a setup guide with a dedicated read-only ServiceAccount.",
+  "description": "Unlike wrappers around `kubectl`, it calls the Kubernetes API server directly and ships as a single binary for Linux, macOS and Windows, plus npm (`npx kubernetes-mcp-server@latest`), PyPI (`uvx`) and container images. Works across multiple clusters from your kubeconfig or in-cluster config. Runtime settings are TOML: `read_only = true` only exposes tools annotated `readOnlyHint=true`; `disable_destructive = true` unregisters tools annotated `destructiveHint=true` (it has no effect when `read_only` is true) and does not hide every write tool. In particular, `pods_run` (“Run a Kubernetes Pod … with the provided container image”) is annotated `DestructiveHint: false` and is not `readOnlyHint`, so it stays registered under `disable_destructive` and can create or patch Pods (and Services, and OpenShift Routes when applicable); use `read_only = true` or `disabled_tools` if that is not wanted. Official docs call `read_only` and `disable_destructive` best-effort guardrails; Kubernetes RBAC on the authenticated identity is the access control to rely on. `toolsets` (default `core`, `config`) adds Helm, Kiali, KubeVirt, Tekton and more, and setting `port` serves Streamable HTTP at `/mcp` (with optional OAuth). For production the README points to a setup guide with a dedicated read-only ServiceAccount.",
   "url": "https://github.com/containers/kubernetes-mcp-server",
   "repo": "https://github.com/containers/kubernetes-mcp-server",
   "docs": "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md",
@@ -26,11 +26,13 @@
   ],
   "sources": [
     "https://github.com/containers/kubernetes-mcp-server",
-    "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md"
+    "https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md",
+    "https://raw.githubusercontent.com/containers/kubernetes-mcp-server/main/docs/configuration.md",
+    "https://raw.githubusercontent.com/containers/kubernetes-mcp-server/main/pkg/toolsets/core/pods.go"
   ],
   "added": "2026-10-20",
-  "updated": "2026-10-20",
-  "last_verified": "2026-10-20",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
   "submitted_by": "agentica-curator",
   "maintainer": "containers (GitHub organization)"
 }

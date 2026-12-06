@@ -1,0 +1,48 @@
+{
+  "id": "skillmd",
+  "name": "SkillMD",
+  "category": "skills",
+  "summary": "Open SKILL.md skill registry with MIT toolchain (get-skill CLI, hosted MCP, GitHub Action, linter/scanner) to search, lint, publish and install third-party skills; size claims 860K–1.7M.",
+  "url": "https://skillmd.com",
+  "repo": "https://github.com/skillmds/SkillMD",
+  "docs": "https://skillmd.com/docs",
+  "tags": [
+    "skills",
+    "skill-md",
+    "registry",
+    "mcp",
+    "remote-mcp",
+    "linter",
+    "security-scanner",
+    "cli",
+    "github-action",
+    "openapi"
+  ],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "SkillMD (skillmds)",
+  "description": "SkillMD (skillmd.com) is a registry of Agent Skills (SKILL.md folders) for Claude Code, Cursor, Codex and dozens of other agents, plus the open-source toolchain behind it (github.com/skillmds/SkillMD, MIT; latest release v1.5.1 on 2026-11-30): the get-skill npm package (CLI skillmd: search, add, lint, scan, init, publish; and an MCP server), @skillmds/core (parser, nine lint rules, line-aware security scanner with capability flags docs_only, network_calls, executes_scripts, reads_secrets, untrusted_install, 0–100 quality score) and a GitHub Action. Public API at api.skillmd.com (e.g. /v1/search, /v1/skills/<owner>/<name>, raw SKILL.md), OpenAPI at skillmd.com/openapi.json and llms.txt. Hosted MCP server https://api.skillmd.com/mcp (Streamable HTTP). Disclosures: (1) Third-party content at scale: skills are written by many publishers; the registry says each is linted, security-scanned and pinned to a commit with a verdict, but a verdict is not a guarantee, so treat installed skills as untrusted instructions and review any that run scripts or read secrets (skillmd add --deny executes_scripts exists for this). (2) Inconsistent counts: the README says 1,000,000+ skills from 30,000+ publishers, llms.txt says 1,726,342 skills (2,272 verified) from 100,453 authors, and the MCP server's own description says 860,000+; treat registry size as unreliable. (3) MCP probe 2026-12-06 of https://api.skillmd.com/mcp (no tool calls): GET returned HTTP 405 (“Use POST”), POST initialize returned HTTP 200 without credentials (serverInfo skillmd 1.1.1, protocol 2025-03-26), tools/list returned 5 tools: skillmd_search, skillmd_get, skillmd_download, skillmd_trending, skillmd_recommend. The README lists a different set (including skillmd_install, skillmd_lint, skillmd_list_saved), so the README describes the local get-skill server, not the hosted one. Note skillmd.com/mcp is a docs page, not the endpoint. (4) Publishing and saved skills need a SkillMD account/token (skillmd login, SKILLMD_TOKEN); searching and installing do not. Terms and privacy (both effective 2026-07-12) at skillmd.com/terms and /privacy (HTTP 200); privacy says it collects account information and does not sell data. The npx install path was not run.",
+  "agent_access": {
+    "llms_txt": "https://skillmd.com/llms.txt",
+    "openapi": "https://skillmd.com/openapi.json",
+    "mcp_endpoint": "https://api.skillmd.com/mcp",
+    "auth": "none",
+    "notes": "Hosted MCP probe 2026-12-06: GET 405; initialize 200 without auth (skillmd 1.1.1); tools/list = 5 tools (search, get, download, trending, recommend); no tools called. Search/install need no account; publish and saved skills need skillmd login/SKILLMD_TOKEN. Local: npx get-skill (not run). Registry skills are third-party: review before use; counts inconsistent (860K/1M/1.7M)."
+  },
+  "sources": [
+    "https://skillmd.com/",
+    "https://skillmd.com/llms.txt",
+    "https://skillmd.com/openapi.json",
+    "https://skillmd.com/docs/mcp",
+    "https://github.com/skillmds/SkillMD",
+    "https://raw.githubusercontent.com/skillmds/SkillMD/main/README.md",
+    "https://api.skillmd.com/mcp",
+    "https://skillmd.com/terms",
+    "https://skillmd.com/privacy"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

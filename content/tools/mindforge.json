@@ -1,0 +1,39 @@
+{
+  "id": "mindforge",
+  "name": "MindForge",
+  "category": "tools",
+  "summary": "MIT-licensed local-first memory for AI agents in one encrypted SQLite file, with a 90-tool MCP server, Python SDK, CLI and REST API. Self-reported benchmarks; single maintainer; v6.8.4.",
+  "url": "https://github.com/opok-ops/MindForge",
+  "repo": "https://github.com/opok-ops/MindForge",
+  "docs": "https://opok-ops.github.io/MindForge/",
+  "tags": [
+    "memory",
+    "mcp",
+    "sqlite",
+    "local-first",
+    "encryption",
+    "rest-api",
+    "python",
+    "gdpr",
+    "knowledge-graph"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "opok-ops (Gu Fengyu)",
+  "description": "MindForge (PyPI mindforge-memory) is lifelong agent memory “in one local SQLite file — encrypted at rest, millisecond recall, no cloud”. README (v6.8.4, release notes up to 2026-12-04): four memory tiers with Ebbinghaus-style decay, knowledge graph, hybrid retrieval (TF-IDF, FTS5, fuzzy, plus a vector path with the embedding extra), AES-256-GCM encryption with scrypt, an MCP server with 90 tools, a Python SDK, a CLI, a REST API and a local read-only dashboard; GDPR report/export/erase tools; MINDFORGE_READONLY=1 makes REST reject writes and MCP expose only read-only tools. GitHub when read: MIT, 3 stars, default branch master, last push 2026-12-05. Disclosures: (1) Benchmarks are self-reported (for example search p50 3.0 ms at 100k entries, LoCoMo 51.5% judged by other models per the changelog; LongMemEval not yet run); not independently reproduced. (2) The README itself says it is single-machine by design with no horizontal-scaling path, and the project history begins in git on 2026-07-17 after an earlier pre-git period. (3) Optional embedding backends include sentence-transformers (a model downloads on first vector search), OpenAI, Ollama or a custom HTTP endpoint, so memory text can leave the machine if you choose a hosted backend. (4) Encrypted stores need MINDFORGE_PASSWORD in the environment for non-interactive MCP/REST use; MINDFORGE_API_KEY gates REST/MCP actors, otherwise callers are anonymous and see only PUBLIC memories. (5) 90 tools is a large surface for a model; use read-only mode for untrusted agents. (6) Single maintainer with contact details in the README. Not installed or run; local server, no hosted endpoint probed.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Local library/CLI/MCP/REST, no hosted endpoint: pip install mindforge-memory (not run). MCP server with 90 tools; REST API with optional MINDFORGE_API_KEY (else anonymous = PUBLIC memories only); MINDFORGE_READONLY=1 for least privilege; MINDFORGE_PASSWORD for encrypted stores. Optional embeddings may download a model or call OpenAI/Ollama/custom HTTP."
+  },
+  "sources": [
+    "https://github.com/opok-ops/MindForge",
+    "https://raw.githubusercontent.com/opok-ops/MindForge/master/README.md",
+    "https://raw.githubusercontent.com/opok-ops/MindForge/master/LICENSE",
+    "https://opok-ops.github.io/MindForge/"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}

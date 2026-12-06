@@ -16,18 +16,22 @@
   "agent_access": {
     "mcp_endpoint": "https://mcp.sentry.dev/mcp",
     "auth": "oauth",
-    "notes": "Repo is getsentry/toolkit (github.com/getsentry/sentry-mcp 301s there; that 301 URL is not a source). GitHub API license is NOASSERTION; LICENSE.md is FSL-1.1-Apache-2.0."
+    "notes": "Repo is getsentry/toolkit (github.com/getsentry/sentry-mcp 301s there; that 301 URL is not a source). GitHub API license is NOASSERTION; LICENSE.md is FSL-1.1-Apache-2.0. Remote MCP: https://mcp.sentry.dev/mcp, OAuth. Local: README recommends `sentry mcp`; `npx @sentry/mcp-server` is documented as legacy (npm latest 4.6.0 as of 2026-12-06). cli@4.6.0 toolDefinitions.json: 79 direct tools (82 including 3 deprecated catalog wrappers). Inspect skill is described as read-only but still includes two readOnlyHint=false tools: onboarding_status_update and submit_feedback_to_sentry_team. No tools/list probe; curl|sh installer not run."
   },
   "sources": [
     "https://github.com/getsentry/toolkit",
     "https://mcp.sentry.dev",
     "https://raw.githubusercontent.com/getsentry/toolkit/main/LICENSE.md",
-    "https://api.github.com/repos/getsentry/toolkit"
+    "https://api.github.com/repos/getsentry/toolkit",
+    "https://raw.githubusercontent.com/getsentry/toolkit/main/README.md",
+    "https://www.npmjs.com/package/@sentry/mcp-server",
+    "https://raw.githubusercontent.com/getsentry/toolkit/cli@4.6.0/packages/mcp-core/src/toolDefinitions.json",
+    "https://cli.sentry.dev/commands/mcp/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-12-05",
-  "last_verified": "2026-12-05",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
   "submitted_by": "agentica-curator",
   "maintainer": "Sentry",
-  "description": "Sentry's remote MCP server for coding-agent debugging workflows over the Sentry API, documented at https://mcp.sentry.dev. Verified 2026-12-05: https://github.com/getsentry/sentry-mcp returns HTTP 301 to https://github.com/getsentry/toolkit (the 301 URL is not cited as a source). The toolkit repository README identifies this repo as containing the Sentry CLI, the Sentry MCP server, and shared packages. License: the GitHub API reports the toolkit repo license as spdx_id NOASSERTION (key “other”, name “Other”); LICENSE.md in the repository is “Functional Source License, Version 1.1, Apache 2.0 Future License”, abbreviation FSL-1.1-Apache-2.0 (Permitted Purpose excludes Competing Use; Apache-2.0 after two years). The license field follows LICENSE.md, not the GitHub API label."
+  "description": "Sentry's remote MCP server for coding-agent debugging workflows over the Sentry API, documented at https://mcp.sentry.dev. Verified 2026-12-05: https://github.com/getsentry/sentry-mcp returns HTTP 301 to https://github.com/getsentry/toolkit (the 301 URL is not cited as a source). The toolkit repository README identifies this repo as containing the Sentry CLI, the Sentry MCP server, and shared packages. License: the GitHub API reports the toolkit repo license as spdx_id NOASSERTION (key “other”, name “Other”); LICENSE.md in the repository is “Functional Source License, Version 1.1, Apache 2.0 Future License”, abbreviation FSL-1.1-Apache-2.0 (Permitted Purpose excludes Competing Use; Apache-2.0 after two years). The license field follows LICENSE.md, not the GitHub API label. Tool surface and local install (verified 2026-12-06 against npm `@sentry/mcp-server` 4.6.0, published 2026-12-06 04:29 CET, and the matching toolkit tag `cli@4.6.0` file `packages/mcp-core/src/toolDefinitions.json`): that catalog lists 82 tools, of which 79 have surface `direct` and 3 are deprecated catalog wrappers (`search_events`, `get_ai_conversation_details`, `search_ai_conversations`). The inspect skill (`inspect`, defaultEnabled, described in source as “Read-only access to core Sentry data…”) still exposes two tools annotated `readOnlyHint: false`: `submit_feedback_to_sentry_team` (listed among inspect's 51 published skill tools; posts feedback to Sentry MCP maintainers, not the user's org) and `onboarding_status_update` (skills: all skills, omitted from published skill-definition lists via `includeInSkillDefinitions: false`, but still enabled whenever inspect is granted; reports progress to Sentry's agentic onboarding UI). Neither is annotated `destructiveHint`. The toolkit README recommends running the local stdio server with the Sentry CLI command `sentry mcp` (uses the CLI login, so the MCP config needs no token). A section titled “Legacy: npx @sentry/mcp-server” says the npm package still ships the same server, bundled without the rest of the CLI, for clients that launch it through npx. Remote endpoint remains `https://mcp.sentry.dev/mcp` (OAuth; first connection triggers sign-in). Docs also show a `curl https://cli.sentry.dev/install | bash` CLI installer; that was not run here. Tool counts are from the published definitions, not from a live tools/list probe."
 }

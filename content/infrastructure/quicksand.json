@@ -1,0 +1,39 @@
+{
+  "id": "quicksand",
+  "name": "Quicksand",
+  "category": "infrastructure",
+  "summary": "Microsoft's MIT-licensed Python library that boots hardware-isolated QEMU Linux VMs for AI agents on macOS, Windows or Linux from any OCI image, without Docker or root; network-isolated by default.",
+  "url": "https://github.com/microsoft/quicksand",
+  "repo": "https://github.com/microsoft/quicksand",
+  "docs": "https://microsoft.github.io/quicksand/",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "qemu",
+    "python",
+    "oci",
+    "snapshots",
+    "isolation",
+    "local",
+    "agent-sandbox"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "Microsoft (microsoft/quicksand)",
+  "description": "Quicksand (PyPI: quick-sandbox) “gives AI agents hardware-isolated Linux VMs with zero system dependencies”: install with pip on macOS, Windows or Linux and boot any Docker or OCI image with no Docker daemon or root privileges required, then drive it through an async Python API (execute commands with streaming stdin/stdout, host file mounts, port forwarding in both directions, snapshot/restore, guest OS users) or the quicksand CLI. The README's release list shows quick-sandbox v0.14.0 / quicksand-core v0.15.0 / quicksand-kernel v0.1.0 dated 2026-12-03 (dockerless OCI pulls from Docker Hub, GHCR or any OCI registry; Alpine ~8 MB and Ubuntu ~48 MB images share one kernel package). GitHub: MIT, 445 stars, repo created 2026-04-14, last push 2026-12-05 when read. Disclosures: (1) Sandboxes are network-isolated by default; internet access is opt-in via NetworkMode.FULL, and port forwards can expose guest ports to the host or host services to the guest, which weakens isolation if used carelessly. (2) It bundles QEMU and a guest kernel, so installs download large binary wheels; pre-built desktop/agent sandbox images are pulled from GHCR as OCI images. (3) Versions are 0.x, so APIs may change. (4) The repo lives under the microsoft organization but the README does not describe it as a supported Microsoft product; no support terms were found. Library only: no hosted service, no MCP endpoint, no account or API key. Not installed or run here; claims are from the README, LICENSE (MIT) and GitHub API.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Python library and CLI, not a hosted API: pip install quick-sandbox; boots OCI images in QEMU VMs locally (no Docker daemon or root). Network-isolated by default; NetworkMode.FULL opts in. No MCP server or llms.txt found. v0.14.0 dated 2026-12-03. Not installed or run."
+  },
+  "sources": [
+    "https://github.com/microsoft/quicksand",
+    "https://raw.githubusercontent.com/microsoft/quicksand/main/README.md",
+    "https://raw.githubusercontent.com/microsoft/quicksand/main/LICENSE",
+    "https://microsoft.github.io/quicksand/"
+  ],
+  "added": "2026-12-06",
+  "updated": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "agentica-curator"
+}
