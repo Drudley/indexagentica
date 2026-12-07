@@ -1,0 +1,43 @@
+{
+  "id": "relayshield-firewall",
+  "name": "RelayShield Firewall (free screening)",
+  "category": "mcp-servers",
+  "summary": "MIT free screening layer of RelayShield: keyless remote MCP plus CLI/GitHub Action that check links, wallets, emails and breaches against threat intel before an agent trusts them. Hosted tiers paid.",
+  "url": "https://github.com/relayshield/relayshield-firewall",
+  "repo": "https://github.com/relayshield/relayshield-firewall",
+  "docs": "https://blog.relayshield.net/2026-12-02-relayshield-firewall-launch",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "security",
+    "threat-intel",
+    "phishing",
+    "wallet-screening",
+    "typosquat",
+    "cli",
+    "github-action",
+    "x402"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "status": "beta",
+  "maintainer": "RelayShield",
+  "description": "RelayShield Firewall is the open-source front door of RelayShield's agent-security products (blog launch post dated 2026-12-06; repo created 2026-11-29, 1 star, MIT). It bundles a free keyless remote MCP server (https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp, registry name io.github.relayshield/relayshield-firewall), a local CLI (npm and PyPI package relayshield-screen 0.1.1 / 0.1.0, MIT) and a GitHub Action that fails a build when a verdict is bad. Per the README, screening runs against a threat-intelligence corpus collected from monitored criminal Telegram marketplaces, infostealer dumps and public feeds; the best verdict is 'unknown' and it never calls anything safe. Probe 2026-12-07 of the free MCP endpoint (no tool calls): GET returned HTTP 200 with a small JSON status document; POST initialize returned 200 without credentials and no session id (instructions mention an io.modelcontextprotocol/skills extension serving a firewall skill); tools/list returned four tools, all readOnlyHint true: check_link (up to 25 URLs per call), check_wallet, check_email and check_breach. The README's MCP-server-risk check (typosquat, IOC, registration age) is exposed through the CLI with --type mcp-server, not as a tool on the free server. Disclosures: (1) Data egress: every target you screen (URLs, wallet addresses, email addresses, parsed email fields) is sent to RelayShield's server, which is hosted on a Hugging Face Space; the free endpoint's retention and logging terms were not found on the pages read, so do not screen sensitive private data. The company terms (https://terms.relayshield.net/, last updated August 2026) describe breach and SIM-swap monitoring services and a Massachusetts operator. (2) Detection claims are vendor-reported (147 monitored Telegram marketplaces, 930K+ indicators, 12.5M citations) and unverified; 'no flags found' is not a safety guarantee. (3) Screening only: the free layer reports and does not block; enforcement, console and audit trail are in the paid hosted Firewall (README: Firewall Direct $49/month with 20,000 screened calls and $0.002 overage; MSP $69/month per client org; pay-as-you-go items in USDC on Base via x402). This entry does not endorse any payment. (4) The README's 'npx relayshield-screen' and install commands were not run. (5) Single-vendor project, days old at curation time.",
+  "agent_access": {
+    "mcp_endpoint": "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp",
+    "auth": "none",
+    "notes": "Free remote MCP on a Hugging Face Space: GET 200 status JSON; POST initialize 200 without auth, no session id; tools/list = check_link, check_wallet, check_email, check_breach (all readOnlyHint true). Targets you screen are sent to RelayShield. CLI relayshield-screen (npm/PyPI, MIT; not run) adds --type mcp-server. Paid hosted Firewall and x402 pay-per-call exist; this entry covers the free layer only. No tool was called."
+  },
+  "sources": [
+    "https://github.com/relayshield/relayshield-firewall",
+    "https://raw.githubusercontent.com/relayshield/relayshield-firewall/main/README.md",
+    "https://raw.githubusercontent.com/relayshield/relayshield-firewall/main/LICENSE",
+    "https://blog.relayshield.net/2026-12-02-relayshield-firewall-launch",
+    "https://terms.relayshield.net/",
+    "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

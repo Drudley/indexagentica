@@ -1,0 +1,44 @@
+{
+  "id": "beginwithu-agent-skills",
+  "name": "beginwithu Agent Skills Collection",
+  "category": "skills",
+  "summary": "MIT catalog (v2.2.0, Dec 2, 2026) of 1,148 SKILL.md skills synced from 37 MIT/Apache-2.0 repos with source tiers, commit pins, lean presets and a web catalog; installs via npx skills or plugins.",
+  "url": "https://github.com/beginwithu/agent-skills",
+  "repo": "https://github.com/beginwithu/agent-skills",
+  "docs": "https://beginwithu.github.io/agent-skills/",
+  "tags": [
+    "skills",
+    "skill-md",
+    "catalog",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "plugin-marketplace",
+    "presets",
+    "aggregator"
+  ],
+  "license": "MIT (catalog); each skill keeps upstream MIT or Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "beginwithu",
+  "description": "beginwithu/agent-skills (repo created 2026-12-01, 13 stars when read, MIT; v2.0.0 on 2026-12-01 grew it from 347 to 1,197 skills, v2.1.0 trimmed it to 1,148 on 2026-12-02, v2.2.0 added a GitHub Pages web catalog on 2026-12-02) collects 1,148 installable SKILL.md skills from 37 MIT and Apache-2.0 upstream repositories plus one local skill, in 12 categories. Each third-party skill keeps its original LICENSE (checked in sync and CI) and is pinned to an upstream commit SHA and sync date in manifest.json and SOURCES.md; sources are tagged official (vendor repos such as Microsoft, Cloudflare, Stripe, Supabase, Sentry, Docker, Anthropic), curated or community. CATALOG.md and the web catalog show each skill's size and whether it is prompt-only or bundles executable scripts. Install per README: npx skills add beginwithu/agent-skills --skill <name>, ./scripts/install.sh with --target claude/antigravity/codex/cursor/gemini and 4-6 skill presets (core-swe, frontend-web, backend-data, linux-ops, writing-meta), or the Claude Code, Cursor and Codex plugin marketplaces (none run here). Disclosures: (1) Aggregator of third-party content: you are installing other authors' instructions and, for some skills, scripts; the README says each skill passes automated static security and license checks, which is not a guarantee, so review SKILL.md and any bundled scripts (use the --prompt-only filter or --info before installing). (2) The install script refuses more than 10 active skills without --force because context bloat makes skill descriptions compete; overlapping skills are flagged. (3) Small, days-old repository; counts changed between releases (1,197 to 1,148). (4) Several upstream vendor packs already have their own catalog entries, so this is a convenience mirror and not a replacement for the vendors' own repos. (5) A SECURITY.md exists in the repo. Not installed or run.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "GitHub repo plus static web catalog; install with npx skills add beginwithu/agent-skills --skill <name> or ./scripts/install.sh (symlink or --copy), or Claude Code /plugin marketplace add beginwithu/agent-skills (none run). 1,148 skills, 37 upstream MIT/Apache-2.0 repos pinned by SHA; some bundle scripts (filter --prompt-only). Review before installing."
+  },
+  "sources": [
+    "https://github.com/beginwithu/agent-skills",
+    "https://raw.githubusercontent.com/beginwithu/agent-skills/main/README.md",
+    "https://raw.githubusercontent.com/beginwithu/agent-skills/main/LICENSE",
+    "https://github.com/beginwithu/agent-skills/releases",
+    "https://beginwithu.github.io/agent-skills/"
+  ],
+  "related": [
+    "skillmd"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

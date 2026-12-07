@@ -1,0 +1,44 @@
+{
+  "id": "ai4sci-bench",
+  "name": "AI4Sci-Bench",
+  "category": "evals-observability",
+  "summary": "Scale Labs' 100-task benchmark of scientific-research agent workflows (33 public in an Apache-2.0 Harbor repo, sealed answers on a gated Hugging Face dataset); do-not-train canary; Scale-run results.",
+  "url": "https://github.com/scaleapi/ai4sci-benchmark-public",
+  "repo": "https://github.com/scaleapi/ai4sci-benchmark-public",
+  "docs": "https://labs.scale.com/ai4science",
+  "tags": [
+    "benchmark",
+    "science",
+    "research-agents",
+    "harbor",
+    "evals",
+    "agentic",
+    "canary",
+    "gated-dataset",
+    "huggingface",
+    "modal"
+  ],
+  "license": "Apache-2.0 (repo); CC-BY-4.0 gated dataset with no-train terms",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Scale AI (Scale Labs)",
+  "description": "AI4Sci-Bench (GitHub repo created 2026-12-05, Apache-2.0; Hugging Face gated dataset created 2026-12-05) has 100 research tasks contributed by collaborators from over 10 universities, institutions and national labs. Each task gives an agent real or expert-built scientific data and asks for a result a domain expert would accept (a measurement, prediction, transferable method, or verdict on a claim); a separate verifier grades only submitted files. Tiers: T1 known answer, T2 expert workflow on real data, T3 open problem graded against a sealed reference or a frozen published-method baseline. The public repo holds 33 of the 100 tasks packaged for Harbor (more promised); fields include life sciences, chemistry and materials, clinical health, physics and astronomy, neuroscience, mathematics and scientific ML. Run per README: install Harbor (harbor[modal]) and huggingface_hub, request the sealed files, fetch third-party inputs with tools/fetch_inputs.py (SHA-256 checked), then harbor run with an agent and model. Disclosures: (1) Verifiers need sealed files from the gated Hugging Face dataset ScaleAI/AI4SCI-bench: access is automatic after a form (name, affiliation, intended use) and an agreement not to train or fine-tune on the files, not to redistribute them and not to put them where evaluated agents can reach them; the dataset card lists cc-by-4.0 but the gate terms add these restrictions. 18 of the 33 tasks also build their agent inputs from the gated data. (2) Training is prohibited: repo files carry the canary string SCIAGENT-BENCHMARK-DO-NOT-TRAIN GUID d8ec8e24-034f-4b1a-9c5f-55d52f1e7047; do not include them in corpora. (3) Leaderboard (ten agent configurations, three runs on all 100 tasks) was run by Scale and shown as charts in the README; it covers all 100 tasks while only 33 are public, so the public subset cannot reproduce the headline numbers. (4) Cost and setup: runs use paid model APIs and a sandbox (Modal shown in the README; Docker also referenced), most tasks 4 cores and up to 16 GB, one task 16 cores and up to 56 GB; some third-party inputs need manual downloads or licenses. (5) Agents get an allowlisted network per task. Not downloaded or run.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "GitHub repo (Apache-2.0) with 33 Harbor tasks; run with harbor run -p tasks/<domain> -a <agent> -m <model> -e modal (not run). Sealed files in gated HF dataset ScaleAI/AI4SCI-bench (auto-approved form; no training, no redistribution). Third-party inputs fetched with tools/fetch_inputs.py. Needs your own model API keys and sandbox. Do not train on repo or dataset (canary string)."
+  },
+  "sources": [
+    "https://github.com/scaleapi/ai4sci-benchmark-public",
+    "https://raw.githubusercontent.com/scaleapi/ai4sci-benchmark-public/main/README.md",
+    "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench",
+    "https://labs.scale.com/ai4science"
+  ],
+  "related": [
+    "harbor",
+    "cooperation-bench"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

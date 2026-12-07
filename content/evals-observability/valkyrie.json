@@ -1,0 +1,45 @@
+{
+  "id": "valkyrie",
+  "name": "Valkyrie (Vals AI)",
+  "category": "evals-observability",
+  "summary": "AGPL-3.0 benchmark-orchestration platform Vals AI made public Dec 4, 2026: runs any agent, model and Harbor-format dataset in sandboxes. Needs your AWS and Daytona keys; hosted mode uses Vals compute.",
+  "url": "https://github.com/vals-ai/valkyrie",
+  "repo": "https://github.com/vals-ai/valkyrie",
+  "docs": "https://docs.valkyrie.vals.ai/",
+  "tags": [
+    "evals",
+    "benchmarks",
+    "agents",
+    "orchestration",
+    "sandboxes",
+    "harbor",
+    "daytona",
+    "aws",
+    "agpl",
+    "cli"
+  ],
+  "license": "AGPL-3.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "Vals AI",
+  "description": "Valkyrie is the infrastructure Vals AI built to run agentic evaluations at scale; the company's engineering post of 2026-12-04 says it is now public (repo vals-ai/valkyrie is AGPL-3.0, 82 stars, latest tag v2026.12.2 on 2026-12-02; docs at docs.valkyrie.vals.ai). Per the post and README: agents are described by a YAML contract, datasets use the Harbor TOML task format, a run is one agent plus one model on one dataset, each task runs in its own sandbox, and Valkyrie provides scheduling, scoped access, monitoring and a model gateway; Vals says it has run hundreds of thousands of evaluations. Install per README: uv tool install git+https://github.com/vals-ai/Valkyrie@prod (not run), then valkyrie config init, with commands to install or push agents and start runs. Disclosures: (1) It is not a zero-dependency tool: both modes need your own AWS account (S3, CloudWatch, Secrets Manager) and a Daytona sandbox-provider API key; hosted mode additionally needs a Descope API key issued by Vals. (2) Hosted mode sends data to Vals: docs/HOSTED_MODE.md says the API key authenticates every request and AWS credentials are sent via X-Harness-* headers to the hosted harness, so use scoped, least-privilege credentials. (3) AGPL-3.0: running a modified version as a network service obliges you to offer its source; read the license before building a hosted service on it. (4) Results and the 'hundreds of thousands of evaluations' scale claim are Vals-reported and not independently verified. (5) Costs: model tokens, AWS and Daytona sandbox time are billed to your accounts. Related: Harbor (task format) is catalogued separately.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Python CLI (valkyrie / valk), not a public API: uv tool install git+https://github.com/vals-ai/Valkyrie@prod (not run). Self-hosted or Vals-hosted compute; both need AWS credentials and a Daytona key; hosted adds a Descope key from Vals and sends AWS creds via X-Harness-* headers. Agents via YAML contract; datasets in Harbor TOML format. AGPL-3.0."
+  },
+  "sources": [
+    "https://github.com/vals-ai/valkyrie",
+    "https://raw.githubusercontent.com/vals-ai/valkyrie/main/README.md",
+    "https://raw.githubusercontent.com/vals-ai/valkyrie/main/docs/HOSTED_MODE.md",
+    "https://raw.githubusercontent.com/vals-ai/valkyrie/main/LICENSE",
+    "https://www.vals.ai/blogs/valkyrie",
+    "https://docs.valkyrie.vals.ai/"
+  ],
+  "related": [
+    "harbor"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

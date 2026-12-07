@@ -1,0 +1,41 @@
+{
+  "id": "heightpair-mcp",
+  "name": "HeightPair MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP for height conversion, comparison links, sourced WHO/CDC height percentiles and a reference-dimension search (people, animals, vehicles, landmarks). Read-only tools.",
+  "url": "https://heightpair.com",
+  "docs": "https://heightpair.com/llms.txt",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "calculator",
+    "height",
+    "percentiles",
+    "who",
+    "cdc",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary (no open license stated)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "HeightPair",
+  "description": "HeightPair (heightpair.com) is a free height-comparison site; its remote MCP server at https://heightpair.com/mcp exposes four tools, all annotated readOnlyHint true: convert_height (cm, m, ft/in using the exact 25.4 mm inch), compare_heights (absolute difference, A-to-B ratio and an editable true-scale comparison link), height_percentile (WHO 2007 ages 61-228 months, or CDC/NHANES US adult 2021-2023 measured quantiles, returning source, population, interpolation method and tail bounds) and search_references (people, animals, prehistoric animals, objects, furniture, sports, vehicles and landmarks with the recorded measurement axis, endpoints and source). Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those four tools. Initialize opens an anonymous request on the operator's server. A .well-known/mcp.json (HTTP 200) lists the same endpoint with authentication none. Disclosures: (1) The server's own instructions say editable comparison links contain the names and measurements you supply, so avoid putting real personal data into them. (2) Percentiles describe the chosen reference dataset only; the terms say body previews are approximate and not a basis for medical, engineering or clothing-fit decisions. (3) No open-source license or repository was found: the terms (effective 2026-11-15, https://heightpair.com/terms) say users keep rights in uploaded content and should use images and names they have permission to use, and ask for reference attribution where a source requires it; there is no license grant for the site's data or code. (4) Brand-new service (terms effective November 2026); no SLA or rate limits documented. Contact in terms: hello@heightpair.com. No account, signup or payment involved.",
+  "agent_access": {
+    "llms_txt": "https://heightpair.com/llms.txt",
+    "mcp_endpoint": "https://heightpair.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth (heightpair 1.0.0); tools/list = convert_height, compare_heights, height_percentile, search_references (all readOnlyHint true). .well-known/mcp.json lists the endpoint. Comparison links embed the names and measurements you pass. No tool was called."
+  },
+  "sources": [
+    "https://heightpair.com/llms.txt",
+    "https://heightpair.com/.well-known/mcp.json",
+    "https://heightpair.com/mcp",
+    "https://heightpair.com/terms"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

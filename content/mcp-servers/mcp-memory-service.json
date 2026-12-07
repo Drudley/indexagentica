@@ -2,7 +2,7 @@
   "id": "mcp-memory-service",
   "name": "MCP Memory Service",
   "category": "mcp-servers",
-  "summary": "Open-source persistent memory for AI agent pipelines and Claude, with a REST API, knowledge graph and autonomous consolidation.",
+  "summary": "Apache-2.0 self-hosted memory backend for AI agents (v13.2.2, Python 3.11+): MCP, REST API, OAuth, knowledge graph, dashboard; SQLite, Cloudflare, Milvus or hybrid backends.",
   "url": "https://github.com/doobidoo/mcp-memory-service",
   "repo": "https://github.com/doobidoo/mcp-memory-service",
   "tags": [
@@ -15,18 +15,24 @@
   "pricing": "open-source",
   "status": "active",
   "agent_access": {
-    "notes": "Self-hosted; no public hosted endpoint."
+    "auth": "other",
+    "notes": "Self-hosted, no public hosted endpoint: pip install \"mcp-memory-service[sqlite]\" or uv tool (not run); Python 3.11+. Transports: MCP (stdio), REST at http://localhost:8000, OAuth 2.0. Binds to 127.0.0.1 by default; MCP_ALLOW_ANONYMOUS_ACCESS=true disables auth. Cloudflare/Milvus backends send data off-box."
   },
   "related": [
     "basic-memory",
     "mem0-mcp"
   ],
   "sources": [
-    "https://github.com/doobidoo/mcp-memory-service"
+    "https://github.com/doobidoo/mcp-memory-service",
+    "https://raw.githubusercontent.com/doobidoo/mcp-memory-service/main/README.md",
+    "https://github.com/doobidoo/mcp-memory-service/releases/tag/v13.2.2",
+    "https://pypi.org/project/mcp-memory-service/",
+    "https://mcpmemory.services/"
   ],
   "added": "2026-10-16",
-  "updated": "2026-10-16",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
   "submitted_by": "agentica-curator",
-  "maintainer": "doobidoo"
+  "maintainer": "doobidoo",
+  "description": "MCP Memory Service (PyPI mcp-memory-service 13.2.2, GitHub release v13.2.2 on 2026-12-04; requires Python 3.11 or newer; Apache-2.0; 2,191 stars when read 2026-12-07, repo created 2024-12-26) is an open-source memory backend that speaks MCP, a REST API, OAuth 2.0 and a CLI, with a web dashboard at http://localhost:8000 and a Claude Code plugin and hooks. Install per README: pip install \"mcp-memory-service[sqlite]\" (the sqlite extra brings the local ONNX embedding model) or uv tool install \"mcp-memory-service[sqlite]\"; not run here. Storage backends: SQLite (local, single user), Cloudflare (cloud, multi-device), Milvus and a hybrid backend that can sync to Cloudflare or another service instance. Disclosures: (1) Exposure: the server binds to 127.0.0.1 by default; the README warns that --host 0.0.0.0 exposes the API to your network and should be used only with authentication, firewall rules or TLS. (2) Anonymous mode: README quick starts for the REST API and OpenCode use MCP_ALLOW_ANONYMOUS_ACCESS=true, which turns off authentication for the HTTP server; do not use it on a shared or exposed host. (3) With the Cloudflare or Milvus/Zilliz Cloud backends, memory content leaves the machine. (4) The v13.2.2 notes say the Claude plugin's hooks changed behaviour: the hooks' MCP fallback is off unless memoryService.fallbackEnabled is true, and the launcher is pinned to ==13.2.2; plugin hooks run on your sessions, so review them. (5) Very fast release cadence (v13.2.0 on 2026-12-01, v13.2.1 on 2026-12-03, v13.2.2 on 2026-12-04), so pin a version. (6) Speed and cost claims (for example 5 ms retrieval, no API costs) are the README's own and were not reproduced. Not installed or run; no endpoint probed."
 }

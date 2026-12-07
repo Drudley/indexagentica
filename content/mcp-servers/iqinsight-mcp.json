@@ -1,0 +1,40 @@
+{
+  "id": "iqinsight-mcp",
+  "name": "IQInsight MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP with two read-only reference tools: a theoretical IQ percentile calculator (mean 100, SD 15) and a score explainer. Reads no test results; the site sells an optional report.",
+  "url": "https://iqinsight.io",
+  "docs": "https://iqinsight.io/developers/mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "iq",
+    "percentile",
+    "calculator",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary (no open license stated)",
+  "pricing": "freemium",
+  "status": "active",
+  "maintainer": "IQInsight",
+  "description": "IQInsight (iqinsight.io) is a free 40-question, 25-minute reasoning exercise with an optional paid report. Its public MCP endpoint https://iqinsight.io/mcp (developer guide at /developers/mcp, listed in the site's llms.txt) offers two tools, both readOnlyHint true: calculate_iq_percentile (a theoretical normal-distribution reference for a supplied score, fixed mean 100 and SD 15; explicitly not a clinical interpretation or an observed participant rank) and explain_iq_score (explains a supplied score from IQInsight's published educational guides; the tool description says it does not read test results, questions, private reports or personal data). Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those two tools. Initialize opens an anonymous request on the operator's server. The server identifies as io.iqinsight/iqinsight 1.0.0. Disclosures: (1) The MCP tools are reference calculators only; the website test itself is not exposed to agents. (2) Commercial side: the terms (updated 2026-10-19, https://iqinsight.io/terms) say the test and estimated score are free and an optional one-time digital report costs USD 6.99 with no subscription; payments use Stripe and report-access mail uses Resend per the privacy notice. (3) The terms say scores use a provisional mapping and are not population-calibrated and are not clinical diagnoses or advice for medical, education, employment or legal decisions; the llms.txt says the same. (4) Site privacy (updated 2026-12-02, https://iqinsight.io/privacy-policy): the test saves answers and results, private result links act as access credentials, and analytics (Google Analytics, PVUV.ai and first-party measurement) start by default outside the EU/EEA/UK/Switzerland; none of this applies to the keyless MCP calls, but the operator's server still receives the score you send. (5) No open-source license or repository found. No account, test or purchase was made.",
+  "agent_access": {
+    "llms_txt": "https://iqinsight.io/llms.txt",
+    "mcp_endpoint": "https://iqinsight.io/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth (io.iqinsight/iqinsight 1.0.0); tools/list = calculate_iq_percentile, explain_iq_score (readOnlyHint true). Developer guide https://iqinsight.io/developers/mcp. Fixed mean 100, SD 15; no access to test results. Optional report USD 6.99 on the website only. No tool was called."
+  },
+  "sources": [
+    "https://iqinsight.io/llms.txt",
+    "https://iqinsight.io/developers/mcp",
+    "https://iqinsight.io/mcp",
+    "https://iqinsight.io/terms",
+    "https://iqinsight.io/privacy-policy"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

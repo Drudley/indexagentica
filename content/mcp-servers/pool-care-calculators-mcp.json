@@ -1,0 +1,40 @@
+{
+  "id": "pool-care-calculators-mcp",
+  "name": "Pool Care Calculators MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP (Cloudflare Worker) with two read-only swimming-pool calculators: salt addition and pool volume/turnover. Estimates only; verify doses against product labels.",
+  "url": "https://poolcarecalculators.com",
+  "docs": "https://poolcarecalculators.com/llms.txt",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "calculator",
+    "pool",
+    "chemistry",
+    "cloudflare-workers",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary (no open license stated)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Pool Care Calculators",
+  "description": "Pool Care Calculators (poolcarecalculators.com) is a browser-based calculator site for pool owners. Its optional remote MCP endpoint https://poolcarecalculators.com/mcp runs on a Cloudflare Worker and exposes two tools, both readOnlyHint true: calculate_pool_salt (salt to add in pounds and 40 lb bags from measured ppm and a user-supplied target, with high-salt dilution guidance and retest cautions) and calculate_pool_volume (US gallons and liters from rectangular, round, oval or surface-area dimensions in feet or meters, plus turnover flow). Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those two tools. Initialize opens an anonymous request on the operator's server. Disclosures: (1) Safety: the terms (updated 2026-07-21, https://poolcarecalculators.com/terms/) say results are estimates, not professional water-treatment advice, tell users to verify every dose against product labels and local health rules, and disclaim liability for chemical use; pool chemicals can be dangerous, so treat output as planning only. (2) Privacy: the privacy page (https://poolcarecalculators.com/privacy/) says that unlike the browser calculators, MCP calls send your numbers to the operator's Cloudflare Worker; request bodies and raw inputs are not stored in application logs, but operational logs may record tool name, success and duration, and Cloudflare may process network metadata; it asks you not to put personal information in tool arguments. (3) Affiliate links may appear on site pages (labeled per terms). (4) No open-source license or repository found; only two of the site's ten calculators are exposed over MCP. No account or payment.",
+  "agent_access": {
+    "llms_txt": "https://poolcarecalculators.com/llms.txt",
+    "mcp_endpoint": "https://poolcarecalculators.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth (pool-care-calculators 1.0.0); tools/list = calculate_pool_salt, calculate_pool_volume (readOnlyHint true). Inputs are sent to a Cloudflare Worker (not stored in app logs per privacy page). Estimates only. No tool was called."
+  },
+  "sources": [
+    "https://poolcarecalculators.com/llms.txt",
+    "https://poolcarecalculators.com/mcp",
+    "https://poolcarecalculators.com/terms/",
+    "https://poolcarecalculators.com/privacy/"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

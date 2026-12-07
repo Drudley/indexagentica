@@ -1,0 +1,41 @@
+{
+  "id": "wordsearchclub-mcp",
+  "name": "WordSearchClub MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP that searches 90 fixed, reviewed word-search puzzles and returns grids plus Letter/A4 puzzle and answer PDF links. Read-only; free for personal and classroom printing.",
+  "url": "https://wordsearchclub.com",
+  "docs": "https://wordsearchclub.com/developers/mcp/",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "puzzles",
+    "word-search",
+    "printables",
+    "education",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary; free personal/classroom printing, no resale or republishing",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "WordSearchClub",
+  "description": "WordSearchClub (wordsearchclub.com) publishes free printable and online word searches. Its read-only MCP endpoint https://wordsearchclub.com/mcp (guide at /developers/mcp/, which is documentation, not the endpoint) has two tools, both readOnlyHint true: search_puzzles (query up to 80 characters, category hard/large-print/easy/medium, topic, paper letter/a4, limit 1-12, offset) and get_puzzle (one exact id such as hard/mathematics; returns the fixed grid and matching puzzle and separate answer PDF files; hard-mode target words and solution paths are omitted). The library is 90 reviewed, frozen puzzles per the guide and llms.txt. Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those two tools. Initialize opens an anonymous request on the operator's server. Server instructions: read-only access, no generated puzzles, no personal progress, no Daily API; answer sheets are separate files; respect the returned personal and classroom printing terms. Disclosures: (1) Usage terms (About & Usage Terms, https://wordsearchclub.com/about/ and llms.txt): free for personal and classroom use, teachers may print for a whole class, libraries and activity groups may print the booklets for participants, no reselling and no republishing online, linking to the original pages is welcome; there is no separate /terms page and no open license. (2) Privacy (https://wordsearchclub.com/privacy/, updated 2026-11-18): MCP requests are processed on the operator's server, which receives search terms, puzzle ids and technical request data such as IP address; gameplay stays in the browser; Google Analytics is on by default for web visitors with an opt-out. (3) The catalogue is fixed and small, so it is a lookup service, not a puzzle generator. No account or payment.",
+  "agent_access": {
+    "llms_txt": "https://wordsearchclub.com/llms.txt",
+    "mcp_endpoint": "https://wordsearchclub.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth; tools/list = search_puzzles, get_puzzle (readOnlyHint true). 90 frozen puzzles; Letter/A4 PDFs with separate answer files. Guide at /developers/mcp/ is docs, not the endpoint. Respect printing terms (personal/classroom). No tool was called."
+  },
+  "sources": [
+    "https://wordsearchclub.com/llms.txt",
+    "https://wordsearchclub.com/developers/mcp/",
+    "https://wordsearchclub.com/about/",
+    "https://wordsearchclub.com/privacy/",
+    "https://wordsearchclub.com/mcp"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

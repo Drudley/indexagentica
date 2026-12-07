@@ -1,0 +1,42 @@
+{
+  "id": "designtaste-mcp",
+  "name": "DesignTaste MCP",
+  "category": "mcp-servers",
+  "summary": "MIT-licensed open, keyless remote MCP over 274+ curated website designs: search, similar-site lookup, thumbnails, shareable moodboard IDs and a submit tool, with an in-chat MCP Apps gallery.",
+  "url": "https://designtaste.wtf",
+  "repo": "https://github.com/ethanplusai/designtaste",
+  "docs": "https://designtaste.wtf/mcp/",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "design",
+    "inspiration",
+    "moodboard",
+    "mcp-apps",
+    "no-auth",
+    "frontend"
+  ],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "ethanplusai",
+  "description": "DesignTaste (designtaste.wtf; repo created 2026-12-03, MIT, 167 stars when read) is a curated gallery of 274+ websites across 8 categories with an open remote MCP server so coding agents can look at real visual references. The endpoint documented in the README is https://designtaste.wtf/api/mcp/ (the /mcp/ page is the docs page). Probe 2026-12-07 (no tool calls): GET returned HTTP 200 with a small JSON descriptor (name DesignTaste MCP); POST initialize returned 200 without credentials (serverInfo designtaste 1.1.0, protocol 2025-03-26, no session id, with the io.modelcontextprotocol/ui MCP Apps extension); tools/list returned nine tools. Read-only (readOnlyHint true): browse_gallery, search_sites, get_site (optional inline thumbnail), find_similar_sites, discover_random, list_categories, get_saved_list. Write tools (readOnlyHint false): create_saved_list (makes a shareable dt_xxxxxxxx moodboard) and submit_site (adds any public HTTPS URL to the curated review queue, openWorldHint true). Disclosures: (1) Writes without auth: anyone, including an agent, can create share IDs and submit URLs; saved lists are readable by anyone who has the ID, so do not put private material in list titles. (2) Curated sites are third-party websites; the gallery shows screenshots and editorial notes of other people's designs, so check each site's own rights before copying visuals. (3) The README endpoint and badge differ (/api/mcp/ vs /mcp/); the /api/mcp/ URL is the one that answered the protocol. (4) The site's /privacy and /terms paths returned HTTP 308 redirects at probe time, so they were not cited; no separate retention statement was read. (5) New, single-maintainer project. No account or payment.",
+  "agent_access": {
+    "llms_txt": "https://designtaste.wtf/llms.txt",
+    "mcp_endpoint": "https://designtaste.wtf/api/mcp/",
+    "auth": "none",
+    "notes": "Streamable HTTP: GET 200 descriptor JSON; POST initialize 200 without auth (designtaste 1.1.0, MCP Apps UI extension); tools/list = 9 tools: browse_gallery, search_sites, get_site, find_similar_sites, discover_random, list_categories, get_saved_list (read-only), create_saved_list and submit_site (write). Docs page https://designtaste.wtf/mcp/. No tool was called."
+  },
+  "sources": [
+    "https://github.com/ethanplusai/designtaste",
+    "https://raw.githubusercontent.com/ethanplusai/designtaste/main/README.md",
+    "https://designtaste.wtf/mcp/",
+    "https://designtaste.wtf/llms.txt",
+    "https://designtaste.wtf/api/mcp/"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

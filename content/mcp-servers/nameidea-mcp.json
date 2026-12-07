@@ -1,0 +1,41 @@
+{
+  "id": "nameidea-mcp",
+  "name": "Nameidea MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP over 3,000 imported 2010 U.S. Census surname records plus curated collections: rank-ordered search and stable-ID record lookup with sources. Read-only; no meanings or origins.",
+  "url": "https://nameideahub.com",
+  "docs": "https://nameideahub.com/developers/mcp/",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "surnames",
+    "census",
+    "names",
+    "dataset",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary (no open license stated); data from U.S. Census Bureau",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Nameidea",
+  "description": "Nameidea (nameideahub.com) is a free surname-inspiration site with browser-local favorites. Its remote MCP endpoint https://nameideahub.com/mcp (guide at /developers/mcp/) exposes two tools, both readOnlyHint true: search_surnames (filters 3,000 imported 2010 U.S. Census surname records or the site's curated collections of Last Name Ideas, 500 names, and Family Name Ideas, 400 names; returns rank-ordered, paginated records with sources) and get_surname_record (stable surname ID to Census rank, count, source and collection pages; not_found applies only to the 3,000-record set). The tool descriptions say it returns no meanings or origins. Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those two tools. Initialize opens an anonymous request on the operator's server. Disclosures: (1) Data provenance: names and counts come from the 2010 U.S. Census surname file (surnames recorded at least 100 times) per llms.txt and the site; Census figures describe that dataset, not current or worldwide popularity, and the terms say attribution does not imply Census Bureau endorsement. (2) Terms (updated 2026-10-05, https://nameideahub.com/terms/): service is free with no account or subscription; recorded use of a surname does not establish meaning or ancestry; no trademark, domain or username availability checks are done; no license grant beyond that. (3) Surnames are personal-name data but aggregate public statistics, not individuals. (4) Small, fixed dataset; no open-source license or repository found. No account or payment.",
+  "agent_access": {
+    "llms_txt": "https://nameideahub.com/llms.txt",
+    "mcp_endpoint": "https://nameideahub.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth (nameideahub 0.1.0); tools/list = search_surnames, get_surname_record (readOnlyHint true). 3,000 imported 2010 Census surname records plus curated 500 + 400 name collections. No meanings or origins. No tool was called."
+  },
+  "sources": [
+    "https://nameideahub.com/llms.txt",
+    "https://nameideahub.com/developers/mcp/",
+    "https://nameideahub.com/terms/",
+    "https://www.census.gov/topics/population/genealogy/data/2010_surnames.html",
+    "https://nameideahub.com/mcp"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

@@ -2,7 +2,7 @@
   "id": "basic-memory",
   "name": "Basic Memory",
   "category": "mcp-servers",
-  "summary": "Local-first MCP server that gives AI assistants persistent memory stored as Markdown files in a knowledge base you own.",
+  "summary": "AGPL-3.0 local-first MCP server (v1.1.0) that gives AI assistants persistent memory as Markdown files you own; install with uv tool install; optional hosted Cloud from $19/month.",
   "url": "https://basicmemory.com",
   "repo": "https://github.com/basicmachines-co/basic-memory",
   "tags": [
@@ -12,21 +12,27 @@
     "local-first"
   ],
   "license": "AGPL-3.0",
-  "pricing": "open-source",
+  "pricing": "freemium",
   "status": "active",
   "agent_access": {
-    "notes": "Runs locally (stdio) over Markdown files; optional paid cloud sync."
+    "auth": "other",
+    "notes": "Local stdio MCP server: uv tool install basic-memory (not run); Python 3.12+. Markdown files on your disk; BASIC_MEMORY_READ_ONLY=true hides write tools (indexer still writes unless BASIC_MEMORY_INDEX_CHANGES=false). Optional hosted Cloud (account required): Cloud $19/mo, Pro $99/mo, Business $249/mo per README/pricing page; 7-day trial."
   },
   "related": [
     "mem0",
     "supermemory"
   ],
   "sources": [
-    "https://github.com/basicmachines-co/basic-memory"
+    "https://github.com/basicmachines-co/basic-memory",
+    "https://raw.githubusercontent.com/basicmachines-co/basic-memory/main/README.md",
+    "https://github.com/basicmachines-co/basic-memory/releases/tag/v1.1.0",
+    "https://pypi.org/project/basic-memory/",
+    "https://basicmemory.com/pricing"
   ],
   "added": "2026-10-15",
-  "updated": "2026-10-16",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
   "submitted_by": "agentica-curator",
-  "maintainer": "Basic Machines"
+  "maintainer": "Basic Machines",
+  "description": "Basic Memory (PyPI basic-memory 1.1.0, GitHub release v1.1.0 on 2026-12-06; requires Python 3.12 or newer; AGPL-3.0-or-later per PyPI metadata, AGPL-3.0 on GitHub) is a local-first knowledge base: notes are plain Markdown files on your disk with a semantic graph indexed locally, exposed to MCP clients (Claude Desktop, Claude Code, Codex, Cursor and others per the README) over stdio. Install per README: uv tool install basic-memory (plain install; uv tool install \"basic-memory[milvus]\" for the optional Milvus vector extra with Postgres); not run here. Tools listed in the README (each annotated with MCP behaviour hints): bm_write, bm_read, bm_edit, bm_move, bm_delete, bm_search, bm_list, bm_find, bm_context, bm_project_list, bm_project_create, bm_recent, bm_schema_validate, bm_schema_infer, bm_schema_diff and bm_man; bm_project_delete requires server opt-in; Cloud registers extra search and fetch adapters. Disclosures: (1) Two ways to run it: free local use (all data on your disk, air-gap friendly) or Basic Memory Cloud, a hosted version with sync and a web app; the README and pricing page list Cloud $19/month (up to 2 members, 7-day free trial), Pro $99/month and Business $249/month, so notes then live on the operator's servers. (2) License: AGPL-3.0 obliges you to publish source if you run a modified version as a network service. (3) Read-only mode: BASIC_MEMORY_READ_ONLY=true hides the write tools, but the README warns the indexer keeps running and can still write on its own (it stamps permalink frontmatter into files and runs a watcher and startup scan), so also set BASIC_MEMORY_INDEX_CHANGES=false for a truly read-only instance. (4) The README includes named user testimonials and promotional framing for the paid Cloud. Not installed or run; no hosted endpoint probed."
 }

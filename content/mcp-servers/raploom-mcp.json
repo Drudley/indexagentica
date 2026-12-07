@@ -1,0 +1,41 @@
+{
+  "id": "raploom-mcp",
+  "name": "Raploom MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP for Raploom's AI rap videos: free lyric drafts, examples and order status, plus a tool that creates an unpaid order (needs user's email); videos cost $6.99 or $15.99 for three.",
+  "url": "https://raploom.com",
+  "docs": "https://raploom.com/llms.txt",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "ai-video",
+    "rap",
+    "lyrics",
+    "stripe-checkout",
+    "no-auth",
+    "creative"
+  ],
+  "license": "proprietary (personal-use output; commercial licensing unconfirmed)",
+  "pricing": "freemium",
+  "status": "active",
+  "maintainer": "Raploom",
+  "description": "Raploom (raploom.com) makes 12-second AI rap videos (four short lyric lines, generated vocals and a beat) from adult photos, a dog or cat photo, or original text characters. Its remote MCP server https://raploom.com/mcp (also in https://raploom.com/.well-known/mcp.json) has six tools: list_stages, list_examples, draft_lyrics (free), create_character_video_order (readOnlyHint false: creates an UNPAID order for one or two original characters, only after the user approves the characters, four lyrics and delivery email), get_photo_video_link (returns a website link; photo upload, screening and consenting-adult declarations happen on the site, not through MCP) and get_order_status (needs both orderId and accessToken). Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those six tools. Initialize opens an anonymous request on the operator's server. Server instructions: payment happens only when the user opens the returned payUrl and completes Stripe checkout; keep order links private because they grant access; do not auto-retry an uncertain order call. Disclosures: (1) This is the one micro-MCP in the batch with a write tool: an anonymous call can create an order record tied to an email address, so only call it with the user's explicit approval. (2) Real-money purchase flow: llms.txt (last reviewed 2026-11-18) lists $6.99 USD for one video or $15.99 USD for three video uses, no subscription; MCP only produces the checkout link, nothing is charged until the human pays. (3) People data: photo-based modes involve photos of real people; the terms (updated 2026-11-15, https://raploom.com/terms) require permission and adult, consenting subjects and bar children, public figures and celebrity likenesses; per llms.txt paid photos are kept 7 days after payment or delivery and unpaid photos expire after 24 hours. (4) License gap: the terms allow personal sharing of finished videos but state commercial-use licensing is still being confirmed against model providers' terms and make no exclusive-copyright promise. (5) Privacy: delivery email is collected at checkout, card details stay with Stripe (https://raploom.com/privacy, updated 2026-11-15). (6) Results are AI-generated and vary; failed single-video orders enter a refund process per llms.txt. No order, photo or payment was made.",
+  "agent_access": {
+    "llms_txt": "https://raploom.com/llms.txt",
+    "mcp_endpoint": "https://raploom.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless: GET /mcp 405; POST initialize 200 without auth; tools/list = list_stages, list_examples, draft_lyrics, create_character_video_order (write; unpaid order, needs user email), get_photo_video_link, get_order_status (orderId + accessToken). Payment only via human Stripe payUrl; video $6.99 or $15.99 for three per llms.txt. .well-known/mcp.json lists the endpoint. No tool was called."
+  },
+  "sources": [
+    "https://raploom.com/llms.txt",
+    "https://raploom.com/.well-known/mcp.json",
+    "https://raploom.com/mcp",
+    "https://raploom.com/terms",
+    "https://raploom.com/privacy"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}

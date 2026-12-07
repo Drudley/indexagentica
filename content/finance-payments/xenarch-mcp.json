@@ -22,7 +22,7 @@
   "pricing": "open-source",
   "status": "active",
   "maintainer": "Xenarch (xenarch-ai)",
-  "description": "Xenarch MCP (npm @xenarch/agent-mcp, latest GitHub release agent-mcp-v1.3.3 on 2026-11-23; repo pushed 2026-12-05) is a stdio MCP server described as “non-custodial”: the agent signs an EIP-3009 USDC transferWithAuthorization on Base and the payment settles from agent wallet to publisher wallet directly; the publisher pays Xenarch 1% of each payment (per the README). 29 tools in three groups: discovery/payment (check_gate, pay, pay_link, get_history), agent control plane (caps, scope rules, pause/resume kill switch, API keys, receipts; needs a SIWE session) and merchant tools (create/list/revoke pay-links, payments, subscribers, merchant profile, domain verification). Install per README: claude mcp add xenarch -- npx @xenarch/agent-mcp (not run here). Disclosures: (1) Holds a private key. Setup puts the agent wallet private key in ~/.xenarch/wallet.json or XENARCH_PRIVATE_KEY; anyone or any prompt that can make the server pay can spend that wallet, so use a small, dedicated, USDC-only wallet. (2) Payments are real and irreversible on-chain. (3) Token requirement: the README says xenarch_pay refuses to pay without XENARCH_API_TOKEN (an xa_live_ key from the Xenarch dashboard at dash.xenarch.dev, sign-in by wallet signature), so payments are enforced against Xenarch's managed caps and reported to the Xenarch platform (api.xenarch.dev by default); the README's variable table marks this token Required while other text calls it optional. (4) 1% fee is paid by publishers, so Xenarch has a commercial interest in the gated sites. (5) Tools that loosen caps or create/rotate keys need confirm: true, a model-controlled flag. (6) Single-maintainer project, 1 star when read. License MIT per LICENSE and GitHub. Not installed or run; no wallet funded.",
+  "description": "Xenarch MCP (npm @xenarch/agent-mcp latest 1.4.0, published 2026-11-25, MIT per npm metadata; the latest GitHub release found was agent-mcp-v1.3.3 on 2026-11-23; repo pushed 2026-12-05) is a stdio MCP server described as “non-custodial”: the agent signs an EIP-3009 USDC transferWithAuthorization on Base and the payment settles from agent wallet to publisher wallet directly; the publisher pays Xenarch 1% of each payment (per the README). 29 tools in three groups: discovery/payment (check_gate, pay, pay_link, get_history), agent control plane (caps, scope rules, pause/resume kill switch, API keys, receipts; needs a SIWE session) and merchant tools (create/list/revoke pay-links, payments, subscribers, merchant profile, domain verification). Install per README: claude mcp add xenarch -- npx @xenarch/agent-mcp (not run here). Disclosures: (1) Holds a private key. Setup puts the agent wallet private key in ~/.xenarch/wallet.json or XENARCH_PRIVATE_KEY; anyone or any prompt that can make the server pay can spend that wallet, so use a small, dedicated, USDC-only wallet. (2) Payments are real and irreversible on-chain. (3) Token requirement: the README says xenarch_pay refuses to pay without XENARCH_API_TOKEN (an xa_live_ key from the Xenarch dashboard at dash.xenarch.dev, sign-in by wallet signature), so payments are enforced against Xenarch's managed caps and reported to the Xenarch platform (api.xenarch.dev by default); the README's variable table marks this token Required while other text calls it optional. (4) 1% fee is paid by publishers, so Xenarch has a commercial interest in the gated sites. (5) Tools that loosen caps or create/rotate keys need confirm: true, a model-controlled flag. (6) Single-maintainer project, 1 star when read. License MIT per LICENSE and GitHub. Not installed or run; no wallet funded.",
   "agent_access": {
     "auth": "api-key",
     "notes": "Local stdio MCP: npx @xenarch/agent-mcp (not run). Needs XENARCH_PRIVATE_KEY (or ~/.xenarch/wallet.json) with USDC on Base, and XENARCH_API_TOKEN (xa_live_) from dash.xenarch.dev or xenarch_pay refuses to pay. 29 tools per README (payments, caps/scope/kill switch, merchant pay-links). No hosted MCP endpoint, no llms.txt checked. Payments irreversible; publisher pays 1%."
@@ -32,10 +32,11 @@
     "https://raw.githubusercontent.com/xenarch-ai/xenarch-mcp/main/README.md",
     "https://raw.githubusercontent.com/xenarch-ai/xenarch-mcp/main/LICENSE",
     "https://github.com/xenarch-ai/xenarch-mcp/releases",
-    "https://dash.xenarch.dev"
+    "https://dash.xenarch.dev",
+    "https://www.npmjs.com/package/@xenarch/agent-mcp"
   ],
   "added": "2026-12-06",
-  "updated": "2026-12-06",
-  "last_verified": "2026-12-06",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
   "submitted_by": "agentica-curator"
 }

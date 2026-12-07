@@ -1,0 +1,43 @@
+{
+  "id": "jotoak-mcp",
+  "name": "JotOak MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP (v0.1.0) that finds JotOak's published word searches, crosswords and mazes and returns printable Letter/A4 PDF links. Read-only; free for home and classroom printing.",
+  "url": "https://jotoak.com",
+  "docs": "https://jotoak.com/developers/mcp/",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "puzzles",
+    "crosswords",
+    "mazes",
+    "printables",
+    "education",
+    "no-auth",
+    "read-only"
+  ],
+  "license": "proprietary; free home/classroom printing, no resale, rebundling or republishing",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "JotOak",
+  "description": "JotOak (jotoak.com) is an independent puzzle project with printable word searches, crosswords and mazes. Its public MCP endpoint https://jotoak.com/mcp (v0.1.0 as of 2026-10-15 per the developer guide; also listed in the official MCP Registry as io.github.iyuyoung/jotoak and in .well-known/mcp.json) is stateless Streamable HTTP with two read-only tools: search_puzzles (query, kind word-search/crossword/maze, difficulty, largePrint, holiday, paper, offset 0-1000, limit 1-10) and get_puzzle (exact id; returns instructions, printing guidance, vocabulary or clues and the real PDF links; each PDF carries its answer on page 2, and answer placements are not returned as text). Probe 2026-12-07 (no tool calls): GET /mcp returned HTTP 405 (stateless endpoint, POST only); POST initialize returned 200 without credentials and no session id; tools/list returned those two tools. Initialize opens an anonymous request on the operator's server. Disclosures: (1) Usage terms on the About page (https://jotoak.com/about/): free to download and print for family, own classroom, tutoring group or homeschool, multiple copies allowed, also for custom word-search PDFs; do not resell, remove the JotOak source line, republish as your own download library or bundle into a paid product; there is no separate /terms page and no open license. (2) Limits and privacy per the developer guide: requests are limited to 16 KiB and five seconds, Cloudflare rate limits are about 120 requests per address per minute (HTTP 429 with Retry-After: 60); MCP search arguments are processed by the operator's server, so do not send names, student data or private vocabulary; application logs hold only status and duration and exclude raw queries, arguments and network addresses, and Cloudflare processes network information. Site analytics are off by default (about page footer). (3) Version 0.1.0, small catalogue, no custom puzzle generation over MCP. No account or payment.",
+  "agent_access": {
+    "llms_txt": "https://jotoak.com/llms.txt",
+    "mcp_endpoint": "https://jotoak.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP, stateless JSON: GET /mcp 405; POST initialize 200 without auth; tools/list = search_puzzles, get_puzzle (readOnlyHint true). POST also works at /mcp/. No long-running GET stream or session. Registry name io.github.iyuyoung/jotoak v0.1.0. Limits: 16 KiB, 5 s, ~120 req/min/address (429 + Retry-After 60). Printable PDFs with answer on page 2. No tool was called."
+  },
+  "sources": [
+    "https://jotoak.com/llms.txt",
+    "https://jotoak.com/developers/mcp/",
+    "https://jotoak.com/.well-known/mcp.json",
+    "https://jotoak.com/about/",
+    "https://jotoak.com/privacy/",
+    "https://jotoak.com/mcp"
+  ],
+  "added": "2026-12-07",
+  "updated": "2026-12-07",
+  "last_verified": "2026-12-07",
+  "submitted_by": "agentica-curator"
+}
