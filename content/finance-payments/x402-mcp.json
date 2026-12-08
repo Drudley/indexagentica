@@ -1,0 +1,44 @@
+{
+  "id": "x402-mcp",
+  "name": "@x402/mcp (x402 Foundation)",
+  "category": "finance-payments",
+  "summary": "Apache-2.0 TypeScript package from the x402 repo for paid MCP tool calls (server wrapper) and auto-paying MCP clients; client defaults to auto-pay with a $1 per-payment cap. npm 2.33.0.",
+  "url": "https://github.com/x402-foundation/x402/tree/main/typescript/packages/mcp",
+  "repo": "https://github.com/x402-foundation/x402",
+  "docs": "https://github.com/x402-foundation/x402/blob/main/typescript/packages/mcp/README.md",
+  "tags": [
+    "x402",
+    "mcp",
+    "payments",
+    "typescript",
+    "sdk",
+    "stablecoin",
+    "paid-tools",
+    "auto-payment",
+    "spend-controls",
+    "npm"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "x402 Foundation",
+  "description": "@x402/mcp (npm 2.33.0 published 2026-12-01 21:47 CET, Apache-2.0; package first published 2026-02-05; lives in github.com/x402-foundation/x402, 6,858 stars when read 2026-12-08) integrates the x402 payment protocol with MCP. Server side, createPaymentWrapper(resourceServer, { accepts }) wraps selected tool handlers so a call without payment returns the payment requirements and a call with a valid payment runs the tool and settles; free tools need no wrapper. Client side, createx402MCPClient or wrapMCPClientWithPayment makes an MCP client create and attach payments automatically. Flow per README: the tool call goes out without payment, the server returns PaymentRequired (as an isError tool result with structuredContent, or as JSON-RPC error -32042 or 402), the client creates a payment with an x402 scheme, retries with it in _meta[x402/payment], the server verifies, runs the tool, settles on-chain, and returns the settlement in _meta[x402/payment-response]. Install: npm install @x402/mcp @x402/core @modelcontextprotocol/sdk. Disclosures: (1) Real money moves: with an EVM or other wallet signer configured, payments are on-chain and generally not reversible. The README examples use the Base Sepolia test network (eip155:84532) and the facilitator https://x402.org/facilitator; production use needs real networks, a wallet and your own facilitator choice. (2) Safe defaults are weak: the client option autoPayment defaults to true and onPaymentRequested defaults to approving, so any payment that passes the payment client's spend controls is made (README: default assets only and $1 per payment unless spendControls is set); set spendControls and use the human-in-the-loop hooks (onPaymentRequested, onPaymentRequired, onBeforePayment) before giving an agent a funded wallet. (3) The server hook onAfterExecution runs before settlement, so a tool can run and then fail to settle; design paid tools accordingly. (4) A package, not a hosted service: no endpoint, price or account is involved; the pricing of any paid MCP server built with it is set by that server's operator. (5) Nothing was installed or run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "npm library (not installed): server createPaymentWrapper for paid tools; client createx402MCPClient with schemes, autoPayment (default true), onPaymentRequested hook and spendControls (README: default $1 per payment). Needs a wallet signer for payments; README examples use Base Sepolia testnet and x402.org/facilitator. No endpoint contacted."
+  },
+  "sources": [
+    "https://github.com/x402-foundation/x402/tree/main/typescript/packages/mcp",
+    "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/README.md",
+    "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/LICENSE",
+    "https://www.npmjs.com/package/@x402/mcp"
+  ],
+  "related": [
+    "x402",
+    "cdp-x402"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

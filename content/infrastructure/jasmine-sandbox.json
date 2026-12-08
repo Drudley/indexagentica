@@ -1,0 +1,46 @@
+{
+  "id": "jasmine-sandbox",
+  "name": "Jasmine (open-source Firecracker sandboxes)",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 self-hosted Firecracker microVM sandbox daemon (Linux with KVM) with HTTP API and TypeScript/Python SDKs; snapshot restore, browser and S3 mounts. Early; self-run benchmarks; no MCP yet.",
+  "url": "https://github.com/arjunkshah12345-hash/jasmine-sandbox",
+  "repo": "https://github.com/arjunkshah12345-hash/jasmine-sandbox",
+  "docs": "https://github.com/arjunkshah12345-hash/jasmine-sandbox/blob/master/README.md",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "firecracker",
+    "self-hosted",
+    "kvm",
+    "snapshots",
+    "open-source",
+    "http-api",
+    "typescript-sdk",
+    "python-sdk"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "arjunkshah12345-hash",
+  "description": "Jasmine (repo created 2026-11-21, v0.1.2 on 2026-11-25, v0.1.3 on 2026-12-03 04:51 CET; 54 stars and Apache-2.0 when read 2026-12-08; site tryjasmine.dev) is an open-source sandbox runtime: one Firecracker microVM per sandbox, created by restoring a memory snapshot of a booted template, on any Linux host with KVM. Per the README the daemon `jasmined` serves an HTTP API on 127.0.0.1:7171 (POST /v1/sandboxes, exec, files, templates; optional bearer auth through JASMINE_API_KEY) and there are zero-dependency TypeScript (jasmine-sdk) and Python SDKs. Any OCI image can be built into a snapshot template; templates can leave a process running (for example headless Chromium with the DevTools port ready) and S3-compatible buckets can be mounted into a sandbox. Disclosures: (1) Install is `curl -fsSL https://tryjasmine.dev/install | sudo sh`, which runs as root, downloads a release (checksum verified per README), installs Firecracker, a guest kernel and host tools; not run here. Building from source is the alternative. (2) Early software: the README calls it 'early but working end to end', says running sandboxes do not survive a daemon restart, and its roadmap lists jailer plus cgroups per VM, per-sandbox egress allowlists, a secrets proxy so keys never enter the VM, fork of a running sandbox, a multi-host scheduler, an E2B-compatible API and an MCP server as not yet built. There is therefore no MCP server today. (3) Benchmarks are self-run: 'fairbench' compares Jasmine with Docker, gVisor and Kata on one GitHub Actions runner with nested virtualization (create to first command 87 ms vs 174 ms for Docker, with Jasmine losing raw CPU and disk throughput), and a separate run used the aisandboxbench harness, which the README itself says is not an aisandboxbench.com listing because client location and hardware differ. Treat the rankings as the author's claims. (4) The S3 mount copies a pinned rclone into the sandbox and passes credentials in the mount process environment, not on a command line. (5) Bearer auth on the daemon API is optional (JASMINE_API_KEY); keep it on localhost or behind your own auth. (6) Single-maintainer repository, weeks old. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted daemon (needs Linux + KVM, root install via curl|sudo sh, not run): HTTP API at 127.0.0.1:7171, optional bearer via JASMINE_API_KEY; SDKs jasmine-sdk (TypeScript) and jasmine_sdk (Python). No MCP server or E2B-compatible API yet (roadmap). No hosted endpoint contacted."
+  },
+  "sources": [
+    "https://github.com/arjunkshah12345-hash/jasmine-sandbox",
+    "https://raw.githubusercontent.com/arjunkshah12345-hash/jasmine-sandbox/master/README.md",
+    "https://raw.githubusercontent.com/arjunkshah12345-hash/jasmine-sandbox/master/LICENSE",
+    "https://github.com/arjunkshah12345-hash/jasmine-sandbox/releases"
+  ],
+  "related": [
+    "firecracker",
+    "e2b",
+    "smolvm",
+    "aisandboxbench"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

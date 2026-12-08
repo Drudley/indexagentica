@@ -1,0 +1,43 @@
+{
+  "id": "repopatch-mcp",
+  "name": "RepoPatch (repopatch-mcp)",
+  "category": "mcp-servers",
+  "summary": "MIT self-hosted write-scoped GitHub MCP server (5 tools): unique-match diff edits in one commit on non-default branches and draft PRs; refuses default-branch pushes and force. v0.1.0, days old.",
+  "url": "https://github.com/kitepon/repopatch-mcp",
+  "repo": "https://github.com/kitepon/repopatch-mcp",
+  "docs": "https://github.com/kitepon/repopatch-mcp/blob/main/docs/tools.md",
+  "tags": [
+    "mcp",
+    "github",
+    "write",
+    "pull-request",
+    "self-hosted",
+    "streamable-http",
+    "diff-patch",
+    "draft-pr",
+    "oauth",
+    "typescript"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "kitepon (Quo)",
+  "description": "RepoPatch (github.com/kitepon/repopatch-mcp; repo created 2026-12-06, v0.1.0 on 2026-12-06 07:16 CET; 1 star and MIT when read 2026-12-08) is the write sibling of RepoPeek. The README lists five tools: list_repos, create_branch (new non-default branch from a ref), patch_files (edit by old_text to new_text verified to match exactly once, create or delete several files in one Git Data API commit with force false), create_pull_request (draft true by default) and update_pull_request (title, body or base). Per the README it hard-refuses pushes to main, master and the repository's live default branch, blocks secret paths, and caps commits at 20 files, 512 KiB per file and 2 MiB total (configurable by environment variables). Self-hosted only: Docker Compose (127.0.0.1:39231) or Node 20+ (`npm start`, /mcp); it refuses to start without REPOPATCH_TOKEN_SHA256, uses a fine-grained GitHub PAT with Contents R/W and Pull requests R/W in GITHUB_TOKEN, and clients send a Bearer token or use OAuth 2.1 (DCR, PKCE S256) behind your own HTTPS host. The https://repopatch.example.com URL in the README is a placeholder; no hosted endpoint is documented and none was contacted. Disclosures: (1) This server writes: it creates real branches, commits and pull requests in the allow-listed repositories with your PAT; the listed tools do not include merge, branch deletion or force-push, but a branch and its commits persist until you remove them. Use a PAT scoped to specific repositories. (2) The server-level MCP instructions and tool descriptions steer clients to prefer patch_files over the official GitHub MCP server's push_files, which is a vendor nudge to your agent, and the comparison table with the official server is the author's own, not verified here. (3) The stored PAT lives in the server's environment; the OAuth store is encrypted with REPOPATCH_STORE_KEY. (4) Very new single-maintainer project (v0.1.0, 1 star). (5) Quick start uses git clone, openssl and docker compose (not run). No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted Streamable HTTP at /mcp on your host (default port 39231); Bearer token (SHA-256 in config) or OAuth 2.1 for web connectors; needs a fine-grained GitHub PAT (Contents R/W, Pull requests R/W). Tools: list_repos, create_branch, patch_files, create_pull_request, update_pull_request. Writes real commits and PRs. No hosted endpoint documented; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/kitepon/repopatch-mcp",
+    "https://raw.githubusercontent.com/kitepon/repopatch-mcp/main/README.md",
+    "https://raw.githubusercontent.com/kitepon/repopatch-mcp/main/LICENSE",
+    "https://github.com/kitepon/repopatch-mcp/releases"
+  ],
+  "related": [
+    "repopeek-mcp"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

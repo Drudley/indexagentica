@@ -1,0 +1,46 @@
+{
+  "id": "opencore-sandbox-sdk",
+  "name": "Sandbox SDK (OpenCore)",
+  "category": "infrastructure",
+  "summary": "MIT TypeScript SDK with one API (run, files, preview, git, pause, snapshot) over 21 sandbox providers incl. E2B, Daytona and Vercel; has sandboxTools and a CLI MCP mode. npm 1.5.0.",
+  "url": "https://sandbox-sdk.app",
+  "repo": "https://github.com/opencoredev/sandbox-sdk",
+  "docs": "https://sandbox-sdk.app/docs",
+  "tags": [
+    "sandbox",
+    "sdk",
+    "typescript",
+    "multi-provider",
+    "e2b",
+    "daytona",
+    "vercel-sandbox",
+    "mcp",
+    "open-source",
+    "bun"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "OpenCore",
+  "description": "Sandbox SDK (npm @opencoredev/sandbox-sdk, MIT; repo created 2026-07-16, 122 stars when read 2026-12-08; npm 1.5.0 published 2026-12-04 16:11 CET) gives server-side TypeScript one API to create sandboxes, run commands, read, write and edit files, start dev servers, get preview URLs, clone, commit and push without leaking tokens, and pause, resume and snapshot where a provider supports it. The README says the same code runs on 21 cloud providers (E2B, Daytona, Vercel Sandbox, Upstash Box, Freestyle, Superserve and others) or in Docker on your own machine, with an in-memory fake provider for tests. It needs Node.js 22+ or Bun 1.3+ on a server (edge runtimes such as Cloudflare Workers are not supported). Agent use: `sandboxTools` turns a sandbox into tools (run, read_file, write_file, edit_file and background process control) for frameworks such as the AI SDK, with registered secrets kept away from the model, and `npx @opencoredev/sandbox-sdk doctor|run|mcp` plus an /mcp entry point provide a CLI and an MCP mode. Disclosures: (1) Each provider needs its own account and credentials (for example E2B_API_KEY), and sandbox usage is billed by that provider, not by the SDK. (2) Version 1.0 changed the API from 0.2, so older code needs the upgrade guide. (3) The same project and author (Leo, per the site) also run the aisandboxbench.com provider benchmark and sell private benchmark runs to providers (see the aisandboxbench entry), a conflict of interest worth knowing when using its provider rankings. (4) Any code the SDK executes runs inside the provider's sandbox or your local Docker, and the provider can see it. (5) Not installed or run here; the MCP mode and tool surface were read from the README only. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "npm install @opencoredev/sandbox-sdk (not run); per-provider credentials from environment (e.g. E2B_API_KEY). sandboxTools for agent frameworks; CLI `npx @opencoredev/sandbox-sdk doctor|run|mcp` and /mcp per README. Node 22+ or Bun 1.3+, server-side only. No endpoint contacted."
+  },
+  "sources": [
+    "https://github.com/opencoredev/sandbox-sdk",
+    "https://raw.githubusercontent.com/opencoredev/sandbox-sdk/main/README.md",
+    "https://raw.githubusercontent.com/opencoredev/sandbox-sdk/main/LICENSE",
+    "https://www.npmjs.com/package/@opencoredev/sandbox-sdk",
+    "https://sandbox-sdk.app/docs"
+  ],
+  "related": [
+    "e2b",
+    "daytona",
+    "aisandboxbench"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

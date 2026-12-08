@@ -1,0 +1,43 @@
+{
+  "id": "repopeek-mcp",
+  "name": "RepoPeek (repopeek-mcp)",
+  "category": "mcp-servers",
+  "summary": "MIT self-hosted read-only GitHub MCP server (5 tools: list_repos, list_files, read_file, read_files, grep) over bare git; plain-text output, repo allow-list, Bearer or OAuth 2.1. v0.1.0, days old.",
+  "url": "https://github.com/kitepon/repopeek-mcp",
+  "repo": "https://github.com/kitepon/repopeek-mcp",
+  "docs": "https://github.com/kitepon/repopeek-mcp/blob/main/docs/tools.md",
+  "tags": [
+    "mcp",
+    "github",
+    "read-only",
+    "self-hosted",
+    "streamable-http",
+    "git",
+    "oauth",
+    "bearer-auth",
+    "allow-list",
+    "typescript"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "kitepon (Quo)",
+  "description": "RepoPeek (github.com/kitepon/repopeek-mcp; repo created 2026-12-05, v0.1.0 on 2026-12-06 07:15 CET; 1 star and MIT when read 2026-12-08) is a 'least-privilege read-only GitHub MCP server' by Quo at kitepon.dev. Its five tools per the README are list_repos, list_files, read_file (line numbers, start_line and end_line pagination), read_files (several files with a total character cap) and grep (git grep, fixed string or extended regex, optional glob). It reads from bare git objects (no working tree, no shell), denies every repository unless listed in ALLOWED_REPOS, omits secret files and vendor directories from listings, and returns every result, errors included, as plain text content so that web connectors that drop MCP resource blocks still get file bodies. It is self-hosted only: the README shows Docker Compose (127.0.0.1:39230) or Node 20+ `npm ci && npm run build && npm start` serving http://0.0.0.0:39230/mcp, and refuses to start without REPOPEEK_TOKEN_SHA256 (clients send Authorization: Bearer <token>); web connectors can use OAuth 2.1 with DCR and PKCE S256 behind your own HTTPS host, optionally protected by Cloudflare Access. The 'https://repopeek.example.com/mcp' URL in the README is a placeholder; no hosted endpoint is documented, so none was contacted. Disclosures: (1) Read-only by design, but a read-only PAT or public clone still gives the agent whatever the allow-listed repositories contain; keep ALLOWED_REPOS narrow and do not allow private repos you would not paste into the model provider. (2) The comparison table against the official GitHub MCP server (about 50 tools, shared token) is the author's own and was not verified here. (3) Very new single-maintainer project (v0.1.0, 1 star); the Glama listing badge in the README is not an audit. (4) You operate the server, the Bearer token and the OAuth store key (REPOPEEK_STORE_KEY); the README's quick start generates them with openssl and clones and builds the repo (not run). (5) It is the read sibling of RepoPatch (separate entry), which writes. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted Streamable HTTP at /mcp on your host (default port 39230); static Authorization: Bearer token (only its SHA-256 in config) or OAuth 2.1 with DCR/PKCE for web connectors. Tools: list_repos, list_files, read_file, read_files, grep over ALLOWED_REPOS. No hosted endpoint documented; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/kitepon/repopeek-mcp",
+    "https://raw.githubusercontent.com/kitepon/repopeek-mcp/main/README.md",
+    "https://raw.githubusercontent.com/kitepon/repopeek-mcp/main/LICENSE",
+    "https://github.com/kitepon/repopeek-mcp/releases"
+  ],
+  "related": [
+    "repopatch-mcp"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

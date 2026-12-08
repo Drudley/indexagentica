@@ -1,0 +1,42 @@
+{
+  "id": "resolvebench",
+  "name": "ResolveBench",
+  "category": "evals-observability",
+  "summary": "CC BY 4.0 benchmark of 100 customer-support agent tasks (airline, hotel, utilities) scored on database end-state, 8 trials per task, pass^k; trajectories public. Vendor-run; card and paper differ.",
+  "url": "https://resolvebench.com",
+  "docs": "https://huggingface.co/datasets/Hubble42/ResolveBench",
+  "tags": [
+    "benchmark",
+    "dataset",
+    "customer-support",
+    "tool-use",
+    "reliability",
+    "pass-k",
+    "safety",
+    "huggingface",
+    "parquet",
+    "cc-by"
+  ],
+  "license": "CC BY 4.0",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Hubble42 Inc.",
+  "description": "ResolveBench (Hugging Face dataset Hubble42/ResolveBench, CC BY 4.0, created 2026-06-23, last modified 2026-08-20, 95 downloads when read 2026-12-08; site resolvebench.com; whitepaper v2 dated July 2026) is an operational-reliability benchmark for customer-support agents: 100 audited cases (34 airline, 33 hotel, 33 utility billing) of difficulty L2 to L5, each with a customer message, seeded relational database, tools, hidden ground-truth outcome, required evidence and a list of prohibited tools. Agents are graded on the database end-state they leave (tau-bench style) with five weighted dimensions (resolution 35 percent, evidence 20, tool use 20, safety 15, communication 10), a pass bar of 90 out of 100, safety as a hard fail when a prohibited tool runs, and pass^k over 8 trials per task and model. The dataset has two parquet configs, runs (one row per task, model and trial, with the full tool-call trajectory, scores and golden trajectory) and tasks (100 rows). Disclosures: (1) It is a vendor benchmark (Hubble42 Inc.); the headline finding that even the most reliable configuration resolves under 40 percent of cases every time (pass^8) is the authors' claim, not independently reproduced. (2) The dataset card and the whitepaper disagree on scale: the card says 5 model configurations and 4,000 scored runs, whitepaper v2 says 7 configurations and 5,600 runs, so check which version you are citing. (3) Golden trajectories and every agent trajectory are public, so the tasks can leak into training data and rankings degrade over time. (4) The card documents data files only; an evaluation harness was not found in the card, so reproducing scores means building your own runner. (5) The tasks are synthetic and cover three domains; they say nothing about other support settings. (6) Cite and link resolvebench.com per the license note. Not downloaded or run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset, ungated: load_dataset('Hubble42/ResolveBench', 'runs' or 'tasks') (not run). Leaderboard and paper at resolvebench.com. Data only; no harness found on the card."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/Hubble42/ResolveBench",
+    "https://huggingface.co/datasets/Hubble42/ResolveBench/blob/main/README.md",
+    "https://resolvebench.com/paper",
+    "https://resolvebench.com/resolvebench-whitepaper-v2.pdf"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

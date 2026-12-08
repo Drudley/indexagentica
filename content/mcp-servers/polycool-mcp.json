@@ -1,0 +1,45 @@
+{
+  "id": "polycool-mcp",
+  "name": "Polycool Polymarket MCP",
+  "category": "mcp-servers",
+  "summary": "Free keyless hosted MCP and REST API with 10 read-only Polymarket tools: top traders, smart money, whales, leaderboard, stats. 120 req/min; data CC BY 4.0 (attribution). Promotes a trading app.",
+  "url": "https://polycoolapp.com/polymarket-mcp",
+  "docs": "https://polycoolapp.com/polymarket-mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "polymarket",
+    "prediction-markets",
+    "read-only",
+    "no-auth",
+    "rest-api",
+    "openapi",
+    "crypto"
+  ],
+  "license": "proprietary hosted service; API data CC BY 4.0 (attribution)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Polycool LLC",
+  "description": "Queue item #102 (submitted by the maker). Polycool (polycoolapp.com, Polycool LLC per its privacy policy last updated 2026-11-15) publishes a free hosted MCP server for Polymarket data at https://polycoolapp.com/mcp (Streamable HTTP, no key, no account; the docs page shows one-line connect commands for Claude Code, Codex and Gemini CLI plus JSON for Cursor and VS Code) and the same data as a REST API under https://polycoolapp.com/api/v1 with an OpenAPI 3.1 spec (info.license CC BY 4.0). The docs page lists ten tools: search_traders, get_trader, get_traders, get_top_traders, get_leaderboard, get_smart_money, get_whale_trades (trades of $10,000 or more), get_polymarket_stats, get_arbitrage (Polymarket vs Kalshi price gaps for NBA, NFL and NHL; Kalshi fee not included) and get_brief. It says the server and API are read-only, never place orders, move funds or ask for a key or wallet, and that data comes from Polymarket's public APIs, DefiLlama and Kalshi's public API, refreshed from every 3 minutes (arbitrage) to daily (rankings); the tracked set is wallets with $250,000 or more all-time profit (936 when read). Rate limit 120 requests per minute per caller. Reuse of the data requires attribution 'Polymarket data by Polycool' with a link to polycoolapp.com. Disclosures: (1) Commercial funnel: Polycool is a mobile and Telegram copy-trading app for Polymarket (non-custodial, 1 percent per trade per its page); the MCP is free marketing for it. Rankings, 'true win rate' and 'smart money' are the vendor's own computations from public data and are not advice; most traders lose money and past profit is not a prediction. (2) Privacy per the docs page: it receives only the arguments you send, does not read or store conversation content, and uses the caller IP and client name for rate limiting and aggregate usage counts; this is a vendor claim, not audited, and the broader privacy policy covers the apps and account features. A /terms page exists (HTTP 200) and was not read in full. (3) Wallet addresses and profiles returned are public on-chain data about named or pseudonymous people. (4) Same operator as the copy.top MCP (separate entry, copytop-mcp) according to that entry; this is a different server and endpoint. (5) No source repository or open-source license for the server was found. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only. The endpoint was not contacted; ten tools are as listed on the docs page.",
+  "agent_access": {
+    "mcp_endpoint": "https://polycoolapp.com/mcp",
+    "llms_txt": "https://polycoolapp.com/llms.txt",
+    "openapi": "https://polycoolapp.com/api/v1/openapi.json",
+    "auth": "none",
+    "notes": "Per docs page (endpoint not probed): Streamable HTTP, no key or account; claude mcp add --transport http polycool https://polycoolapp.com/mcp (not run). Ten read-only tools; same data via REST /api/v1 (120 requests/min per caller). Data CC BY 4.0 per OpenAPI; credit 'Polymarket data by Polycool'."
+  },
+  "sources": [
+    "https://polycoolapp.com/polymarket-mcp",
+    "https://polycoolapp.com/llms.txt",
+    "https://polycoolapp.com/api/v1/openapi.json",
+    "https://polycoolapp.com/privacy"
+  ],
+  "related": [
+    "copytop-mcp"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

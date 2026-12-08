@@ -1,0 +1,44 @@
+{
+  "id": "guestpass",
+  "name": "Guestpass (Tenuo)",
+  "category": "tools",
+  "summary": "Apache-2.0 CLI and GitHub Action that lets an agent use another machine via a scoped pass: listed files, exact offline commands and local MCP tools, no shell, signed session record. Preview.",
+  "url": "https://github.com/tenuo-ai/guestpass",
+  "repo": "https://github.com/tenuo-ai/guestpass",
+  "docs": "https://guest.tenuo.ai",
+  "tags": [
+    "agent-access",
+    "remote-machine",
+    "mcp",
+    "ci-debugging",
+    "approvals",
+    "sandboxed-commands",
+    "audit-log",
+    "npm",
+    "claude-code",
+    "cursor"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Tenuo",
+  "description": "Guestpass (npm @tenuo/guestpass 0.1.12, published 2026-12-08 03:03 CET; repo created 2026-12-07 08:42 CET; 1 star and Apache-2.0 when read; MCP Registry name io.github.tenuo-ai/guestpass) lets an agent use a different machine without a shell: the host lists the files, exact commands and local MCP tools it offers and a deadline, the agent connects with a key, the host checks every call against that list, and at the end the host signs a hash-chained Ed25519 record verifiable offline (guestpass verify-session). Use cases in the README: keep a failed CI runner alive for the agent via the actions/hold GitHub Action, let an agent in a container or VPS use a laptop's listed files, commands and local MCP servers (guestpass pair and join, with approvals in the dashboard, terminal or Telegram), and share a local repro with a teammate through a browser link. Works on macOS and Linux (x64, arm64) with Claude Code, Cursor and any MCP client; no account required. Disclosures from the README's limits section: (1) Commands are exact argv only, offline, 60-second timeout, run in an OS sandbox (Landlock and network namespaces on Linux, Seatbelt on macOS), but a command can still read non-secret project files, so offer only commands you would run yourself. (2) Files: exact paths, 16 MiB each; known secret formats are redacted before leaving the host, which reduces but does not eliminate leakage; whatever the agent reads may go to its model provider and revocation cannot recall it. (3) Upstream local MCP servers (--upstreams) run as you, outside the command sandbox, with your network and credentials. (4) Traffic goes end-to-end encrypted over iroh QUIC through the iroh relay (direct IP connections off); the pairing bridge sees the 6-digit code registration, and with --via https://guest.tenuo.ai (browser links) the bridge sees tool calls and results and holds the browser guest's key; it can be self-hosted. (5) Not native Windows (use WSL); preview status, tested with Claude Code and Cursor; stopping a host ends the session. (6) The actions/hold step keeps the failed CI runner up while the agent works, so it holds CI resources until done or the deadline (billing is not discussed in the README). (7) Built on Tenuo warrants and human approvals; very new project. Install with npm install -g @tenuo/guestpass was not run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "CLI npm install -g @tenuo/guestpass (not run); host runs `guestpass expose` or the actions/hold Action, agent connects with its public key (guestpass pair/join, --admit). Works as MCP tools in Claude Code, Cursor and any MCP client; server.json for MCP Registry. Relay over iroh; optional bridge guest.tenuo.ai (sees calls). macOS/Linux."
+  },
+  "sources": [
+    "https://github.com/tenuo-ai/guestpass",
+    "https://raw.githubusercontent.com/tenuo-ai/guestpass/main/README.md",
+    "https://raw.githubusercontent.com/tenuo-ai/guestpass/main/LICENSE",
+    "https://www.npmjs.com/package/@tenuo/guestpass",
+    "https://guest.tenuo.ai"
+  ],
+  "related": [
+    "nono"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

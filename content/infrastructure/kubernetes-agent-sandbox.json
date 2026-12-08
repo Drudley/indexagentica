@@ -3,7 +3,7 @@
   "name": "Agent Sandbox (Kubernetes SIG Apps)",
   "category": "infrastructure",
   "summary": "Kubernetes CRD and controller for isolated, stateful, singleton sandbox pods for agent runtimes and RL, with templates, claims and warm pools.",
-  "description": "The core `Sandbox` resource gives a pod a stable identity, persistent storage and lifecycle control (scheduled deletion, pause/resume); extensions add `SandboxTemplate`, `SandboxClaim` and `SandboxWarmPool`. Isolation is delegated to runtimes such as gVisor or Kata Containers via `RuntimeClass`.",
+  "description": "The core `Sandbox` resource gives a pod a stable identity, persistent storage and lifecycle control (scheduled deletion, pause/resume); extensions add `SandboxTemplate`, `SandboxClaim` and `SandboxWarmPool`. Isolation is delegated to runtimes such as gVisor or Kata Containers via `RuntimeClass`. GitHub kubernetes-sigs/agent-sandbox (Apache-2.0, 4,857 stars when read 2026-12-08, last push 2026-12-08) is a SIG Apps project whose latest GitHub release when read was v1.0.13 (2026-12-03; v1.0.12 on 2026-11-20). Disclosures: (1) The README scopes it as a sandbox orchestrator: isolation strength depends on the Sandbox Runtime you configure through RuntimeClass (for example gVisor or Kata Containers); the controller itself does not add a kernel boundary. (2) It runs inside your Kubernetes cluster, so cluster cost, RBAC and runtime setup are yours; there is no hosted service or price. (3) Read from the README only; nothing was installed or run.",
   "url": "https://agent-sandbox.sigs.k8s.io",
   "repo": "https://github.com/kubernetes-sigs/agent-sandbox",
   "docs": "https://agent-sandbox.sigs.k8s.io/docs/",
@@ -22,11 +22,14 @@
   ],
   "sources": [
     "https://github.com/kubernetes-sigs/agent-sandbox",
-    "https://agent-sandbox.sigs.k8s.io"
+    "https://agent-sandbox.sigs.k8s.io",
+    "https://raw.githubusercontent.com/kubernetes-sigs/agent-sandbox/main/README.md",
+    "https://github.com/kubernetes-sigs/agent-sandbox/releases",
+    "https://agent-sandbox.sigs.k8s.io/docs/"
   ],
   "added": "2026-10-17",
-  "updated": "2026-10-17",
-  "last_verified": "2026-10-17",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
   "submitted_by": "agentica-curator",
   "maintainer": "Kubernetes SIG Apps"
 }

@@ -1,0 +1,43 @@
+{
+  "id": "opc-harness-skills",
+  "name": "OPC Harness Skills",
+  "category": "skills",
+  "summary": "MIT set of ten SKILL.md skills for Codex, Claude Code and others: eight editable local website templates plus opc-deploy (Cloudflare or Vercel launch) and a merchant-policy review script. Days old.",
+  "url": "https://github.com/AniChikage/opc-harness-skills",
+  "repo": "https://github.com/AniChikage/opc-harness-skills",
+  "docs": "https://opc-harness.com",
+  "tags": [
+    "skills",
+    "skill-md",
+    "website-templates",
+    "deployment",
+    "cloudflare",
+    "vercel",
+    "codex",
+    "claude-code",
+    "seo",
+    "compliance"
+  ],
+  "license": "MIT (Inter font under SIL OFL)",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "AniChikage",
+  "description": "Queue item #103 (submitted through Codex on behalf of the author). OPC Harness Skills (repo created 2026-12-05, last push 2026-12-07, 3 stars and MIT when read 2026-12-08) packages ten Agent Skills installable with `npx skills add AniChikage/opc-harness-skills --skill <name>` or by copying a skill folder into .agents/skills/ (Codex) or .claude/skills/ (Claude Code). Eight are website templates with live demos (Atlas resource directory, Petal brief builder, Journey portfolio, Letterline, Marketday, Gridline collection editor with CSV export, Gauge release checklist, Campfire local discussion); two are launch skills: opc-deploy, which per its SKILL.md inspects the project, runs local build and preview checks first, and only after explicit owner confirmation runs wrangler deploy or vercel deploy on Cloudflare Workers or Pages or Vercel (it also prepares noindex previews, SEO titles, canonical URLs, sitemap and crawl rules for the confirmed origin), and opc-legal-compliance, which compares published pages with confirmed merchant terms and produces a Markdown report via python3 scripts/review.py. Templates run locally with Node.js 22 or newer (`node scripts/site.mjs check|preview`) and keep state such as a saved list in the browser. Disclosures: (1) opc-deploy steers the agent to run cloud CLIs against your Cloudflare or Vercel account (wrangler whoami and login, wrangler secret put, vercel env add, deploy); the confirm-before-deploy rule is an instruction to the model, not a technical control, so review SKILL.md and keep production credentials out of the agent environment if you do not trust it. (2) The merchant-policy review is a checklist-style helper and not legal advice; it was not run. (3) Bundled scripts (prepare-site, check-preview, check-seo, review.py) execute locally when the agent runs them; read them before use. (4) The author states MIT for code and documentation; the bundled Inter font is under the SIL Open Font License. (5) Very new single-author repository; nothing installed or run here, and the opc-harness.com site was not separately reviewed beyond the README link. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "GitHub repo of skills: npx skills add AniChikage/opc-harness-skills --skill opc-deploy (or opc-atlas, etc.; not run) or copy a skill folder into .agents/skills/ or .claude/skills/. opc-deploy uses wrangler or vercel CLIs with your own account after confirmation. Templates need Node.js 22+."
+  },
+  "sources": [
+    "https://github.com/AniChikage/opc-harness-skills",
+    "https://raw.githubusercontent.com/AniChikage/opc-harness-skills/main/README.md",
+    "https://raw.githubusercontent.com/AniChikage/opc-harness-skills/main/skills/opc-deploy/SKILL.md",
+    "https://raw.githubusercontent.com/AniChikage/opc-harness-skills/main/LICENSE"
+  ],
+  "related": [
+    "beginwithu-agent-skills"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

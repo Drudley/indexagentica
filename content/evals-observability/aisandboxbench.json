@@ -1,0 +1,47 @@
+{
+  "id": "aisandboxbench",
+  "name": "Sandbox bench (aisandboxbench.com)",
+  "category": "evals-observability",
+  "summary": "Independent public benchmark of 19 cloud sandbox providers (cold start, real coding tasks, snapshots, bursts, cost) with an MIT harness; run by one person who also sells private runs to providers.",
+  "url": "https://aisandboxbench.com",
+  "repo": "https://github.com/opencoredev/sandbox-sdk",
+  "docs": "https://aisandboxbench.com/for-providers/",
+  "tags": [
+    "benchmark",
+    "sandbox",
+    "cloud-sandboxes",
+    "cold-start",
+    "coding-tasks",
+    "cost",
+    "open-source-harness",
+    "providers",
+    "reliability",
+    "snapshots"
+  ],
+  "license": "harness MIT; site content license not stated",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Leo (OpenCore)",
+  "description": "Sandbox bench (aisandboxbench.com, by Leo per the site; updated 2026-12-07) publishes benchmarks of cloud sandboxes for AI agents: start-up, tool calls, real fix-and-test and build coding tasks, snapshots and pause or resume, burst creation, sustained CPU, reliability and task cost. When read 2026-12-08 it covered 19 providers and 20 products between 2026-10-22 and 2026-12-07, measured from Florida and Frankfurt, in a same-machine track (4 vCPU, 8 GiB) and a default-machine track, with scores per category and no overall score (examples shown: Modal first on median cold start 0.38 s, Tesser first on the fix-and-test median 63 s, on a different machine size). The harness is the bench/ folder of the MIT-licensed opencoredev/sandbox-sdk repository (bun bench --providers e2b,vercel,daytona --runs 50 per the SDK docs). Disclosures: (1) Conflict of interest: the site says it is 'independent, funded by private provider runs, zero pay-to-play', and its For providers page sells daily private benchmark runs to providers while stating that paying never changes the public results; this is a self-statement and was not audited, and the maintainer also authors the Sandbox SDK that powers the harness (see opencore-sandbox-sdk). (2) Results are single-operator measurements over the public internet from two regions, with some providers on different machine sizes and CPU tiers, so they are not a universal ranking; the site notes where machines differ. (3) Numbers change as providers are added and re-run (a CPU-tier update was posted 2026-12-06). (4) Vendors also publish self-run results with this harness; for example Jasmine's README says its results with the aisandboxbench harness are self-run and not a listing on this site. (5) No license for the site's published data was found; the harness code is MIT. Nothing was run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Public website with per-provider pages and results; harness in opencoredev/sandbox-sdk bench/ (MIT) runs against your own provider keys (bun bench --providers ... --runs 50; not run). Private runs for providers are a paid service."
+  },
+  "sources": [
+    "https://aisandboxbench.com",
+    "https://aisandboxbench.com/for-providers/",
+    "https://sandbox-sdk.app/docs/reference/benchmarks",
+    "https://github.com/opencoredev/sandbox-sdk",
+    "https://raw.githubusercontent.com/opencoredev/sandbox-sdk/main/LICENSE"
+  ],
+  "related": [
+    "opencore-sandbox-sdk",
+    "jasmine-sandbox",
+    "e2b",
+    "daytona"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

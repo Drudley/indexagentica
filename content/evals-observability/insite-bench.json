@@ -1,0 +1,41 @@
+{
+  "id": "insite-bench",
+  "name": "InSite-Bench",
+  "category": "evals-observability",
+  "summary": "CC BY 4.0 benchmark of 802 multimodal evidence-acquisition tasks on 145 websites (400-task subset; Harbor task archives) for search agents; paper 2026-12-01, evaluation code not yet released.",
+  "url": "https://huggingface.co/datasets/John1208/InSite-Bench",
+  "docs": "https://arxiv.org/abs/2612.02456",
+  "tags": [
+    "benchmark",
+    "dataset",
+    "web-agents",
+    "search-agents",
+    "multimodal",
+    "evidence-acquisition",
+    "harbor",
+    "huggingface",
+    "cc-by",
+    "arxiv"
+  ],
+  "license": "CC BY 4.0",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "John Lau et al.",
+  "description": "InSite-Bench (arXiv 2612.02456 dated 2026-12-01, 'Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition in Search Agents'; Hugging Face dataset John1208/InSite-Bench, CC BY 4.0, created 2026-11-17, last modified 2026-12-02, release 1.0.0) tests whether an agent that starts at a given URL inside a designated website can acquire the evidence needed to answer: 802 tasks across 145 normalized sites and 597 starting URLs, in four parent categories (Data and Work 188, Media and Games 268, Spatial and 3D 118, Info and Services 228) and 25 subcategories, with English and Chinese questions, plus a fixed 400-task subset covering 124 sites. The dataset ships JSONL configs (fullset, subset400), taxonomy and statistics files, provenance manifests and two Harbor task archives (802 and 400 tasks) with Docker-style task directories and a verifier; the card's example runs `harbor run --path insite-bench-subset400 --agent claude-code --model YOUR_MODEL` with judge settings supplied through environment variables, task defaults of 4 CPUs, 8 GiB memory and a 3,600-second agent limit, and exact-match or LLM-judged semantic grading. Disclosures: (1) The paper says the evaluation code will be open-sourced 'soon'; the card provides the verifier inside the Harbor tasks, but the full paper pipeline was not found, so paper numbers may not be exactly reproducible. (2) Answers are stored with the BrowseComp XOR-with-SHA-256-of-canary scheme and the canary and decoder are public (python tools/answer_codec.py), so this protects only against casual crawling and the test set can leak into training data. (3) Semantic grading calls a judge model through an endpoint and API key you supply, so running it costs tokens and sends agent answers to that provider. (4) Tasks point at live third-party websites that can change, move or block agents, so results can drift over time. (5) It is an academic dataset release, not a hosted service; no submission endpoint or leaderboard was found. (6) Download with the hf CLI or datasets library; nothing was downloaded or run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset, ungated: load_dataset('John1208/InSite-Bench', name='fullset' or 'subset400', split='test') or the Harbor archives via hf download (not run). Needs a judge model endpoint and key for semantic grading. Paper arXiv 2612.02456; evaluation code announced as coming soon."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/John1208/InSite-Bench",
+    "https://huggingface.co/datasets/John1208/InSite-Bench/blob/main/README.md",
+    "https://arxiv.org/abs/2612.02456"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-08",
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator"
+}

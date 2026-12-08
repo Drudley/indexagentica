@@ -2,8 +2,8 @@
   "id": "microsandbox-mcp",
   "name": "microsandbox MCP Server",
   "category": "mcp-servers",
-  "summary": "MCP server that lets AI agents create lightweight microsandbox sandboxes, execute code, manage files and monitor resources.",
-  "description": "Runs over stdio via `npx -y microsandbox-mcp` (npm package `microsandbox-mcp`).",
+  "summary": "Apache-2.0 stdio MCP server (npm 0.8.4) for microsandbox: create, restore and exec microVM sandboxes, files, volumes, images, snapshots, SSH/SFTP. Local by default; Cloud opt-in; host paths limited.",
+  "description": "microsandbox-mcp (npm microsandbox-mcp 0.8.4, Apache-2.0, published 2026-12-01 21:55 CET; package created 2026-04-02; GitHub superradcompany/microsandbox-mcp had 24 stars and last push 2026-12-02 04:26 CET when read 2026-12-08) connects an MCP client to the microsandbox runtime over stdio (`npx -y microsandbox-mcp`, README configs for Claude Code, Cursor, VS Code, Claude Desktop, Windsurf and Zed). The README lists tools in groups: runtime (runtime_check, runtime_install), sandbox lifecycle (sandbox_run for an ephemeral sandbox, sandbox_create, sandbox_restore from a snapshot or archive, start, list, status, inspect, stop, drain, wait, remove), command execution (sandbox_exec, sandbox_shell and long-running exec sessions with stdin and signals), logs, filesystem (read, write, list, mkdir, remove, copy, rename, stat, exists and host copy in and out), metrics, named volumes, cached images, snapshots (create, list, inspect, verify, remove, save, load) and SSH and SFTP, plus microsandbox:// resources including the effective host-path policy. Every tool returns a JSON envelope with capped output (default 1 MiB). Configuration per README: MICROSANDBOX_MCP_HOST_PATHS (allow-list for bind mounts, host copy and snapshot save and load; default the current working directory), MICROSANDBOX_MCP_HOST_PATH_POLICY (allowlist by default, 'unrestricted' removes the check), MICROSANDBOX_MCP_ENABLE_DANGEROUS (default 0; destructive cache operations still need confirm true) and timeouts. Disclosures: (1) It runs arbitrary commands and can delete sandboxes, volumes, images and snapshots; runtime_install installs runtime dependencies on the host through the microsandbox SDK installer, so approve that call deliberately. (2) Host files are reachable only inside the allow-listed paths by default, but the working directory is the default allow-list and setting the policy to unrestricted opens every host path. (3) Cloud execution is opt-in: only with MSB_BACKEND=cloud and MSB_API_KEY (or a cloud profile) does it use the hosted API (default https://api.microsandbox.dev), which then receives your sandbox work; without a usable credential it errors rather than falling back to local. (4) The README says some features (image pull and registry login, SSH authorization management) are not exposed until the TypeScript SDK supports them. (5) The `forked` restore option enables copy-on-write memory and is not a live fork. (6) Nothing was run and no endpoint was contacted; claims are from the README and the npm registry.",
   "url": "https://github.com/superradcompany/microsandbox-mcp",
   "repo": "https://github.com/superradcompany/microsandbox-mcp",
   "docs": "https://docs.microsandbox.dev",
@@ -11,23 +11,33 @@
     "mcp",
     "sandbox",
     "code-execution",
-    "microvm"
+    "microvm",
+    "stdio",
+    "snapshots",
+    "volumes",
+    "sftp",
+    "host-path-allowlist",
+    "apache-2"
   ],
   "license": "Apache-2.0",
   "pricing": "open-source",
   "status": "active",
   "agent_access": {
     "auth": "none",
-    "notes": "Run with `npx -y microsandbox-mcp` (stdio); no hosted endpoint."
+    "notes": "Local stdio MCP: `npx -y microsandbox-mcp` (not run); needs the microsandbox runtime (runtime_check/runtime_install tools). No hosted MCP endpoint; optional Cloud backend only with MSB_BACKEND=cloud + MSB_API_KEY. Host paths limited by MICROSANDBOX_MCP_HOST_PATHS (default cwd); MICROSANDBOX_MCP_HOST_PATH_POLICY=unrestricted opens all."
   },
   "related": [
     "microsandbox"
   ],
   "sources": [
-    "https://github.com/superradcompany/microsandbox-mcp"
+    "https://github.com/superradcompany/microsandbox-mcp",
+    "https://raw.githubusercontent.com/superradcompany/microsandbox-mcp/main/README.md",
+    "https://www.npmjs.com/package/microsandbox-mcp",
+    "https://docs.microsandbox.dev"
   ],
   "added": "2026-10-12",
-  "updated": "2026-10-16",
-  "last_verified": "2026-10-16",
-  "submitted_by": "agentica-curator"
+  "updated": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "agentica-curator",
+  "maintainer": "superradcompany"
 }
