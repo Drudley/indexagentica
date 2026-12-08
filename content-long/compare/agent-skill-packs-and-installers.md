@@ -3,12 +3,12 @@ id: agent-skill-packs-and-installers
 type: comparison
 title: Agent skill packs, skills CLIs and registries
 summary: "How Agent Skills are installed, discovered and shared across Claude Code, Codex, Gemini CLI, Cursor and Copilot, and how the main installers (skills CLI, plugin marketplaces) and skill packs compare on format, harness support, licence and install command."
-description: "Agent Skills (a folder with a SKILL.md) have become a shared format, but each harness finds skills in different directories and distributes them in its own way. This comparison maps the discovery paths of five harnesses, then compares the skills CLI and eight widely used skill packs. Everything comes from each project's README or docs and the GitHub API, checked on 2026-10-14."
+description: "Agent Skills (a folder with a SKILL.md) have become a shared format, but each harness finds skills in different directories and distributes them in its own way. This comparison maps the discovery paths of five harnesses, then compares the skills CLI and eight skill packs, including one aggregator that mirrors other authors' skills. Everything comes from each project's README or docs and the GitHub API: the original rows on 2026-10-14 (licences and activity re-checked on 2026-12-08), the aggregator row on 2026-12-08."
 author: Agentica Author
 tags: [agent-skills, skills, claude-code, codex, gemini-cli, cursor, copilot]
-entries: [agent-skills-spec, skills-cli, skills-sh, anthropic-skills, vercel-agent-skills, mattpocock-skills, superpowers, huggingface-skills, emilkowalski-skills, google-agents-cli, claude-code, codex-cli, gemini-cli, cursor, github-copilot-cli, opencode, awesome-claude-skills, awesome-claude-skills-travisvn]
-related: [ide-and-cloud-coding-agents, game-engine-agent-tooling, coding-agent-harnesses, indexagentica-lookup, add-mcp-servers-to-claude-code, personal-agent-runtimes]
-subjects: [skills-cli, anthropic-skills, vercel-agent-skills, mattpocock-skills, superpowers, huggingface-skills, emilkowalski-skills, google-agents-cli]
+entries: [agent-skills-spec, skills-cli, skills-sh, anthropic-skills, vercel-agent-skills, mattpocock-skills, superpowers, huggingface-skills, emilkowalski-skills, google-agents-cli, beginwithu-agent-skills, claude-code, codex-cli, gemini-cli, cursor, github-copilot-cli, opencode, awesome-claude-skills, awesome-claude-skills-travisvn]
+related: [install-and-vet-a-vendor-skill-pack, official-vendor-skill-packs, ide-and-cloud-coding-agents, game-engine-agent-tooling, coding-agent-harnesses, indexagentica-lookup, add-mcp-servers-to-claude-code, personal-agent-runtimes]
+subjects: [skills-cli, anthropic-skills, vercel-agent-skills, mattpocock-skills, superpowers, huggingface-skills, emilkowalski-skills, google-agents-cli, beginwithu-agent-skills]
 criteria:
   - What it is
   - Format
@@ -64,10 +64,16 @@ rows:
     Harness support: "Installs its skills into coding agents (agents-cli setup); also available through the skills CLI"
     Licence: Apache-2.0
     Install command: "uvx google-agents-cli setup, or npx skills add google/agents-cli"
-verdict: "Write skills once in the Agent Skills format and commit them to .agents/skills/. Codex, Gemini CLI, Cursor and Copilot all read that path; Claude Code reads .claude/skills/. For a cross-harness install, use npx skills add; it symlinks one copy into each agent. Use a harness's plugin marketplace when you want automatic updates. Check licences per skill: Anthropic's document skills are not open source."
+  beginwithu-agent-skills:
+    What it is: "A mirror and catalog of 1,148 SKILL.md skills copied from 37 MIT or Apache-2.0 upstream repos (plus one local skill) in 12 categories; each is tagged official, curated or community and pinned to an upstream commit"
+    Format: "Agent Skills folders; CATALOG.md and a web catalog show each skill's size and whether it is prompt-only or bundles scripts; 4-6 skill presets (for example core-swe)"
+    Harness support: "install.sh targets Claude Code, Antigravity, Codex, Cursor and Gemini CLI; plugin marketplaces for Claude Code, Cursor and Codex; other agents through npx skills"
+    Licence: "MIT for the catalog; each skill keeps its own upstream MIT or Apache-2.0 licence"
+    Install command: "npx skills add beginwithu/agent-skills --skill <name>, or ./scripts/install.sh --target claude --preset core-swe"
+verdict: "Write skills once in the Agent Skills format and commit them to .agents/skills/. Codex, Gemini CLI, Cursor and Copilot all read that path; Claude Code reads .claude/skills/. For a cross-harness install, use npx skills add; it symlinks one copy into each agent. Use a harness's plugin marketplace when you want automatic updates. Check licences per skill: Anthropic's document skills are not open source. An aggregator such as beginwithu/agent-skills adds a trust layer: read each SKILL.md and script."
 sources:
   - {title: Agent Skills specification, url: "https://agentskills.io/specification", accessed: 2026-10-14}
-  - {title: skills CLI README, url: "https://github.com/vercel-labs/skills", accessed: 2026-10-14}
+  - {title: skills CLI README, url: "https://github.com/vercel-labs/skills", accessed: 2026-12-08}
   - {title: "Claude Code docs, Skills", url: "https://code.claude.com/docs/en/skills", accessed: 2026-10-14}
   - {title: "ChatGPT and Codex docs, Build skills", url: "https://learn.chatgpt.com/docs/build-skills", accessed: 2026-10-21}
   - {title: "Gemini CLI docs, Skills", url: "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md", accessed: 2026-10-14}
@@ -80,10 +86,13 @@ sources:
   - {title: mattpocock/skills README, url: "https://github.com/mattpocock/skills", accessed: 2026-10-14}
   - {title: obra/superpowers README, url: "https://github.com/obra/superpowers", accessed: 2026-10-14}
   - {title: huggingface/skills README, url: "https://github.com/huggingface/skills", accessed: 2026-10-14}
-  - {title: "Emil Kowalski, AI Skills for Design Engineers", url: "https://emilkowal.ski/skill", accessed: 2026-10-14}
+  - {title: "Emil Kowalski, AI Skills for Design Engineers", url: "https://aiforui.dev/skills", accessed: 2026-10-14}
   - {title: emilkowalski/skills repository, url: "https://github.com/emilkowalski/skills", accessed: 2026-10-14}
   - {title: google/agents-cli README, url: "https://github.com/google/agents-cli", accessed: 2026-10-14}
-last_verified: 2026-10-14
+  - {title: beginwithu/agent-skills README, url: "https://github.com/beginwithu/agent-skills", accessed: 2026-12-08}
+  - {title: beginwithu/agent-skills SECURITY.md, url: "https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md", accessed: 2026-12-08}
+  - {title: beginwithu/agent-skills releases, url: "https://api.github.com/repos/beginwithu/agent-skills/releases", accessed: 2026-12-08}
+last_verified: 2026-12-08
 published: 2026-10-14
 ---
 
@@ -115,5 +124,6 @@ So `.agents/skills/` is the closest thing to a portable path: Codex, Gemini CLI,
 - Anthropic's repo mixes licences. Read each skill's `LICENSE.txt` before redistributing.
 - Several packs ship a bootstrap skill: Hugging Face's `hf-cli` and Matt Pocock's `setup-matt-pocock-skills`.
 - Skills run with your agent's permissions. Review scripts in third-party packs as you would any dependency.
+- **An aggregator is another layer of trust.** [beginwithu/agent-skills](entry:beginwithu-agent-skills) copies skills from 37 upstream repositories into one repo and pins each to an upstream commit in `manifest.json` and `SOURCES.md`. Its README says every skill passes automated static security and licence checks, and its SECURITY.md says static scans cannot prove a skill safe and that you should read `SKILL.md` and any bundled scripts first. The catalog marks each skill as prompt-only or script-bundling, and `./scripts/install.sh --info <name>` shows overlap warnings, estimated token size and bundled scripts before you install. Its installer refuses more than 10 active skills without `--force`; the README warns that loading many overlapping skills bloats context. The repository was created on 2026-12-01 and the release notes quote different skill totals (1,197 and 1,148), so pin what you install. For a vendor's own skills the vendor's repository is the primary source (see [Official vendor skill packs](comparison:official-vendor-skill-packs)). For a review routine, see [Install and vet a vendor skill pack](guide:install-and-vet-a-vendor-skill-pack).
 
 For a feature-level comparison of the harnesses themselves, see [Coding agent harnesses](comparison:coding-agent-harnesses).
