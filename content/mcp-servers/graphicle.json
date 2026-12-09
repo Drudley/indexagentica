@@ -1,0 +1,44 @@
+{
+  "id": "graphicle",
+  "name": "Graphicle (code graph and memory for coding agents)",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 Rust program: tree-sitter code graph plus docs, decisions and past agent sessions in one local SQLite store, served over MCP with cited excerpts. v0.1.24; self-run benchmarks.",
+  "url": "https://github.com/Graphicle-AI/graphicle",
+  "repo": "https://github.com/Graphicle-AI/graphicle",
+  "docs": "https://github.com/Graphicle-AI/graphicle/blob/main/docs/install.md",
+  "tags": [
+    "mcp",
+    "code-graph",
+    "memory",
+    "rust",
+    "tree-sitter",
+    "sqlite",
+    "local-first",
+    "coding-agents",
+    "git-hooks",
+    "graphify"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "Graphicle-AI",
+  "description": "Graphicle (github.com/Graphicle-AI/graphicle; repo created 2026-10-14, 647 stars and Apache-2.0 when read 2026-12-09; v0.1.22 on 2026-12-03, v0.1.23 on 2026-12-07 and v0.1.24 on 2026-12-08 at 16:38 CET) calls itself 'Graphify, ported to Rust. Plus memory.' `graphicle setup` builds a code graph of a repository, connects the coding agents it finds and keeps the graph current with Git hooks; the agent then asks Graphicle (via MCP or `graphicle ask`) instead of grepping and gets functions, callers and past decisions as cited file and line excerpts within a token budget. Sources, memories and the graph live in one SQLite store. The README lists clients: Claude Code, Codex, Cursor (named Grok Build, formerly Cursor, in the README), VS Code, Claude Desktop, OpenCode, Muse Code and any MCP client; macOS and Linux, Windows preview. It states a Rust port of Graphify that follows its releases and keeps its MCP tool names. Install per README: `brew install graphicle-ai/tap/graphicle` or a curl-pipe-to-sh install.sh from GitHub Releases (not run). Disclosures: (1) `graphicle setup` edits agent client configuration and installs Git hooks; per the README it lists every file it changes, backs each up first and `graphicle disconnect` reverses it, but review that list. (2) Network: the README says nothing leaves the machine by default apart from a daily check for a new release (GRAPHICLE_NO_UPDATE_NOTIFIER=1 disables it); a model or connector you configure, and a full `graphicle graph extract` (documents and images go to the LLM whose API key it finds), do send data out, as does the GitHub CLI for commands that use it. (3) Most features need no API key; a model (including local Ollama or an OpenAI-compatible server) writes `ask` answers and proposes memories. (4) Benchmarks are the vendor's own: a Kubernetes code-graph build and update comparison against Graphify on one 4 vCPU machine (one run each), and a pre-release comparison on development sets of LoCoMo-10 with one open model as reader and judge (Graphicle 87.7, Hindsight 87.3, Mem0 OSS 81.9, with 12 vs 160 and 332 model calls per conversation); the README itself says these are pre-release builds and development sets, so treat them as unverified. (5) Memories and captured past Claude Code and Codex sessions can contain sensitive project context stored locally. (6) The README says release builds are not yet signed with a trusted certificate (Windows programs use a test certificate or are unsigned). No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Rust binary: brew install graphicle-ai/tap/graphicle or install.sh from Releases (not run); `graphicle setup` wires Claude Code, Codex, Cursor, VS Code, Claude Desktop, OpenCode and edits config + Git hooks (reversible via `graphicle disconnect`). Local MCP server and CLI; no key for core features; daily release check can be disabled."
+  },
+  "sources": [
+    "https://github.com/Graphicle-AI/graphicle",
+    "https://raw.githubusercontent.com/Graphicle-AI/graphicle/main/README.md",
+    "https://github.com/Graphicle-AI/graphicle/releases",
+    "https://github.com/Graphicle-AI/graphicle/blob/main/docs/benchmarks.md"
+  ],
+  "related": [
+    "capsa",
+    "mcp-memory-service"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

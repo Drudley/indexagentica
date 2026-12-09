@@ -1,0 +1,43 @@
+{
+  "id": "tae-bench",
+  "name": "TAE-Bench (Tool-Use Agent Efficiency)",
+  "category": "evals-observability",
+  "summary": "191 long-horizon multimodal tool-use tasks scored on accuracy and tool-call efficiency (EIR) via evidence graphs; Apache-2.0 code, task data CC BY 4.0 for authored parts plus third-party licenses.",
+  "url": "https://github.com/SeerRay-Lab/TAE-Bench",
+  "repo": "https://github.com/SeerRay-Lab/TAE-Bench",
+  "docs": "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench",
+  "tags": [
+    "benchmark",
+    "tool-use",
+    "agent-efficiency",
+    "multimodal",
+    "long-horizon",
+    "evidence-graph",
+    "huggingface",
+    "audio",
+    "leaderboard",
+    "dataset"
+  ],
+  "license": "Apache-2.0 (code); data CC BY 4.0 authored parts, others per LICENSES.md",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "SeerRay Lab",
+  "description": "TAE-Bench (GitHub SeerRay-Lab/TAE-Bench created 2026-12-01, 23 stars and Apache-2.0 when read 2026-12-09; Hugging Face dataset SeerRay-Lab/TAE-Bench created 2026-11-26, updated 2026-12-08, 242 likes) asks what an agent did, not only whether it was right: 191 long-horizon tasks with real receipts, charts, documents, spreadsheets, audio and code (106 original, 85 adapted from public benchmarks), each with an automatic answer checker and an evidence graph whose rules label every tool call Effective, Redundant, Repeat or Error. Reported metrics include accuracy, EIR (among correctly answered runs, the share of tool calls the evidence graph marks effective), steps and tokens. The GitHub repo holds the toolkit, run and scoring programs, tool-service and task-container configs and aggregate and per-task results for 27 models; the Hugging Face release holds the task archive (tasks, materials, reference answers, checkers, evidence graphs) and tool model weights (Whisper, BGE-M3, DePlot, Grounding DINO, MacBERT4CSC, Beat This!), a leaderboard page and a paper (arXiv id as given on the card). Disclosures: (1) The dataset license is marked other: the card says the parts the authors wrote (prompts, reference answers and solutions, checkers, evidence graphs, original materials) are CC BY 4.0, adapted tasks follow their source benchmark's license, third-party materials follow their own, and model weights follow their publishers; LICENSES.md has the inventory. The code is Apache-2.0. (2) The authors' cost estimate (2026-11-17) is USD 3,209.71 for the 27 models across 5,157 runs, so a full run is not cheap. (3) Reference answers and checkers ship in the task archive, so tasks can leak into training data. (4) Running it needs the tool service, the tool model weights and API access for the models under test; downloads need the hf CLI and zstd. (5) Results and the leaderboard are the authors' own. Nothing was downloaded or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "GitHub code plus Hugging Face task archive (tasks/teb191_tasks.tar.zst, tool weights) fetched with the hf CLI per README (not run); uses a unified harness with a shared tool catalog and your own model APIs. Leaderboard at seerray-lab.github.io/TAE-Bench."
+  },
+  "sources": [
+    "https://github.com/SeerRay-Lab/TAE-Bench",
+    "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench",
+    "https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench/blob/main/LICENSES.md",
+    "https://seerray-lab.github.io/TAE-Bench/"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

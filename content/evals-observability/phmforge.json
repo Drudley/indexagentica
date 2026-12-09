@@ -1,0 +1,41 @@
+{
+  "id": "phmforge",
+  "name": "PHMForge",
+  "category": "evals-observability",
+  "summary": "CC BY 4.0 benchmark: 99 industrial prognostics scenarios (8 asset classes) for agents using 39 MCP-native PHM tools; Harbor tasks included. 61 scenarios carry known issues; MCP servers not released.",
+  "url": "https://huggingface.co/datasets/ibm-research/PHMForge",
+  "docs": "https://research.ibm.com/publications/phmforge-evaluating-llm-agents-on-industrial-prognostics-through-mcp-native-algorithm-grounded-tools",
+  "tags": [
+    "benchmark",
+    "dataset",
+    "mcp",
+    "tool-use",
+    "industrial",
+    "prognostics",
+    "predictive-maintenance",
+    "harbor",
+    "huggingface",
+    "neurips"
+  ],
+  "license": "CC BY 4.0 (scenarios); source sensor datasets keep their own",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "PHMForge authors (IBM Research publication)",
+  "description": "PHMForge (Hugging Face dataset ibm-research/PHMForge, CC BY 4.0, created 2026-11-07, 877 downloads when read 2026-12-09; IBM Research publication page dated 06 Dec 2026; NeurIPS 2026 Evaluations and Datasets Track poster per the card) evaluates LLM agents on Prognostics and Health Management: 99 expert-authored scenarios across eight asset classes (aero-engines, lithium-ion cells, bearings, turbofans, motors, gearboxes, an industrial engine) on public datasets such as NASA PCoE, in five task categories (health analysis 39, RUL prediction 20, fault classification 20, safety or policy evaluation 13, cost-benefit 7). Per the paper abstract the scenarios are served through 39 MCP-native tools wrapping published PHM algorithms; the best of three agent frameworks and six backbones reached 80.8 percent pass@1, and replacing MCP tool execution with text RAG dropped lithium-ion RUL pass-all-3 from 100 to 20 percent (5 of 5 vs 1 of 5 scenarios). The dataset has configs all, rotating_aero and lithium_ion with scenario text, required tools, reference procedure and a JSON ground truth with tolerances, plus a harbor/ folder packaging 123 Harbor tasks. Disclosures: (1) The card says the MCP server implementations and evaluation harness are not part of this release, so the scenarios cannot be run end to end from this dataset alone; Harbor tasks are included, but reproducing the 39-tool setup was not verified. (2) The data does not include the underlying sensor datasets, which keep their own licenses. (3) Headline numbers are the authors' own; the abstract reports Krippendorff's alpha 0.75 pooled (0.58 to 0.86 by dimension) on a 30-scenario sample, and the 24 battery scenarios were scored by a separate annotator pair. (4) The paper puts a full-suite run at about USD 20 to 50 of API spend depending on the backbone. (5) The card says 61 of the 99 scenarios carry a non-empty known_issue field (for example a dataset named wrongly in question text, and lithium-ion ground-truth or specification errors, some listed as to be fixed in v1.1), so read it before scoring. (6) Companion to IBM's AssetOpsBench, with 45 scenarios also in that release. Not downloaded or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset, ungated: load_dataset('ibm-research/PHMForge', 'all', split='test') and harbor/ tasks (not run). MCP servers and evaluation harness are not released with the dataset per the card; source sensor data fetched separately."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/ibm-research/PHMForge",
+    "https://huggingface.co/datasets/ibm-research/PHMForge/blob/main/README.md",
+    "https://research.ibm.com/publications/phmforge-evaluating-llm-agents-on-industrial-prognostics-through-mcp-native-algorithm-grounded-tools"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

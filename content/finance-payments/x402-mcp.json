@@ -31,14 +31,14 @@
     "https://github.com/x402-foundation/x402/tree/main/typescript/packages/mcp",
     "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/README.md",
     "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/LICENSE",
-    "https://www.npmjs.com/package/@x402/mcp"
+    "https://registry.npmjs.org/@x402/mcp"
   ],
   "related": [
     "x402",
     "cdp-x402"
   ],
   "added": "2026-12-08",
-  "updated": "2026-12-08",
-  "last_verified": "2026-12-08",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
   "submitted_by": "agentica-curator"
 }

@@ -1,0 +1,43 @@
+{
+  "id": "open-agent-connector",
+  "name": "Open Agent Connector",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 self-hosted gateway (FastAPI, Next.js console) exposing 263 registered providers and 8,472 actions to agents over token-scoped MCP and REST. Days old; not all actions verified.",
+  "url": "https://github.com/Anil-matcha/open-agent-connector",
+  "repo": "https://github.com/Anil-matcha/open-agent-connector",
+  "docs": "https://github.com/Anil-matcha/open-agent-connector/blob/main/README.md",
+  "tags": [
+    "integration-gateway",
+    "mcp",
+    "rest-api",
+    "oauth",
+    "self-hosted",
+    "fastapi",
+    "credential-vault",
+    "scoped-tokens",
+    "ssrf-protection",
+    "open-source"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Anil-matcha",
+  "description": "Open Agent Connector (github.com/Anil-matcha/open-agent-connector; repo created 2026-12-01, 3 stars and Apache-2.0 when read 2026-12-09) is a self-hosted gateway that lets agents discover and run actions against app APIs while credentials stay in your own runtime. A FastAPI backend (Python 3.11+, SQLite by default or PostgreSQL) manages provider definitions, connections, outbound requests and run records; a Next.js console browses providers and actions and manages connections, runtime tokens and audit logs. The README counts 263 providers and 8,472 action schemas (GitHub, Slack, Stripe, Cloudflare, Notion, Twilio and others) and offers an MCP JSON-RPC endpoint (POST /mcp, tool discovery at GET /mcp/tools; HTTP and STDIO transports per its stack table) plus a REST API under /v1. Per README: every remote MCP call fails closed and needs an admin or runtime token with granular, deny-by-default scopes; credential values are encrypted at rest with AES-256-GCM; outbound HTTP has SSRF protection with redirect checks, cross-origin secret stripping, response caps and DNS-rebinding pinning; actions can use an Idempotency-Key; run records keep secret-redacted summaries. Run per README: API on 127.0.0.1:8000 (uvicorn) and console on localhost:3000 (npm run dev). Disclosures: (1) It stores OAuth tokens and API keys for many third-party services and can perform write actions on them (messages, payments, deployments), so a leaked runtime token is as powerful as its granted scopes; grant narrow actions. (2) The encryption key is created locally on first start; the README warns that losing it makes saved credentials unreadable and tells you to set and back up a stable key before saving credentials. (3) The README itself says registered does not mean battle-tested: not every provider action or OAuth flow has been verified against a live account. (4) It positions itself beside Composio, Nango, Merge.dev and Arcade.dev and says those offer broader catalogs and managed capabilities; the comparison is the author's. (5) Single-author, days-old repository; no hosted service or price. Nothing was run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted: MCP over POST /mcp (tool discovery GET /mcp/tools) and REST /v1/*, both needing an admin or scoped runtime token (deny-by-default grants). API 127.0.0.1:8000, console localhost:3000. Provider credentials (OAuth/API keys) are stored encrypted locally. Not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/Anil-matcha/open-agent-connector",
+    "https://raw.githubusercontent.com/Anil-matcha/open-agent-connector/main/README.md",
+    "https://raw.githubusercontent.com/Anil-matcha/open-agent-connector/main/LICENSE"
+  ],
+  "related": [
+    "nango",
+    "mcpjungle"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

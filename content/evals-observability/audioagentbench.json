@@ -1,0 +1,44 @@
+{
+  "id": "audioagentbench",
+  "name": "AudioAgentBench (Audio Arena)",
+  "category": "evals-observability",
+  "summary": "MIT code and CC BY 4.0 data for six multi-turn spoken voice-agent benchmarks (221 turns): tool use, state tracking, corrections, adversarial turns; LLM-judge scoring. arXiv 2612.04598.",
+  "url": "https://github.com/Design-Arena/audio-agent-bench",
+  "repo": "https://github.com/Design-Arena/audio-agent-bench",
+  "docs": "https://huggingface.co/datasets/arcada-labs/audio-agent-bench-suite",
+  "tags": [
+    "benchmark",
+    "voice-agents",
+    "speech-to-speech",
+    "tool-use",
+    "multi-turn",
+    "audio",
+    "llm-judge",
+    "huggingface",
+    "leaderboard",
+    "python"
+  ],
+  "license": "MIT (code); CC BY 4.0 (data)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "The Intelligence Company / Arcada Labs",
+  "description": "AudioAgentBench (arXiv 2612.04598, published 2026-12-02 21:21 CET; code github.com/Design-Arena/audio-agent-bench, created 2026-02-16, last push 2026-12-07, 7 stars; data arcada-labs/audio-agent-bench-suite on Hugging Face, CC BY 4.0) evaluates speech-to-speech voice agents through spoken audio. Six continuous multi-turn benchmarks with 221 turns in total (a conference assistant, laptop sales, grocery ordering, dental appointment scheduling, event planning and a personal assistant with flights, hotels, calendar and email) each give recorded user audio (TTS and human variants), golden tool calls, tool schemas and a knowledge base; turns include corrections, homophone collisions, false-memory traps and prompt-injection or sycophancy attempts. A diagnostic protocol uses an LLM judge turn by turn and attributes failures across tool use, state tracking, ambiguity handling, knowledge grounding and instruction following. The paper evaluates seven realtime voice systems over 420 session runs: the top model averages an 80.3 percent pass rate with overlapping confidence intervals among the top four, and tool-use accuracy on action-bearing turns peaks at 61.4 percent. A leaderboard is at audioarena.ai. Run per README: `uv sync`, `uv run audio-arena run appointment_bench --model <model> --service <provider>` then `judge` (not run; audio downloads from Hugging Face on first run). Disclosures: (1) Running it needs provider API keys for the voice models under test and a judge (Claude is the default judge per README, so ANTHROPIC_API_KEY); scores come from an LLM judge and were not independently reproduced here. (2) The dataset card says the data is English-only (recordings by two consenting voice actors) and intended for evaluation, not training. (3) The code carries an MIT LICENSE (copyright 2026 Arcada Labs, with a notice that it builds on earlier work) while GitHub reports no detected license. (4) The same group runs the leaderboard, so rankings are self-published. (5) Python 3.12+ and uv are required. Nothing was downloaded or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "GitHub repo plus Hugging Face audio datasets; `uv run audio-arena run <benchmark> --model ... --service ...` and `audio-arena judge` with your own provider and judge keys (not run). Audio fetched from arcada-labs datasets; leaderboard at audioarena.ai."
+  },
+  "sources": [
+    "https://github.com/Design-Arena/audio-agent-bench",
+    "https://raw.githubusercontent.com/Design-Arena/audio-agent-bench/main/README.md",
+    "https://raw.githubusercontent.com/Design-Arena/audio-agent-bench/main/LICENSE",
+    "https://huggingface.co/datasets/arcada-labs/audio-agent-bench-suite",
+    "https://arxiv.org/abs/2612.04598"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

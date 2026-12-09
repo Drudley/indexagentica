@@ -1,0 +1,43 @@
+{
+  "id": "muddlebench",
+  "name": "MuddleBench",
+  "category": "evals-observability",
+  "summary": "Benchmark of 5,383 matched 2x2 quadruples (ambiguity x completeness) testing whether tool-using agents ask or act; mixed upstream licenses incl. CC BY-NC, CC BY-SA. arXiv 2612.05041.",
+  "url": "https://github.com/Mckysse/MuddleBench",
+  "repo": "https://github.com/Mckysse/MuddleBench",
+  "docs": "https://huggingface.co/datasets/McmanusChen/MuddleBench",
+  "tags": [
+    "benchmark",
+    "dataset",
+    "clarification",
+    "ambiguity",
+    "tool-use",
+    "agents",
+    "huggingface",
+    "bfcl",
+    "tau2-bench",
+    "arxiv"
+  ],
+  "license": "mixed upstream licenses (some CC BY-NC 4.0, CC BY-SA 4.0)",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Beiduo Chen et al.",
+  "description": "MuddleBench (arXiv 2612.05041, published 2026-12-03; Hugging Face dataset McmanusChen/MuddleBench created 2026-12-02, 383 downloads when read 2026-12-09; GitHub Mckysse/MuddleBench created 2026-12-02) tests whether a tool-using agent asks for clarification when information is missing rather than when a reference is merely ambiguous. Every request comes in four matched versions crossing surface ambiguity with information completeness (items CC, AC, CI, AI) with identical dialogue prefix, tool schema and environment. The full benchmark has 5,383 quadruples (21,973 items including 384 BFCL original-task baseline and 57 defaultable-slot control items) built by applying 13 ambiguity and 19 completeness rules induced from existing data, over eight upstream benchmarks; the main evaluation set has 1,929 quadruples with task-disjoint splits (train 1,362, val 188, test 379, heldout 567) and includes executable BFCL multi-turn and tau2-bench (airline, retail) items. Per the abstract, across 14 open-weight models, decisions to ask are largely insensitive to surface ambiguity but agents often act without asking when information is missing, and fine-tuning on the four matched versions largely removes that failure. Run per card: `pip install -e .[hf,tau2]`, `muddlebench setup --upstream --hf-repo McmanusChen/MuddleBench`, `muddlebench eval` with your own model and judge APIs (not run). Disclosures: (1) Licensing is mixed: the card sets license other and each item keeps its upstream license; permissive sources (BFCL, tau2-bench, HammerBench, When2Call, LHAW, TASK/GECOR), Schema-Guided Dialogue under CC BY-SA 4.0 and MuDoCo-QR under CC BY-NC 4.0 (non-commercial); the GitHub README badge says the code is Apache-2.0 although the API reported no detected license, so confirm the LICENSE file before reuse. (2) Reported findings are from 14 open-weight models; fine-tuning results are the authors'. (3) The public dataset listing includes files named oracle_private.jsonl, so reference data is visible and contamination is a risk. (4) Evaluation needs a judge model API and downloads pinned upstream environments; costs were not estimated. (5) Reported results are the authors' own. Nothing was downloaded or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset (ungated) plus GitHub CLI: `muddlebench setup --upstream`, `muddlebench eval --models-file configs/models.yaml --split test` with your own model and judge API keys (not run). Pulls pinned BFCL and tau2-bench environments."
+  },
+  "sources": [
+    "https://huggingface.co/datasets/McmanusChen/MuddleBench",
+    "https://huggingface.co/datasets/McmanusChen/MuddleBench/blob/main/README.md",
+    "https://github.com/Mckysse/MuddleBench",
+    "https://arxiv.org/abs/2612.05041"
+  ],
+  "related": [
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

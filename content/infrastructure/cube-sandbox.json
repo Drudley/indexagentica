@@ -22,17 +22,19 @@
   "pricing": "open-source",
   "status": "active",
   "maintainer": "Tencent Cloud",
-  "description": "Cube Sandbox (github.com/TencentCloud/CubeSandbox; created 2026-04-10, 13,574 stars when read 2026-12-08, last push 2026-12-08) is a self-hosted sandbox service built on RustVMM and KVM that the README says is compatible with the E2B SDK (switch by changing environment variables), with one dedicated kernel per MicroVM, snapshot, clone and rollback (CubeCoW), AutoPause and AutoResume, ARM64 support, eBPF inter-sandbox isolation and egress filtering, and an L7 security proxy with per-domain policy that injects credentials so secrets are never visible to sandbox code. The README news lists v0.8.0 (2026-11-12: JuiceFS storage backend, scheduler plugins, sandbox metrics in Prometheus and Grafana); PyPI package cubesandbox 0.8.0 (Apache-2.0) is the Python SDK. The LICENSE file states Apache-2.0 'except for the third-party components listed below', and GitHub reports the license as NOASSERTION for that reason. Disclosures: (1) Self-hosting is heavy: the Quick Start requires root, Linux kernel 5.4+, glibc 2.31+, XFS (reflink) for /data/cubelet with 50 GB minimum, and on ordinary cloud VMs installs a PVM host kernel from the repository's kernel-release GitHub releases (the Releases page lists kernel packages, not product versions); bare-metal KVM hosts can skip the PVM kernel. The guide warns to follow its Network Hardening page before exposing services to untrusted networks. (2) Performance figures (under 60 ms cold start, under 5 MB per-sandbox overhead, thousands of sandboxes per node) are the vendor's own bare-metal measurements and were not reproduced. (3) Cross-node pause and resume, JuiceFS and S3 snapshot backends and Kubernetes deployment are marked preview in the README. (4) No hosted service or price is described in the README; infrastructure and any Tencent Cloud usage you choose are your cost. (5) Install and kernel-package steps were read, not run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
+  "description": "Cube Sandbox (github.com/TencentCloud/CubeSandbox; created 2026-04-10, 13,584 stars when read 2026-12-09, last push 2026-12-09) is a self-hosted sandbox service built on RustVMM and KVM that the README says is compatible with the E2B SDK (switch by changing environment variables), with one dedicated kernel per MicroVM, snapshot, clone and rollback (CubeCoW), AutoPause and AutoResume, ARM64 support, eBPF inter-sandbox isolation and egress filtering, and an L7 security proxy with per-domain policy that injects credentials so secrets are never visible to sandbox code. The README news lists v0.8.0 (2026-11-12: JuiceFS storage backend, scheduler plugins, sandbox metrics in Prometheus and Grafana); PyPI package cubesandbox 0.8.0 (Apache-2.0) is the Python SDK. v0.8.0 (2026-11-12) is still the latest stable product release: the GitHub release v0.9.0-rc1 (2026-12-08 16:56 CET) is marked pre-release, and the kernel-release-* releases are kernel packages, not product versions. The LICENSE file states Apache-2.0 'except for the third-party components listed below', and GitHub reports the license as NOASSERTION for that reason. Disclosures: (1) Self-hosting is heavy: the Quick Start requires root, Linux kernel 5.4+, glibc 2.31+, XFS (reflink) for /data/cubelet with 50 GB minimum, and on ordinary cloud VMs installs a PVM host kernel from the repository's kernel-release GitHub releases (the Releases page lists kernel packages, not product versions); bare-metal KVM hosts can skip the PVM kernel. The guide warns to follow its Network Hardening page before exposing services to untrusted networks. (2) Performance figures (under 60 ms cold start, under 5 MB per-sandbox overhead, thousands of sandboxes per node) are the vendor's own bare-metal measurements and were not reproduced. (3) Cross-node pause and resume, JuiceFS and S3 snapshot backends and Kubernetes deployment are marked preview in the README. (4) No hosted service or price is described in the README; infrastructure and any Tencent Cloud usage you choose are your cost. (5) Install and kernel-package steps were read, not run. No MCP protocol call and no payment/402 probe was made; claims come from the README, docs and package registry only.",
   "agent_access": {
     "auth": "other",
-    "notes": "Self-hosted service (root install; PVM kernel on cloud VMs or bare-metal KVM); E2B-SDK-compatible API plus Python SDK cubesandbox 0.8.0 and an openapi.yml in the repo. Auth model not verified here. No MCP server claimed. Nothing run or contacted."
+    "notes": "Self-hosted service (root install; PVM kernel on cloud VMs or bare-metal KVM); E2B-SDK-compatible API plus Python SDK cubesandbox 0.8.0 and an openapi.yml at the repository root (OpenAPI 3.1 spec titled CubeAPI, 'E2B-compatible sandbox API server'; found in the repo file tree, not mentioned in the README). Auth model not verified here. No MCP server claimed. Nothing run or contacted."
   },
   "sources": [
     "https://github.com/TencentCloud/CubeSandbox",
     "https://raw.githubusercontent.com/TencentCloud/CubeSandbox/master/README.md",
     "https://raw.githubusercontent.com/TencentCloud/CubeSandbox/master/LICENSE",
     "https://raw.githubusercontent.com/TencentCloud/CubeSandbox/master/docs/guide/quickstart.md",
-    "https://pypi.org/project/cubesandbox/"
+    "https://pypi.org/project/cubesandbox/",
+    "https://github.com/TencentCloud/CubeSandbox/blob/master/openapi.yml",
+    "https://github.com/TencentCloud/CubeSandbox/releases"
   ],
   "related": [
     "e2b",
@@ -41,7 +43,7 @@
     "smolvm"
   ],
   "added": "2026-12-08",
-  "updated": "2026-12-08",
-  "last_verified": "2026-12-08",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
   "submitted_by": "agentica-curator"
 }

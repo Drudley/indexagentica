@@ -1,0 +1,44 @@
+{
+  "id": "airlock-sandbox",
+  "name": "Airlock (sandbox API and MCP for AWS Lambda MicroVMs)",
+  "category": "infrastructure",
+  "summary": "MIT Go REST API (Vercel Sandbox-style /v2) and Streamable HTTP MCP server with 10 tools that runs agent sandboxes on AWS Lambda MicroVMs, with S3 Files mounts, snapshots and previews. Days old.",
+  "url": "https://github.com/bmz1/airlock",
+  "repo": "https://github.com/bmz1/airlock",
+  "docs": "https://github.com/bmz1/airlock/blob/main/README.md",
+  "tags": [
+    "sandbox",
+    "mcp",
+    "microvm",
+    "firecracker",
+    "aws",
+    "rest-api",
+    "streamable-http",
+    "snapshots",
+    "s3",
+    "golang"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "bmz1",
+  "description": "Airlock (github.com/bmz1/airlock; repo created 2026-11-26, last push 2026-12-07, 1 star and MIT when read 2026-12-09) layers a sandbox REST API shaped like Vercel Sandbox v2 and a stateless MCP Streamable HTTP server (POST /mcp, ten typed tools including sandbox_list and sandbox_exec_manage) on AWS Lambda MicroVMs, which the README says launched in June 2026 and bills per second only while RUNNING. Three Go binaries: a control plane (airlock-server), an in-sandbox daemon (airlockd) for blocking and detached commands with NDJSON log streaming and a privilege drop to uid 1000, and tooling. Per the README it adds pre-expiry archival (tar and zstd to S3) to get past the platform's 8-hour lifetime cap, forkable /workspace snapshots, Amazon S3 Files mounts using per-mount inline STS session policies, and a wildcard preview proxy with SSE, HMR and WebSocket support. A local provider mode (AIRLOCK_PROVIDER=local) runs without AWS credentials for development. Security model per README: all /v2/*, /mcp and preview routes need a Bearer token (AIRLOCK_API_KEY or AIRLOCK_TENANT_KEYS) and fail closed unless --insecure-dev is passed in local mode; the server binds 127.0.0.1:8088 by default; an image allow-list (AIRLOCK_ALLOWED_IMAGES) is enforced; public previews and same-origin path previews are off by default. Disclosures: (1) Running it for real means deploying IAM roles (Terraform provided) and paying AWS for Lambda MicroVM time, S3 and S3 Files; the cost depends on your usage and was not estimated. (2) It executes arbitrary agent commands, so IAM scope, image allow-list and tenant keys are your responsibility; setting AIRLOCK_PUBLIC_PREVIEW=true exposes preview URLs without authentication. (3) Dependence on AWS Lambda MicroVMs, which this review did not verify independently; the README describes them. (4) Single-author, days-old repository with a SECURITY.md; no audit. (5) Quick start uses make run-local (not run). No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted control plane (default 127.0.0.1:8088): REST /v2/sandboxes/* and MCP Streamable HTTP POST /mcp, both with Authorization: Bearer AIRLOCK_API_KEY (fail closed). Local provider mode needs no AWS; AWS mode needs Lambda MicroVM image, IAM roles and S3 Files. Not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/bmz1/airlock",
+    "https://raw.githubusercontent.com/bmz1/airlock/main/README.md",
+    "https://raw.githubusercontent.com/bmz1/airlock/main/LICENSE"
+  ],
+  "related": [
+    "opencore-sandbox-sdk",
+    "e2b",
+    "vercel-sandbox"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

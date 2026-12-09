@@ -1,0 +1,44 @@
+{
+  "id": "project-brain",
+  "name": "Project Brain (agnialto)",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 local per-project memory for coding editors: 600-token briefings, failure warnings, handoffs over an 11-tool stdio MCP server; review-gated notes. Hours old; PyPI name is another package.",
+  "url": "https://github.com/agnialto/project-brain",
+  "repo": "https://github.com/agnialto/project-brain",
+  "docs": "https://github.com/agnialto/project-brain/blob/main/README.md",
+  "tags": [
+    "mcp",
+    "memory",
+    "coding-agents",
+    "local-first",
+    "markdown",
+    "stdio",
+    "python",
+    "claude-code",
+    "cursor",
+    "knowledge-graph"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Agnialto",
+  "description": "Project Brain (github.com/agnialto/project-brain; repo created 2026-12-08 15:59 CET, 0 stars and Apache-2.0 when read 2026-12-09) keeps one small knowledge graph per project on your machine and hands every editor the same short briefing. Per the README: `brain init` scans a folder (never .env or key files, respects .gitignore and .brainignore) into a staging area, `brain interview` and `brain review` let you approve the draft, and `brain integrate claude-code|cursor|antigravity|claude-app` writes MCP config, rules and hooks after showing a diff. The stdio MCP server (`brain mcp`, one project per process) exposes eleven tools; the agent gets a briefing capped at 600 tokens (goal, current task, constraints, up to five failures to avoid, last handoff), calls check_before to see a recorded failure tied to a file, and records decisions and failures (record_decision, record_failure, update_task, end_session). By default notes wait in a queue until you approve them (confirm mode; `brain mode auto` writes directly). Memory is Markdown files with a rebuildable SQLite graph; Ollama on localhost is optional for embeddings, otherwise lexical search. Disclosures: (1) Name hazard: the README's install line says `pipx install project-brain`, but it also says the package is not yet published and to install from a checkout; the PyPI project named project-brain (0.1.2, 'CLI for ProjectBrain, AI-native project management') is an unrelated package from a different repository, so do not install by that name; use a git checkout as the README describes. (2) Very new: the README says macOS, Python 3.11 (the stated minimum), and Cursor, Antigravity and the Claude app are not yet verified in practice, and CI for the three operating systems has never run. (3) Privacy per README: no telemetry, no update checks, no cloud; the only network connection is to an Ollama on this machine; common secret patterns are redacted before notes are stored; the local viewer binds 127.0.0.1 with a random token. These are the author's claims. (4) Search quality without Ollama is lexical, which weakens plan-text matching in check_before. (5) `brain integrate` edits editor config files, hooks, CLAUDE.md and AGENTS.md, each shown as a diff for your approval first; a Windows tray app (ProjectBrainSetup.exe) is also offered (not run). No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP: `brain mcp` started by the editor in the project folder (config written by `brain integrate`; not run). Install from a git checkout; do not use `pipx install project-brain` (PyPI name is another project). Eleven tools; no hosted endpoint; Ollama optional on localhost."
+  },
+  "sources": [
+    "https://github.com/agnialto/project-brain",
+    "https://raw.githubusercontent.com/agnialto/project-brain/main/README.md",
+    "https://raw.githubusercontent.com/agnialto/project-brain/main/LICENSE",
+    "https://pypi.org/project/project-brain/"
+  ],
+  "related": [
+    "capsa",
+    "graphicle"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

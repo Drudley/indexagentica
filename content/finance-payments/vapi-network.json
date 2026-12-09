@@ -1,0 +1,46 @@
+{
+  "id": "vapi-network",
+  "name": "vAPI Network client (vapi-network)",
+  "category": "finance-payments",
+  "summary": "Apache-2.0 non-custodial TypeScript CLI, SDK and MCP server for finding and paying x402 APIs in USDC with local spend caps and receipts. Hosted vAPI services are closed source. npm 0.18.0.",
+  "url": "https://github.com/vAPI-Network/vapi-network",
+  "repo": "https://github.com/vAPI-Network/vapi-network",
+  "docs": "https://github.com/vAPI-Network/vapi-network/blob/main/docs/mcp.md",
+  "tags": [
+    "x402",
+    "payments",
+    "usdc",
+    "wallet",
+    "spend-caps",
+    "mcp",
+    "cli",
+    "sdk",
+    "base",
+    "non-custodial"
+  ],
+  "license": "Apache-2.0 (client); hosted services closed source",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "vAPI Network",
+  "description": "vAPI Network's client (repo created 2026-10-02, 6,310 stars and Apache-2.0 when read 2026-12-09; GitHub v0.17.5 on 2026-12-03; npm vapi-network 0.18.0 published 2026-12-04 17:48 CET, while the README already describes 0.18.1) is described as the open-source, non-custodial TypeScript client for discovering and paying x402 services in USDC from a terminal, an MCP client or your own code. Per the README: one local wallet and device vault (keys encrypted on your machine with an OS-stored key and optional password), spend caps applied before signing, direct payment to the service with no payment proxy or server-side signer, and a local receipt ledger; vAPI Call takes no fee. It pays on Base by default and on Arc when enabled; Solana is searchable but paying returns unsupported_network. Install: `npm i -g vapi-network` (Node 22+), `vapi setup`, `vapi search`, `vapi pay <ref> --max 0.02`, and `vapi mcp install <claude-code|claude-desktop|cursor|codex>`; the MCP config uses `npx -y vapi-network@latest mcp`. The MCP server has no tool that reveals a recovery phrase or private key. Other surfaces: vAPI Router (model access), capped local agents and swarms, encrypted cloud backup, a macOS desktop app (the README says v0.1.0 is not yet released, signing pending), and Tasks V2 (task, bounty and pool escrow in USDC on Base mainnet; the README says Solidproof signed off an audit on 2026-11-23). Disclosures: (1) Real money: payments are on-chain USDC and not reversible; start with the caps (new accounts fund at most 1 USD per day and 100 USD per task and ask approval above 0.50 USD per README) and give each agent its own capped account. (2) The README says an MCP session pinned to one account is a default selection, not isolation: tools can select any account in the same vault, so use a separate VAPI_HOME holding only the capped account when an agent must not reach others. (3) Using @latest in the MCP config pulls new client code on each start, so pin a version for a funded wallet. (4) Only the client is open source; hosted vAPI services (Call registry, Router, Tasks) are not in the repository. Tasks fees: launch platform fee 0 percent but the owner Safe may raise it to at most 20 percent, disputes cost 10 percent (20 to 500 USDC), tasks and pools are capped at 5,000 USDC. (5) Interactive CLI runs check for a newer release at most daily (VAPI_NO_UPDATE_CHECK=1 disables); every payment tags the client as vapi via x402 builder-code; metrics stay local unless you send a report. (6) The README suggests telling an agent to read https://vapinetwork.ai/SKILL.md and follow it to set up vAPI, which makes the agent execute instructions from a remote file; read it first. (7) Not related to Vapi.ai the voice company. Nothing was installed, funded or paid, and no 402 or MCP endpoint was contacted. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Local CLI, SDK and stdio MCP (`npx -y vapi-network@latest mcp`, not run) using a local device vault and spend caps; needs a funded wallet to pay (USDC on Base by default). Hosted services (Call registry, Router, Tasks) are separate and closed source. Pin the version; cap per-account spend."
+  },
+  "sources": [
+    "https://github.com/vAPI-Network/vapi-network",
+    "https://raw.githubusercontent.com/vAPI-Network/vapi-network/main/README.md",
+    "https://raw.githubusercontent.com/vAPI-Network/vapi-network/main/docs/mcp.md",
+    "https://www.npmjs.com/package/vapi-network",
+    "https://github.com/vAPI-Network/vapi-network/blob/main/LICENSE"
+  ],
+  "related": [
+    "x402",
+    "x402-mcp",
+    "cdp-x402"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}

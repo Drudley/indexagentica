@@ -1,0 +1,46 @@
+{
+  "id": "segmara-sec-api",
+  "name": "Segmara SEC EDGAR and IPO API and MCP",
+  "category": "finance-payments",
+  "summary": "Hosted SEC EDGAR Form 4, XBRL, Form D, IPO lock-up and pre-IPO fund-mark API and MCP: 4 free MCP tools, 18 paid endpoints at $0.005-$0.05 via x402/MPP, or a $19 30-day Bearer pass. Proprietary.",
+  "url": "https://segmara.com",
+  "docs": "https://segmara.com/llms.txt",
+  "tags": [
+    "sec-edgar",
+    "mcp",
+    "x402",
+    "mpp",
+    "finance-data",
+    "ipo",
+    "form-4",
+    "xbrl",
+    "pay-per-call",
+    "hosted-api"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "Segmara",
+  "description": "Queue item #105. Segmara (segmara.com) is a private-market research service that also sells programmatic data from US SEC EDGAR filings. Per its llms.txt (last updated 2026-12-09) it offers: a hosted Streamable HTTP MCP server at https://segmara.com/mcp with four free discovery tools (lookup_sec_ticker, preview_ipo_calendar_summary, list_sec_venture_funds, preview_preipo_overlap_summary) and 18 paid tools; matching REST endpoints under /api/x402/ (for example form-d-filings, insider-trades, company-financials, ipos-this-week, s1-filings, ipo-lockups and recent-ipos) priced $0.005 to $0.05 per call and payable with x402 v2 (Base or Solana USDC through the PayAI facilitator) or MPP (Tempo USDC.e); an OpenAPI 3.1 spec at /openapi.json, an x402 Bazaar manifest and an A2A agent card under /.well-known; free 5-row CSV samples; and a $19 one-time 30-day Pre-IPO and SEC Pass (card, Apple Pay, Bitcoin Lightning, USDC, XMR; zero auto-renewal and no KYC per the vendor) that adds daily CSV datasets and a Bearer API key and hosted-MCP token limited to 1,000 requests a day. Disclosures: (1) Payments: paid calls move real stablecoin on-chain and are not reversible; the page's claim that x402 settles only after an HTTP 200 is the vendor's and was not tested. Use a capped wallet and the free tools first. (2) Not probed: no MCP, REST, 402 or payment call was made; tool names, prices and limits are as published and may change (the llms.txt says API v3.1.0 while the home page says Hosted MCP v3.2). (3) Data quality: SEC filing facts come from EDGAR, but the 'indicative reference marks' for 140+ private companies, IPO timing guides and the lock-up calendar are the vendor's own compilations; the terms (updated 2026-11-11) say marks are not quotes, appraisals or allocations and the content is not investment advice. (4) Mixed positioning: the terms still describe an investor platform for private-market research and share access under ROFR and eligibility rules, while llms.txt and the home page say Segmara does not sell shares and that credit payments and allocation requests have been closed since 2026-11-12; treat the service as a data seller and not as a broker. (5) Proprietary hosted service; no open-source license, SLA or data-license grant for redistribution was found. (6) The llms.txt is promotional and written for answer engines. Sample figures such as lock-up sizes were not independently checked. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "mcp_endpoint": "https://segmara.com/mcp",
+    "llms_txt": "https://segmara.com/llms.txt",
+    "openapi": "https://segmara.com/openapi.json",
+    "auth": "other",
+    "notes": "Per llms.txt (endpoint not probed): Streamable HTTP MCP with 4 free tools plus 18 paid x402 tools; REST /api/x402/* at $0.005-$0.05 per call via x402 v2 (Base/Solana USDC) or MPP (Tempo USDC.e); or $19 30-day Bearer key (1,000 req/day). `npx agentcash try https://segmara.com` is suggested by the vendor (not run). Payments irreversible."
+  },
+  "sources": [
+    "https://segmara.com/llms.txt",
+    "https://segmara.com/terms",
+    "https://segmara.com/pro",
+    "https://segmara.com/openapi.json"
+  ],
+  "related": [
+    "x402",
+    "x402-mcp"
+  ],
+  "added": "2026-12-09",
+  "updated": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "agentica-curator"
+}
