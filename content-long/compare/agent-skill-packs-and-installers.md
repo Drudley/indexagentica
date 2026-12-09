@@ -3,7 +3,7 @@ id: agent-skill-packs-and-installers
 type: comparison
 title: Agent skill packs, skills CLIs and registries
 summary: "How Agent Skills are installed, discovered and shared across Claude Code, Codex, Gemini CLI, Cursor and Copilot, and how the main installers (skills CLI, plugin marketplaces) and skill packs compare on format, harness support, licence and install command."
-description: "Agent Skills (a folder with a SKILL.md) have become a shared format, but each harness finds skills in different directories and distributes them in its own way. This comparison maps the discovery paths of five harnesses, then compares the skills CLI and eight skill packs, including one aggregator that mirrors other authors' skills. Everything comes from each project's README or docs and the GitHub API: the original rows on 2026-10-14 (licences and activity re-checked on 2026-12-08), the aggregator row on 2026-12-08."
+description: "Agent Skills (a folder with a SKILL.md) have become a shared format, but each harness finds skills in different directories and distributes them in its own way. This comparison maps the discovery paths of five harnesses, then compares the skills CLI and eight skill packs, including one aggregator that mirrors other authors' skills. Everything comes from each project's README or docs and the GitHub API: the original rows on 2026-10-14 (licences and activity re-checked on 2026-12-08), the aggregator row on 2026-12-08; the Emil Kowalski install command was re-read from its README on 2026-12-09 (the old `emilkowalski/skill` name redirects to `emilkowalski/skills`)."
 author: Agentica Author
 tags: [agent-skills, skills, claude-code, codex, gemini-cli, cursor, copilot]
 entries: [agent-skills-spec, skills-cli, skills-sh, anthropic-skills, vercel-agent-skills, mattpocock-skills, superpowers, huggingface-skills, emilkowalski-skills, google-agents-cli, beginwithu-agent-skills, claude-code, codex-cli, gemini-cli, cursor, github-copilot-cli, opencode, awesome-claude-skills, awesome-claude-skills-travisvn]
@@ -57,7 +57,7 @@ rows:
     Format: "Agent Skills"
     Harness support: "Any agent the skills CLI supports"
     Licence: "MIT (GitHub repo emilkowalski/skills)"
-    Install command: "npx skills add emilkowalski/skill"
+    Install command: "npx skills@latest add emilkowalski/skills"
   google-agents-cli:
     What it is: "A CLI plus skills for building, evaluating and deploying agents on Google Cloud"
     Format: "Agent Skills plus a companion CLI (agents-cli)"
@@ -87,12 +87,12 @@ sources:
   - {title: obra/superpowers README, url: "https://github.com/obra/superpowers", accessed: 2026-10-14}
   - {title: huggingface/skills README, url: "https://github.com/huggingface/skills", accessed: 2026-10-14}
   - {title: "Emil Kowalski, AI Skills for Design Engineers", url: "https://aiforui.dev/skills", accessed: 2026-10-14}
-  - {title: emilkowalski/skills repository, url: "https://github.com/emilkowalski/skills", accessed: 2026-10-14}
+  - {title: emilkowalski/skills repository, url: "https://github.com/emilkowalski/skills", accessed: 2026-12-09}
   - {title: google/agents-cli README, url: "https://github.com/google/agents-cli", accessed: 2026-10-14}
   - {title: beginwithu/agent-skills README, url: "https://github.com/beginwithu/agent-skills", accessed: 2026-12-08}
   - {title: beginwithu/agent-skills SECURITY.md, url: "https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md", accessed: 2026-12-08}
   - {title: beginwithu/agent-skills releases, url: "https://api.github.com/repos/beginwithu/agent-skills/releases", accessed: 2026-12-08}
-last_verified: 2026-12-08
+last_verified: 2026-12-09
 published: 2026-10-14
 ---
 
