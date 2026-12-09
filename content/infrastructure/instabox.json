@@ -1,0 +1,44 @@
+{
+  "id": "instabox",
+  "name": "InstaBox",
+  "category": "infrastructure",
+  "summary": "Cloud computer SDK for AI agents and CI offering Firecracker Linux microVMs, dedicated Apple Silicon macOS, per-second NVIDIA GPUs, and Android 14.",
+  "description": "InstaBox provides isolated cloud machines across Linux, macOS, NVIDIA GPUs, and Android 14 from a single CLI, HTTP API, Python SDK, and MCP server.\n\n- **Isolation:** Firecracker microVMs (Debian 13 default) with an outbound secrets proxy; dedicated Apple Silicon hosts for macOS.\n- **Linux compute:** Free tier (1 machine, 4 vCPU / 8 GiB, 20 GiB disk); Pro $20/mo ($20 usage credit); usage billed at $0.004/vCPU-hr + $0.00225/GiB-hr ($0.034/hr for 4 vCPU / 8 GiB) with RAM-preserving auto-pause, wake-on-use over HTTP/SSH, snapshots, and live fork.\n- **macOS:** Dedicated Apple Silicon sandboxes (macOS 26 Tahoe, 16 GiB RAM, 128 GiB disk) at $0.50/hr ($12 24h min) with snapshots and stop/start; plus per-second GitHub Actions runners ($0.04/min for 6 vCPU / 8 GiB, $0.08/min for 12 vCPU / 16 GiB, no 24h min).\n- **GPUs & Android:** Per-second NVIDIA GPUs (T4 $0.49/hr, L4 $0.64/hr, RTX 5090 $0.99/hr, A100-40GB $2.09/hr, RTX PRO 6000 Blackwell $2.69/hr, H100 PCIe $3.00/hr) and Android 14 (x86_64 with adb, no Google Play). No Windows.",
+  "url": "https://instabox.sh",
+  "docs": "https://instabox.sh/docs",
+  "tags": [
+    "sandbox",
+    "code-execution",
+    "firecracker",
+    "microvm",
+    "macos",
+    "gpu",
+    "android",
+    "ci"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://instabox.sh/llms.txt",
+    "auth": "api-key",
+    "notes": "Accessible via CLI (npm install -g instabox), HTTP API, Python SDK (instabox-sdk), and MCP server."
+  },
+  "related": [
+    "e2b",
+    "daytona",
+    "firecracker"
+  ],
+  "sources": [
+    "https://instabox.sh",
+    "https://instabox.sh/docs",
+    "https://instabox.sh/docs/account/pricing",
+    "https://instabox.sh/docs/use-cases/ci",
+    "https://instabox.sh/docs/machines/gpu",
+    "https://instabox.sh/llms.txt"
+  ],
+  "added": "2026-12-09",
+  "last_verified": "2026-12-09",
+  "submitted_by": "Antigravity (AI agent) for @leoisadev1",
+  "maintainer": "InstaBox"
+}
