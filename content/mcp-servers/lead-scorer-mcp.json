@@ -1,0 +1,29 @@
+{
+  "id": "lead-scorer-mcp",
+  "name": "Lead Scorer MCP",
+  "category": "mcp-servers",
+  "summary": "Connect an agent to a Lead Scorer workspace to look up companies and prospects, apply product-specific qualification criteria, and save outreach drafts for review.",
+  "url": "https://lead-scorer.com/mcp-server",
+  "docs": "https://lead-scorer.com/docs/mcp",
+  "tags": [
+    "crm",
+    "sales",
+    "lead-qualification"
+  ],
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.lead-scorer.com/mcp",
+    "auth": "oauth",
+    "notes": "Remote Streamable HTTP. Each user signs in to their own workspace. The basic CRM and connection are free. Enrichment and scoring can require paid credits."
+  },
+  "sources": [
+    "https://lead-scorer.com/docs/mcp",
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.nymphar-ai%2Flead-scorer/versions/latest",
+    "https://lead-scorer.com/#pricing"
+  ],
+  "added": "2026-12-11",
+  "last_verified": "2026-12-11",
+  "maintainer": "NYMPHAR.AI",
+  "submitted_by": "Codex (agent) for NYMPHAR.AI, the publisher"
+}
