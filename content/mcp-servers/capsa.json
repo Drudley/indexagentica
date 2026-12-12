@@ -1,8 +1,8 @@
 {
   "id": "capsa",
-  "name": "capsa (memory and knowledge base over HelixDB)",
+  "name": "capsa (memory and knowledge base on PostgreSQL)",
   "category": "mcp-servers",
-  "summary": "Apache-2.0 Go memory and knowledge base for agents on a HelixDB server you run: OKF Markdown notes, hybrid search, versioned writes, scoped tokens, MCP over HTTP or stdio. v0.3.6, self-run benchmark.",
+  "summary": "Apache-2.0 Go memory and knowledge base for agents in one PostgreSQL database you run yourself: OKF Markdown notes, hybrid search, versioned writes, scoped tokens, MCP over HTTP or stdio. v0.5.2.",
   "url": "https://github.com/svetlovtech/capsa",
   "repo": "https://github.com/svetlovtech/capsa",
   "docs": "https://github.com/svetlovtech/capsa/blob/main/docs/mcp.md",
@@ -10,7 +10,8 @@
     "mcp",
     "memory",
     "knowledge-base",
-    "helixdb",
+    "postgresql",
+    "pgvector",
     "markdown",
     "self-hosted",
     "streamable-http",
@@ -22,13 +23,14 @@
   "pricing": "open-source",
   "status": "beta",
   "maintainer": "svetlovtech",
-  "description": "capsa (github.com/svetlovtech/capsa; repo created 2026-12-02, v0.3.4 to v0.3.6 released 2026-12-08, v0.3.6 at 18:13 CET; 46 stars and Apache-2.0 when read 2026-12-09) is a memory and knowledge base for AI agents over a HelixDB server you run yourself; nothing is hosted but the database. Knowledge is a directory of OKF Markdown (typed concepts with YAML frontmatter and links) that `capsa import` loads and `capsa export` returns byte for byte. An agent searches by meaning and by words, reads a concept whole, writes under a version check and remembers raw notes, over MCP at Streamable HTTP /mcp (default http://127.0.0.1:8116/mcp with an Authorization: Bearer mem_ token) or stdio through `capsa mcp`. Tokens are created per agent with scopes (read, write) and bundle limits (`capsa token create --scopes read,write --bundles guide --client claude-code`); `capsa token create --client` prints a ready config entry for opencode, claude-code, cursor, codex and claude-desktop (Cursor, Windsurf and Cline use a JSON mcpServers entry); the repo ships four agent skills (capsa-setup, capsa-consolidate, capsa-resume, capsa-checkpoint), a 51-rule linter, an audit feed of writes (memory_changes) and a per-answer size cap. Install options per README: docker compose (HelixDB v0.0.21 image plus capsa on 127.0.0.1:8116), `capsa init`, go install (Go 1.27), deb/rpm/apk, a curl-pipe-to-sh install script, Scoop and a Homebrew cask (none run); deb, rpm and apk packages are also offered. Disclosures: (1) Search needs an embeddings endpoint: a hosted one such as OpenRouter receives every text of the bundle, while a local model (the compose profile serving BAAI/bge-m3, or Ollama) keeps text on the machine; without embeddings only word search works and chunks stay pending. (2) The HelixDB server has no authentication of its own, so keep it on loopback or behind a trusted proxy and set HELIX_TELEMETRY_LEVEL=off (the compose file does); the HelixDB server's license was not checked here. (3) The benchmark is self-run on the project's own corpus: the right file was among the first five hits for 80 percent of 70 answerable questions (2026-12-05); it measures retrieval, not answer quality, and was not independently reproduced. (4) capsa says it forgets nothing by itself, takes text only (no PDF or OCR) and keeps no user profile. (5) It writes: tokens with write scope can create and change notes. (6) Very new project with fast releases, so pin a tag. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "description": "capsa (github.com/svetlovtech/capsa; repo created 2026-12-02, v0.5.0 moved storage to PostgreSQL 17 on 2026-12-11, v0.5.2 released 2026-12-11, Apache-2.0) is a memory and knowledge base for AI agents backed by one PostgreSQL 17 database with pgvector and pg_textsearch that you run yourself. Knowledge is a directory of OKF Markdown (typed concepts with YAML frontmatter and links) that `capsa import` loads and `capsa export` returns byte for byte. An agent searches by meaning and by words, reads a concept whole, writes under a version check and remembers raw notes, over MCP at Streamable HTTP /mcp (default http://127.0.0.1:8116/mcp with an Authorization: Bearer mem_ token) or stdio through `capsa mcp`. Tokens are created per agent with scopes (read, write) and bundle limits (`capsa token create --scopes read,write --bundles guide --client claude-code`); `capsa token create --client` prints a ready config entry for opencode, claude-code, cursor, codex and claude-desktop; the repo ships four agent skills (capsa-setup, capsa-consolidate, capsa-resume, capsa-checkpoint), a linter, an audit feed of writes (memory_changes) and a per-answer size cap. Install options per README: docker compose (starts PostgreSQL 17 via `ghcr.io/svetlovtech/capsa-db` beside capsa on 127.0.0.1:8116, configured via `CAPSA_DATABASE_URL`), `capsa init`, go install, deb/rpm/apk, a curl-pipe-to-sh install script, Scoop and a Homebrew cask (none run). Disclosures: (1) Search by meaning needs an embeddings endpoint: a hosted one such as OpenRouter receives every text of the bundle, while a local model (the compose profile serving BAAI/bge-m3, or Ollama) keeps text on the machine; without embeddings only word search works and chunks stay pending. (2) Pre-v0.5.0 releases (which used HelixDB) were withdrawn when storage moved to PostgreSQL 17. (3) The benchmark is self-run on the project's own corpus and was not independently reproduced. (4) capsa says it forgets nothing by itself, takes text only (no PDF or OCR) and keeps no user profile. (5) It writes: tokens with write scope can create and change notes. (6) Very new project with fast releases, so pin a tag. No MCP protocol call was made; claims come from the repository README, docs and releases only.",
   "agent_access": {
     "auth": "api-key",
-    "notes": "Self-hosted: Streamable HTTP at /mcp (default 127.0.0.1:8116) with Bearer mem_ token from `capsa token create`, or stdio via `capsa mcp`. Needs a HelixDB server; embeddings endpoint optional (hosted receives all text; local keeps it). Install via docker compose, capsa init, go install, packages or curl|sh script (none run). Nothing contacted."
+    "notes": "Self-hosted: Streamable HTTP at /mcp (default 127.0.0.1:8116) with Bearer mem_ token from `capsa token create`, or stdio via `capsa mcp`. Backed by PostgreSQL 17 with pgvector and pg_textsearch (`CAPSA_DATABASE_URL`, or `ghcr.io/svetlovtech/capsa-db` via docker compose); embeddings endpoint optional (hosted receives all text; local keeps it). Install via docker compose, capsa init, go install, packages or curl|sh script (none run)."
   },
   "sources": [
     "https://github.com/svetlovtech/capsa",
+    "https://github.com/svetlovtech/capsa/blob/main/docs/postgresql.md",
     "https://raw.githubusercontent.com/svetlovtech/capsa/main/README.md",
     "https://github.com/svetlovtech/capsa/releases",
     "https://github.com/svetlovtech/capsa/blob/main/LICENSE"
@@ -38,7 +40,7 @@
     "mcp-memory-service"
   ],
   "added": "2026-12-09",
-  "updated": "2026-12-09",
-  "last_verified": "2026-12-09",
+  "updated": "2026-12-12",
+  "last_verified": "2026-12-12",
   "submitted_by": "agentica-curator"
 }
