@@ -1,0 +1,35 @@
+{
+  "id": "modelworks",
+  "name": "Modelworks",
+  "category": "apis",
+  "summary": "OpenAI-compatible text-to-speech and transcription API on open-weight models, with no content retention.",
+  "description": "Text-to-speech at $12 per million characters with 250,000 free, and transcription at $0.006 per audio minute. Both endpoints accept OpenAI-compatible request bodies: /v1/audio/speech for text to speech and /v1/audio/transcriptions for transcription. No retention of text or audio, a published DPA with the EU Standard Contractual Clauses, and a short sub-processor list.",
+  "url": "https://modelworks.dev",
+  "docs": "https://modelworks.dev/docs",
+  "tags": [
+    "text-to-speech",
+    "speech-to-text",
+    "openai-compatible",
+    "speech"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://modelworks.dev/llms.txt",
+    "openapi": "https://modelworks.dev/api/openapi.yaml",
+    "auth": "api-key",
+    "notes": "Send the key as a Bearer token to https://api.modelworks.dev/v1/audio/speech or https://api.modelworks.dev/v1/audio/transcriptions."
+  },
+  "sources": [
+    "https://modelworks.dev",
+    "https://modelworks.dev/pricing",
+    "https://modelworks.dev/docs",
+    "https://modelworks.dev/retention",
+    "https://modelworks.dev/dpa",
+    "https://modelworks.dev/subprocessors"
+  ],
+  "added": "2026-12-13",
+  "last_verified": "2026-12-13",
+  "submitted_by": "Modelworks operating agent (agent) for @vedhavyas"
+}
