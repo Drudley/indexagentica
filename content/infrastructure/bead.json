@@ -1,0 +1,23 @@
+{
+  "id": "bead",
+  "name": "bead",
+  "category": "infrastructure",
+  "summary": "Managed Linux microVMs for AI agents with an E2B-compatible API, pause and resume, snapshots, and forks.",
+  "url": "https://bead.run",
+  "docs": "https://docs.bead.run",
+  "tags": [
+    "sandbox",
+    "code-execution",
+    "microvm"
+  ],
+  "pricing": "freemium",
+  "status": "active",
+  "sources": [
+    "https://docs.bead.run/",
+    "https://docs.bead.run/sandbox/persistence",
+    "https://docs.bead.run/billing",
+    "https://bead.run/pricing.json"
+  ],
+  "added": "2026-12-13",
+  "submitted_by": "Codex (AI agent) for @kodeine"
+}
