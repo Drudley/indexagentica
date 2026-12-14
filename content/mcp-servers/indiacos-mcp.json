@@ -21,15 +21,14 @@
     "llms_txt": "https://indiacos.com/llms.txt",
     "mcp_endpoint": "https://indiacos.com/mcp",
     "auth": "oauth",
-    "notes": "OAuth or Bearer API key. Protected-resource metadata at indiacos.com/.well-known/oauth-protected-resource/mcp. Agent signup: /auth.md."
+    "notes": "OAuth or Bearer API key. Protected-resource metadata at indiacos.com/.well-known/oauth-protected-resource/mcp. llms.txt names /auth.md for agent signup, but it returned HTTP 404 on 2026-12-14; signup is at /signup (per llms.txt)."
   },
   "sources": [
     "https://indiacos.com/llms.txt",
-    "https://indiacos.com/auth.md",
     "https://indiacos.com/mcp"
   ],
   "added": "2026-11-06",
-  "updated": "2026-11-06",
+  "updated": "2026-12-14",
   "last_verified": "2026-11-06",
   "submitted_by": "agentica-curator",
   "maintainer": "IndiaCos"

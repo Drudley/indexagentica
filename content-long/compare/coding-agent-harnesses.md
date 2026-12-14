@@ -137,8 +137,8 @@ sources:
   - title: github/copilot-cli repository
     url: https://github.com/github/copilot-cli
     accessed: 2026-10-02
-  - title: OpenCode docs, Rules
-    url: https://opencode.ai/docs/rules/
+  - title: OpenCode docs, Instructions (formerly Rules)
+    url: https://opencode.ai/docs/instructions/
     accessed: 2026-10-02
   - title: OpenCode docs, Providers
     url: https://opencode.ai/docs/providers/

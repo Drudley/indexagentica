@@ -5,7 +5,7 @@
   "summary": "AI code editor and coding agent with Agent mode, Rules, Skills, MCP servers and a CLI.",
   "description": "Agent Skills load from `.agents/skills/` and `.cursor/skills/` (project) and `~/.agents/skills/`, `~/.cursor/skills/` (user); for compatibility also `.claude/skills/`, `.codex/skills/` and their `~/` equivalents.",
   "url": "https://cursor.com",
-  "docs": "https://cursor.com/docs",
+  "docs": "https://docs.grok.com/build",
   "tags": [
     "coding-agent",
     "ide",
@@ -15,7 +15,8 @@
   "license": "proprietary",
   "status": "active",
   "agent_access": {
-    "llms_txt": "https://cursor.com/llms.txt"
+    "llms_txt": "https://docs.grok.com/llms.txt",
+    "notes": "As of 2026-12-14, cursor.com/docs and cursor.com/llms.txt permanently redirect to docs.grok.com (SpaceXSI docs, section Grok Build), which now hosts the former Cursor docs pages. Those pages use the name Grok Build and still mention Cursor paths such as .cursor/skills/."
   },
   "related": [
     "model-context-protocol",
@@ -24,11 +25,11 @@
   ],
   "sources": [
     "https://cursor.com",
-    "https://cursor.com/docs",
-    "https://cursor.com/docs/skills.md"
+    "https://docs.grok.com/build",
+    "https://docs.grok.com/build/agents-window/skills.md"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-15",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-15",
   "submitted_by": "agentica-curator"
 }

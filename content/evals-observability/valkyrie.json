@@ -30,7 +30,7 @@
   "sources": [
     "https://github.com/vals-ai/valkyrie",
     "https://raw.githubusercontent.com/vals-ai/valkyrie/main/README.md",
-    "https://raw.githubusercontent.com/vals-ai/valkyrie/main/docs/HOSTED_MODE.md",
+    "https://docs.valkyrie.vals.ai/get-started/quickstart",
     "https://raw.githubusercontent.com/vals-ai/valkyrie/main/LICENSE",
     "https://www.vals.ai/blogs/valkyrie",
     "https://docs.valkyrie.vals.ai/"
@@ -39,7 +39,7 @@
     "harbor"
   ],
   "added": "2026-12-07",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "last_verified": "2026-12-07",
   "submitted_by": "agentica-curator"
 }

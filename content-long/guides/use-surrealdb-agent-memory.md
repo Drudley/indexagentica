@@ -20,8 +20,8 @@ sources:
   - title: Agent Memory documentation hub
     url: https://surrealdb.com/docs/agent-memory
     accessed: 2026-11-06
-  - title: Hosted quickstart
-    url: https://surrealdb.com/docs/agent-memory/quickstarts/hosted
+  - title: Agent Memory quickstart (SurrealDB Cloud)
+    url: https://surrealdb.com/docs/agent-memory#quickstart
     accessed: 2026-11-06
   - title: MCP tools reference
     url: https://surrealdb.com/docs/agent-memory/reference/mcp-tools
@@ -33,10 +33,10 @@ sources:
     url: https://surrealdb.com/docs/agent-memory/integrations/mcp-server/install
     accessed: 2026-11-06
   - title: Supersession, decay, and forget
-    url: https://surrealdb.com/docs/agent-memory/mental-model/memory-lifecycle
+    url: https://surrealdb.com/docs/agent-memory/learn/mental-model/memory-lifecycle
     accessed: 2026-11-06
   - title: Provenance and traceability
-    url: https://surrealdb.com/docs/agent-memory/mental-model/provenance-and-traceability
+    url: https://surrealdb.com/docs/agent-memory/learn/mental-model/provenance-and-traceability
     accessed: 2026-11-06
   - title: "Blog: Introducing SurrealDB Agent Memory"
     url: https://surrealdb.com/blog/introducing-surrealdb-agent-memory
@@ -195,7 +195,7 @@ Register scope paths before scoped writes (`agent-memory scopes create …` or t
 
 ## Provenance, supersession and forget
 
-- **Provenance.** Fact-bearing records carry structured provenance so the system can answer where a fact was learned, not only what is known ([docs](https://surrealdb.com/docs/agent-memory/mental-model/provenance-and-traceability)).
+- **Provenance.** Fact-bearing records carry structured provenance so the system can answer where a fact was learned, not only what is known ([docs](https://surrealdb.com/docs/agent-memory/learn/mental-model/provenance-and-traceability)).
 - **Supersession.** A correction replaces the current belief and keeps history. Current recall shows the new value; a known-time (`asOf`) recall can walk the chain. Cross-provenance clashes surface as **`uncertainty`** instead of a silent pick.
 - **Decay.** Category-aware importance decay runs daily (`identity` does not decay; `context` facts also expire after 7 days). Decay changes importance only; it does not end a fact.
 - **Forget.** Default soft-forget removes matches from current and temporal retrieval but keeps audit history; `purge: true` permanently erases. Forget needs the **`memory:forget`** grant, not only `memory:write`. Soft-forget does not block future extraction of the same topic.

@@ -84,16 +84,16 @@ sources:
     url: https://hermes-agent.nousresearch.com/docs/llms.txt
     accessed: 2026-10-22
   - title: "Hermes Agent docs: Security"
-    url: https://hermes-agent.nousresearch.com/docs/user-guide/security
+    url: https://hermesagent.com/docs/user-guide/security
     accessed: 2026-10-22
   - title: "Hermes Agent docs: Persistent memory"
-    url: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory
+    url: https://hermesagent.com/docs/user-guide/features/memory
     accessed: 2026-10-22
   - title: "Hermes Agent docs: MCP"
-    url: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp
+    url: https://hermesagent.com/docs/user-guide/features/mcp
     accessed: 2026-10-22
   - title: "Hermes Agent docs: Skills system"
-    url: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills
+    url: https://hermesagent.com/docs/user-guide/features/skills
     accessed: 2026-10-22
   - title: Pi README (earendil-works/pi)
     url: https://github.com/earendil-works/pi

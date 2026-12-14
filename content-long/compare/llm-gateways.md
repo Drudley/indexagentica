@@ -80,7 +80,7 @@ sources:
   - {title: "Cloudflare AI Gateway docs", url: "https://developers.cloudflare.com/ai-gateway/", accessed: 2026-10-25}
   - {title: "Cloudflare AI Gateway pricing", url: "https://developers.cloudflare.com/ai-gateway/reference/pricing/", accessed: 2026-10-25}
   - {title: "Cloudflare AI Gateway: Unified API (OpenAI compat)", url: "https://developers.cloudflare.com/ai-gateway/usage/chat-completion/", accessed: 2026-10-25}
-  - {title: "Cloudflare AI Gateway: Request retry and fallback (dynamic routing)", url: "https://developers.cloudflare.com/ai-gateway/features/dynamic-routing/", accessed: 2026-10-25}
+  - {title: "Cloudflare AI Gateway: Request retry and fallback (dynamic routing)", url: "https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/", accessed: 2026-10-25}
   - {title: "Portkey AI Gateway README", url: "https://github.com/Portkey-AI/gateway", accessed: 2026-10-25}
   - {title: Portkey pricing, url: "https://portkey.ai/pricing", accessed: 2026-10-25}
   - {title: "Portkey docs: MCP Gateway", url: "https://portkey.ai/docs/product/mcp-gateway", accessed: 2026-10-25}

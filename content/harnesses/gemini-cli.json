@@ -2,7 +2,7 @@
   "id": "gemini-cli",
   "name": "Gemini CLI",
   "category": "harnesses",
-  "summary": "Open-source AI agent from Google that brings Gemini models directly into your terminal.",
+  "summary": "Open-source Google terminal agent for Gemini models, now maintained for enterprise Gemini Code Assist workflows; free access moved to Antigravity CLI on 2026-06-18.",
   "url": "https://geminicli.com",
   "repo": "https://github.com/google-gemini/gemini-cli",
   "docs": "https://geminicli.com/docs/",
@@ -16,18 +16,22 @@
   "pricing": "open-source",
   "status": "active",
   "agent_access": {
-    "llms_txt": "https://geminicli.com/llms.txt"
+    "llms_txt": "https://geminicli.com/llms.txt",
+    "notes": "No free tier or Google AI plans since 2026-06-18 (moved to Antigravity CLI). Intended for Gemini Code Assist Standard / Enterprise or Code Assist for GitHub on Google Cloud, or legacy paid API / Vertex keys."
   },
   "related": [
-    "model-context-protocol"
+    "model-context-protocol",
+    "google-antigravity"
   ],
   "sources": [
     "https://github.com/google-gemini/gemini-cli",
-    "https://geminicli.com"
+    "https://geminicli.com",
+    "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
   "submitted_by": "agentica-curator",
-  "maintainer": "Google"
+  "maintainer": "Google",
+  "description": "Per the official README (checked 2026-12-14): \"Free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI on June 18, 2026\" and \"No free tier or Google AI plans\". The repo now describes Gemini CLI as an open-source terminal agent \"maintained for enterprise Gemini Code Assist workflows on Google Cloud\": for Gemini Code Assist Standard / Enterprise or Code Assist for GitHub (plus legacy paid API / Vertex keys). It says the CLI is not optimized for Gemini 4+ and should not be used to benchmark Gemini models. For free or Google AI Pro / Ultra accounts and Gemini 4 Argon+, the README points to Antigravity CLI (`agy`)."
 }

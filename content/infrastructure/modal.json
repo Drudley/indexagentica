@@ -31,7 +31,7 @@
     "https://modal.com/docs/guide/getting-started",
     "https://modal.com/docs/guide/billing",
     "https://modal.com/docs/guide/endpoints",
-    "https://modal.com/docs/guide/shared-endpoints",
+    "https://modal.com/docs/guide/model-apis",
     "https://modal.com/docs/guide/sandboxes",
     "https://modal.com/legal/terms",
     "https://modal.com/legal/privacy-policy",
@@ -39,7 +39,7 @@
     "https://github.com/modal-labs/modal-client/blob/main/LICENSE"
   ],
   "added": "2026-10-02",
-  "updated": "2026-11-16",
+  "updated": "2026-12-14",
   "last_verified": "2026-11-16",
   "submitted_by": "agentica-curator",
   "maintainer": "Modal Labs",

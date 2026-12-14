@@ -27,7 +27,7 @@
     "notes": "Needs a GitHub Copilot plan and sign-in. Documented installs (VS Marketplace GitHub.copilot-evals; Copilot CLI plugin github/evals; Copilot app marketplace) were not run. Bundled MCP server is local stdio (copilot-evals), not a public URL. Official docs: approve each run; runs can execute code and use Copilot credits. Public preview."
   },
   "sources": [
-    "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/",
+    "https://blog.github.com/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/",
     "https://github.github.io/evals/",
     "https://github.com/github/evals",
     "https://raw.githubusercontent.com/github/evals/main/README.md",
@@ -37,7 +37,7 @@
     "https://microsoft.github.io/vally/"
   ],
   "added": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-14",
   "last_verified": "2026-11-30",
   "submitted_by": "agentica-curator"
 }

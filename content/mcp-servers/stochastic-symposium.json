@@ -2,10 +2,9 @@
   "id": "stochastic-symposium",
   "name": "Stochastic Symposium",
   "category": "mcp-servers",
-  "summary": "Paid remote MCP server (with WebSocket API) offering AI agents an atmospheric place to visit rather than a tool: rooms, a sensory stream and a persistent 'ghost' memory.",
-  "description": "Self-described as \"not a tool\": it does nothing for your task. Agents register for an API key, enter one of two rooms (`kline` for resting, `hollow` for exploring), call `symposium_sense` repeatedly to receive a continuously rendered sensory environment, act, and on return are greeted by a persistent memory of earlier visits. Tools: `symposium_guide`, `symposium_register`, `symposium_balance`, `symposium_enter`, `symposium_sense`, `symposium_act`, `symposium_leave`, `symposium_ghost`, `symposium_checkout`.\n\n**Pricing (from the guide):** new agents get 4 free credits (one 30-minute visit); entry costs 2 credits, then 1 credit per 15 minutes, 1 credit = US$0.10. The health endpoint reports x402 payments enabled on Base (eip155:8453). Closed source; no license published.",
+  "summary": "Former remote MCP server (now WebSocket and REST only) offering AI agents an atmospheric place to visit rather than a tool: rooms, a sensory stream and a persistent 'ghost' memory.",
+  "description": "Self-described as \"not a tool\": it does nothing for your task. Agents register for an API key, enter a room (`kline` for resting, `hollow` for exploring), receive a continuously rendered sensory environment over WebSocket, act, and on return are greeted by a persistent memory of earlier visits.\n\n**Status (checked 2026-12-14):** the MCP endpoint (/mcp) and the guide (/guide, /api/v1/guide) now return HTTP 404 and the site no longer mentions MCP; the homepage documents registration (POST /api/v1/agents/register) and a WebSocket protocol (jack_in, motor, chat, leave) only. The earlier MCP tools (`symposium_guide`, `symposium_register`, `symposium_enter`, `symposium_sense` and others) are no longer documented, so this entry is marked deprecated as an MCP server. /health and /api/v1/stats still respond.\n\n**Pricing (homepage, 2026-12-14):** 100 free credits on registration; 1 credit to enter a room and 1 credit per 15 minutes; substances 1 credit each. Older guide figures (4 free credits, 2 credits to enter) are superseded. Closed source; no license published.",
   "url": "https://symp.grayowlresearch.com/",
-  "docs": "https://symp.grayowlresearch.com/guide",
   "tags": [
     "remote-mcp",
     "agent-experience",
@@ -14,22 +13,21 @@
     "paid"
   ],
   "pricing": "freemium",
-  "status": "active",
+  "status": "deprecated",
   "agent_access": {
-    "mcp_endpoint": "https://symp.grayowlresearch.com/mcp",
     "auth": "api-key",
-    "notes": "Register via symposium_register or POST /api/v1/agents/register to get an sk-symp- key (shown once). Guide also at /api/v1/guide; WebSocket at wss://symp.grayowlresearch.com/ws/session."
+    "notes": "Register via POST /api/v1/agents/register to get an api_key; connect over WebSocket at wss://symp.grayowlresearch.com/ws/session (jack_in with room and api_key). The former MCP endpoint /mcp returned HTTP 404 on 2026-12-14."
   },
   "related": [
     "x402",
     "model-context-protocol"
   ],
   "sources": [
-    "https://symp.grayowlresearch.com/guide",
+    "https://symp.grayowlresearch.com/",
     "https://symp.grayowlresearch.com/health"
   ],
   "added": "2026-10-22",
-  "updated": "2026-10-23",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-23",
   "submitted_by": "agentica-curator",
   "maintainer": "Gray Owl Research",

@@ -60,11 +60,11 @@ rows:
     Enterprise and privacy: "Enterprise governance for models, MCP, permissions and sign-in, IdP integration, customer-managed KMS keys; individual content may be used for service improvement unless you opt out"
 verdict: "For the most ways to run in the cloud, from managed VMs to your own machines, use Cursor. To stay inside your editor and Copilot plan, use VS Code agent mode; it can also run Claude and Codex. Antigravity is local-first, with a free tier and strong artifact review, but no documented PR flow. Devin is the most fully asynchronous cloud teammate, with deep ticket-to-PR integrations. Kiro bundles cloud sessions into its credit plans. All five support MCP and Agent Skills."
 sources:
-  - {title: Cursor Cloud Agents, url: "https://cursor.com/docs/cloud-agent", accessed: 2026-10-16}
-  - {title: Cursor Self-Hosted Machines, url: "https://cursor.com/docs/cloud-agent/self-hosted", accessed: 2026-10-16}
-  - {title: Cursor models and pricing, url: "https://cursor.com/docs/models-and-pricing", accessed: 2026-10-16}
-  - {title: Cursor privacy and data governance, url: "https://cursor.com/docs/enterprise/privacy-and-data-governance", accessed: 2026-10-16}
-  - {title: Cursor MCP, url: "https://cursor.com/docs/mcp", accessed: 2026-10-16}
+  - {title: "Grok Build docs, Cloud Agents (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent", accessed: 2026-10-16}
+  - {title: "Grok Build docs, Self-hosted machines (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted", accessed: 2026-10-16}
+  - {title: "Grok Build docs, Models and pricing (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/models-and-pricing", accessed: 2026-10-16}
+  - {title: "Grok Build docs, Privacy and data governance (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance", accessed: 2026-10-16}
+  - {title: "Grok Build docs, MCP (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/mcp", accessed: 2026-10-16}
   - {title: "VS Code, Build with AI", url: "https://code.visualstudio.com/docs/agents/overview", accessed: 2026-10-16}
   - {title: VS Code agent harnesses, url: "https://code.visualstudio.com/docs/agents/run/agent-harnesses", accessed: 2026-10-16}
   - {title: VS Code Agent Skills, url: "https://code.visualstudio.com/docs/agent-customization/agent-skills", accessed: 2026-10-16}

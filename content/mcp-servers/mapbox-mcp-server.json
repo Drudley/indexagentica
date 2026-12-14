@@ -6,7 +6,7 @@
   "description": "Also includes offline geospatial calculations (distance, area, bearing, buffers) that need no API call, and `render_map_tool`, which draws routes, results or your own GeoJSON on an interactive Mapbox GL JS map inside the chat. Use the hosted endpoint at `https://mcp.mapbox.com/mcp` (Streamable HTTP; log in with OAuth, or send a Mapbox access token as a bearer token for scripts) or run the open-source Node.js server (`@mapbox/mcp-server`) locally. A Mapbox access token is required; Mapbox APIs have free tiers and usage-based pricing.",
   "url": "https://github.com/mapbox/mcp-server",
   "repo": "https://github.com/mapbox/mcp-server",
-  "docs": "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+  "docs": "https://github.com/mapbox/mcp-server/blob/main/servers/mcp-server/docs/hosted-mcp-guide.md",
   "tags": [
     "mcp",
     "maps",
@@ -31,11 +31,11 @@
   ],
   "sources": [
     "https://github.com/mapbox/mcp-server",
-    "https://github.com/mapbox/mcp-server/blob/main/docs/hosted-mcp-guide.md",
+    "https://github.com/mapbox/mcp-server/blob/main/servers/mcp-server/docs/hosted-mcp-guide.md",
     "https://www.mapbox.com/pricing"
   ],
   "added": "2026-10-20",
-  "updated": "2026-10-20",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-20",
   "submitted_by": "agentica-curator",
   "maintainer": "Mapbox"

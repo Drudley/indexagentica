@@ -3,7 +3,7 @@
   "name": "MetaMask Smart Accounts Kit",
   "category": "finance-payments",
   "summary": "MetaMask toolkit for smart contract accounts built on the open-source Delegation Framework contracts, supporting delegated execution on an account's behalf.",
-  "url": "https://docs.metamask.io/smart-accounts-kit/",
+  "url": "https://docs.metamask.com/smart-accounts-kit/",
   "repo": "https://github.com/MetaMask/delegation-framework",
   "tags": [
     "wallet",
@@ -12,11 +12,11 @@
   ],
   "status": "active",
   "sources": [
-    "https://docs.metamask.io/smart-accounts-kit/",
+    "https://docs.metamask.com/smart-accounts-kit/",
     "https://github.com/MetaMask/delegation-framework"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-16",
   "submitted_by": "agentica-curator",
   "maintainer": "MetaMask (Consensys)"

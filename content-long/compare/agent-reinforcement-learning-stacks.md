@@ -57,10 +57,10 @@ sources:
     url: https://pypi.org/project/verl/0.9.1/
     accessed: 2026-11-08
   - title: SkyRL README (pinned source)
-    url: https://github.com/NovaSky-AI/SkyRL/blob/d87004689e3a57e4041991a3c4cf71bed333a44d/README.md
+    url: https://github.com/skyrl-project/SkyRL/blob/d87004689e3a57e4041991a3c4cf71bed333a44d/README.md
     accessed: 2026-11-08
   - title: SkyRL license (pinned source)
-    url: https://github.com/NovaSky-AI/SkyRL/blob/d87004689e3a57e4041991a3c4cf71bed333a44d/LICENSE
+    url: https://github.com/skyrl-project/SkyRL/blob/d87004689e3a57e4041991a3c4cf71bed333a44d/LICENSE
     accessed: 2026-11-08
   - title: Agent Lightning README (pinned v1.0 architecture)
     url: https://github.com/microsoft/agent-lightning/blob/bc3a9e80417d731744040df5d37117f9cc48005f/README.md

@@ -31,8 +31,8 @@ sources:
   - title: OpenAI Codex docs, Model Context Protocol
     url: https://learn.chatgpt.com/docs/extend/mcp
     accessed: 2026-10-02
-  - title: Cursor docs, Model Context Protocol
-    url: https://cursor.com/docs/mcp
+  - title: Grok Build docs, Model Context Protocol (formerly Cursor docs)
+    url: https://docs.grok.com/build/agents-window/mcp
     accessed: 2026-10-02
   - title: Gemini CLI docs, MCP servers
     url: https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md

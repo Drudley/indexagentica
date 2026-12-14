@@ -28,10 +28,10 @@
     "https://arize.com/docs/phoenix",
     "https://raw.githubusercontent.com/Arize-ai/phoenix/main/LICENSE",
     "https://arize.com/docs/phoenix/llms.txt",
-    "https://arize.com/docs/phoenix/integrations/remote-mcp.md"
+    "https://arize.com/docs/phoenix/integrations/mcp.md"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-13",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-13",
   "submitted_by": "agentica-curator",
   "maintainer": "Arize AI"

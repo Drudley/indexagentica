@@ -19,12 +19,12 @@
   },
   "sources": [
     "https://developers.figma.com/docs/figma-mcp-server/",
-    "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+    "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server",
     "https://developers.figma.com/llms.txt",
     "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-16",
+  "updated": "2026-12-14",
   "last_verified": "2026-10-16",
   "submitted_by": "agentica-curator",
   "maintainer": "Figma"

@@ -16,13 +16,13 @@ tags: [mcp, mcp-registry, publishing, discovery, fastmcp, mcp-inspector, streama
 entries: [fastmcp, mcp-inspector, official-mcp-registry, github-mcp-registry, glama-mcp, smithery, docker-mcp-catalog, model-context-protocol, mcp-authorization, indexagentica-mcp]
 sources:
   - title: FastMCP installation
-    url: https://gofastmcp.com/getting-started/installation
+    url: https://gofastmcp.com/docs/getting-started/installation
     accessed: 2026-10-17
   - title: FastMCP quickstart
-    url: https://gofastmcp.com/getting-started/quickstart
+    url: https://gofastmcp.com/docs/getting-started/quickstart
     accessed: 2026-10-17
   - title: FastMCP HTTP deployment
-    url: https://gofastmcp.com/deployment/http
+    url: https://gofastmcp.com/docs/deployment/http
     accessed: 2026-10-17
   - title: fastmcp on PyPI
     url: https://pypi.org/project/fastmcp/
@@ -58,7 +58,7 @@ sources:
     url: https://modelcontextprotocol.io/registry/faq
     accessed: 2026-10-17
   - title: "GitHub blog: How to find, install, and manage MCP servers with the GitHub MCP Registry"
-    url: https://github.blog/ai-and-ml/generative-ai/how-to-find-install-and-manage-mcp-servers-with-the-github-mcp-registry/
+    url: https://blog.github.com/ai-and-ml/generative-ai/how-to-find-install-and-manage-mcp-servers-with-the-github-mcp-registry/
     accessed: 2026-10-17
   - title: "github/github-mcp-server discussion #1257 (GitHub MCP Registry onboarding)"
     url: https://github.com/github/github-mcp-server/discussions/1257

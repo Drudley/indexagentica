@@ -22,7 +22,7 @@ sources:
   - {title: Grounded Docs MCP Server, url: "https://grounded.tools", accessed: 2026-10-23}
   - {title: SeekStorm MCP server README, url: "https://github.com/SeekStorm/SeekStorm/blob/main/seekstorm_mcp_server/README.md", accessed: 2026-10-23}
   - {title: "Claude Code docs: Connect Claude Code to tools via MCP", url: "https://code.claude.com/docs/en/mcp", accessed: 2026-10-23}
-  - {title: "Cursor docs: Model Context Protocol", url: "https://cursor.com/docs/mcp", accessed: 2026-10-23}
+  - {title: "Grok Build docs: Model Context Protocol (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/mcp", accessed: 2026-10-23}
   - {title: The /llms.txt file proposal, url: "https://llmstxt.org/", accessed: 2026-10-23}
 last_verified: 2026-10-23
 published: 2026-10-23
