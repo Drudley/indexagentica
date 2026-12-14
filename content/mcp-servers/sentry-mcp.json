@@ -24,7 +24,7 @@
     "https://raw.githubusercontent.com/getsentry/toolkit/main/LICENSE.md",
     "https://api.github.com/repos/getsentry/toolkit",
     "https://raw.githubusercontent.com/getsentry/toolkit/main/README.md",
-    "https://www.npmjs.com/package/@sentry/mcp-server",
+    "https://registry.npmjs.org/@sentry/mcp-server",
     "https://raw.githubusercontent.com/getsentry/toolkit/cli@4.6.0/packages/mcp-core/src/toolDefinitions.json",
     "https://cli.sentry.dev/commands/mcp/"
   ],

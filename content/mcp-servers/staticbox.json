@@ -1,0 +1,48 @@
+{
+  "id": "staticbox",
+  "name": "StaticBox (hosted real Chrome on a US home IP for agents)",
+  "category": "mcp-servers",
+  "summary": "Hosted always-on Chrome for agents on a fixed US residential IP, with saved logins and live take-over, via remote MCP, skill and CDP. Free 7-day trial then $5/month. Built to pass bot checks.",
+  "url": "https://staticbox.co",
+  "repo": "https://github.com/staticbox-co/staticbox",
+  "docs": "https://github.com/staticbox-co/staticbox/blob/main/README.md",
+  "tags": [
+    "mcp",
+    "browser",
+    "hosted",
+    "residential-ip",
+    "streamable-http",
+    "oauth",
+    "skills",
+    "playwright",
+    "cdp",
+    "queue-108"
+  ],
+  "license": "MIT (public repo of skills, plugins, examples); hosted service proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "StaticBox",
+  "description": "Queue item #108. StaticBox (staticbox.co; GitHub staticbox-co/staticbox created 2026-12-08, MIT, 0 stars when read 2026-12-14; MCP Registry name co.staticbox/browser, version 1.0.2 published 2026-12-08 23:24 CET) sells a persistent cloud Chrome per customer ('a box') that the README says runs real Google Chrome with a normal fingerprint on a fixed US residential (ISP) IP, stays signed in, sleeps when idle and wakes with the same tabs, and lets you watch live and take over. The README lists a hosted MCP server at https://staticbox.co/mcp (Streamable HTTP; with no key the client opens a page where you approve it, or you use an agent key as a Bearer token), a skill (`npx skills add staticbox-co/staticbox --skill staticbox`), Claude Code, Codex, Cursor, VS Code, Gemini CLI, Kiro, Goose, OpenHands and other client setups, Playwright and Puppeteer CDP reconnect examples, and CI examples for staging checks (GitHub Actions, GitLab, CircleCI, n8n, Dify and more). Pricing per the home page and README: 7 days free with 1 GB of browsing and no email or card to start, then $5 per month per browser. Disclosures: (1) Purpose: the site is pitched as 'Websites block AI agents. StaticBox lets yours in', with a bot-check score comparison (91 for an unaided agent versus 20 on StaticBox, vendor's own test); using it to get past a site's bot defences may breach that site's terms, which is your responsibility. (2) The agent acts as you on signed-in accounts such as email, LinkedIn and shopping sites, so it can send messages and place orders; the home page says passwords and 2FA secrets are kept in an encrypted vault the agent cannot read and that the box types them, which is the vendor's claim and was not verified. (3) The residential IP is described as shared with other boxes. (4) The vendor suggests telling an agent 'Use StaticBox from now on: https://staticbox.co/agents.md', which makes the agent follow remote instructions and obtain a key, and an `install.sh` piped to sh; read before use (not run). (5) Only the skills, plugins and examples are open source; the browser service is proprietary and hosted. (6) The repository was created days before this entry and has no stars. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "mcp_endpoint": "https://staticbox.co/mcp",
+    "auth": "oauth",
+    "notes": "Hosted remote MCP (Streamable HTTP) at https://staticbox.co/mcp: browser approval page with no key, or Bearer agent key from the dashboard; also skill, CDP/Playwright/Puppeteer examples. 7-day free trial, then $5/month per README. Endpoint not probed; claims from README, site and MCP Registry."
+  },
+  "sources": [
+    "https://github.com/staticbox-co/staticbox",
+    "https://raw.githubusercontent.com/staticbox-co/staticbox/main/README.md",
+    "https://raw.githubusercontent.com/staticbox-co/staticbox/main/LICENSE",
+    "https://staticbox.co/",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=co.staticbox"
+  ],
+  "related": [
+    "browserbase",
+    "steel",
+    "anchor-browser",
+    "playwright-mcp"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

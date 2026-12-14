@@ -22,7 +22,7 @@
   ],
   "sources": [
     "https://github.com/getAlby/js-lightning-tools",
-    "https://www.npmjs.com/package/@getalby/lightning-tools"
+    "https://registry.npmjs.org/@getalby/lightning-tools"
   ],
   "added": "2026-10-21",
   "updated": "2026-10-21",

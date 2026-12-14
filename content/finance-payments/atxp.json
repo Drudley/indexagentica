@@ -26,7 +26,7 @@
     "https://github.com/atxp-dev/sdk",
     "https://docs.atxp.ai/agents",
     "https://docs.atxp.ai/developers/cli",
-    "https://www.npmjs.com/package/atxp"
+    "https://registry.npmjs.org/atxp"
   ],
   "added": "2026-10-25",
   "updated": "2026-10-25",

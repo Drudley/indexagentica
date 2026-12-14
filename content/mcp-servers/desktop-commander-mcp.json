@@ -29,7 +29,7 @@
   "sources": [
     "https://github.com/wonderwhy-er/DesktopCommanderMCP",
     "https://desktopcommander.app/pricing",
-    "https://www.npmjs.com/package/@wonderwhy-er/desktop-commander",
+    "https://registry.npmjs.org/@wonderwhy-er/desktop-commander",
     "https://smithery.ai/future"
   ],
   "added": "2026-10-19",

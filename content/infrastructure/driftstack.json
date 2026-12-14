@@ -1,0 +1,47 @@
+{
+  "id": "driftstack",
+  "name": "Driftstack (iPhone Safari browsers in the cloud)",
+  "category": "infrastructure",
+  "summary": "Hosted iPhone Safari (Apple WebKit) browser sessions on Macs for people, scripts and agents: SDKs (TS, Python, Go), remote MCP, AI agent. 7-day free trial; paid from US$59/month.",
+  "url": "https://driftstack.io/",
+  "docs": "https://driftstack.io/use-cases/mcp/",
+  "tags": [
+    "browser",
+    "webkit",
+    "safari",
+    "iphone",
+    "mcp",
+    "api",
+    "sdk",
+    "proxy",
+    "hosted",
+    "queue-106"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "maintainer": "Driftstack",
+  "description": "Queue item #106. Driftstack (driftstack.io) runs iPhone Safari browser sessions on Apple Silicon Macs in a data centre using a build of Apple's WebKit source. Per its pages: 16 iPhone models from the iPhone 13 to the 18 Pro Max in Safari 26.3 to 27.2 (34 device profiles listed on the home page), saved profiles that keep logins, cookies and site data, a desktop app (macOS, Windows, Linux) with live video and hand take-over, an API with TypeScript, Python and Go SDKs (`@driftstack/sdk`), and an AI agent that works from plain-language tasks. The MCP use-case page documents a hosted remote MCP server at https://api.driftstack.dev/v1/mcp with a Driftstack API key as a Bearer token and tools create_session, run_steps (navigate, tap, type, scroll, extract; scripted steps use no AI credits), close_session, plus screenshots, page inspection and recipes, scoped by key. Pricing page: 7-day free trial with no card (1 profile, iPhone 13 and 14 on iOS 26.3, 20-minute sessions, 2 hours total, no AI agent), then Starter US$59 per month (1 session at once, 500 AI credits), Pro US$249 (4 sessions), Team US$490 (8), Scale US$890 (15), Enterprise custom, with yearly options of two months free; prices exclude VAT. Disclosures: (1) You must bring your own SOCKS5 proxy on every plan; OpenVPN and WireGuard are not available yet. (2) The page says that on pages with real-world stakes (prices, payment fields, checkout, account deletion) run_steps stops with a confirmation_required result, and MCP tools never accept approval fields; only a person using the account's API key can approve the held step. (3) The product also targets multi-account operation and mobile web data collection and says taps and typing follow human-like timing; its Acceptable Use Policy puts responsibility for lawful use and site terms on the customer and prohibits categories of targets. (4) Claims that the browser matches a real iPhone are the vendor's own; the home page admits some details such as canvas drawing on Safari 26.4 and later still differ. (5) Account data is stated to be on EU servers; terms, DPA and sub-processors pages exist and were not read in full. (6) A self-hosted option page exists and was not read. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "mcp_endpoint": "https://api.driftstack.dev/v1/mcp",
+    "auth": "api-key",
+    "notes": "Hosted API and remote MCP (https://api.driftstack.dev/v1/mcp, Authorization: Bearer <Driftstack API key>) per the vendor's MCP page; SDKs in TypeScript, Python and Go; API reference at driftstack.io/api-reference. 7-day trial, no card, own SOCKS5 proxy required. Endpoint not probed."
+  },
+  "sources": [
+    "https://driftstack.io/",
+    "https://driftstack.io/pricing/",
+    "https://driftstack.io/use-cases/mcp/",
+    "https://driftstack.io/legal/aup/"
+  ],
+  "related": [
+    "browserbase",
+    "steel",
+    "anchor-browser",
+    "hyperbrowser",
+    "staticbox"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

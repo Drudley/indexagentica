@@ -29,7 +29,7 @@
   "sources": [
     "https://github.com/netlify/netlify-mcp",
     "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
-    "https://www.npmjs.com/package/@netlify/mcp"
+    "https://registry.npmjs.org/@netlify/mcp"
   ],
   "added": "2026-10-19",
   "updated": "2026-10-19",

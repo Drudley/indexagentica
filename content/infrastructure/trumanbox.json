@@ -1,0 +1,46 @@
+{
+  "id": "trumanbox",
+  "name": "TrumanBox (self-hosted browser hypervisor for agents)",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 self-hosted container running many isolated, signed-in Chromium desktops ('boxes') behind one bearer-token MCP endpoint, with live viewer and RDP so you can step in. v0.2.0.",
+  "url": "https://github.com/NicolasCarrasco/trumanbox",
+  "repo": "https://github.com/NicolasCarrasco/trumanbox",
+  "docs": "https://github.com/NicolasCarrasco/trumanbox/blob/main/docs/connect-your-agent.md",
+  "tags": [
+    "browser",
+    "mcp",
+    "self-hosted",
+    "docker",
+    "chromium",
+    "playwright",
+    "multi-account",
+    "rdp",
+    "human-in-the-loop",
+    "isolation"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Nicolás Carrasco",
+  "description": "TrumanBox (github.com/NicolasCarrasco/trumanbox; repo created 2026-12-11 00:08 CET, v0.2.0 released 2026-12-11 01:31 CET, 34 stars and Apache-2.0 when read 2026-12-14) runs many agent browsers on your own machine or server. A box is a Linux user with its own display, real Chromium, saved logins and downloads folder, inside a single Docker container; agents drive it over MCP (HTTP) through one endpoint, and you watch or take over through a web viewer or an RDP client. Per the README it keeps each box's logins separate, gives tabs owners so several agents can share a box, puts idle boxes to sleep, and works with Claude Code and Codex CLI (installer connects them) and other MCP clients; tools are Playwright MCP `browser_*` tools, one process per agent session. Install per README: an installer script (`curl ... | sh` on macOS and Linux, `irm ... | iex` on Windows), a prompt telling your agent to follow docs/install-with-your-agent.md, or `docker run` of ghcr.io/nicolascarrasco/trumanbox:latest with ports bound to 127.0.0.1 (none run). Disclosures: (1) Cookies are credentials: a box's profile is as sensitive as every password signed in there and is not encrypted at rest inside the container (file permissions only), so use an encrypted disk. (2) An agent in a box can do whatever that signed-in account can do; the per-box autonomy setting (ask first by default, or full) is an instruction the agent reads, not a lock TrumanBox enforces. (3) With a plain `docker run`, Docker's default seccomp profile blocks Chromium's sandbox and Chromium runs without it (`trumanbox status` shows sandbox on or off); the shipped seccomp profile, recommended command or Compose enable it. (4) Ports bind to 127.0.0.1; agents need a bearer token and the panel an admin password (no anonymous mode); for remote access use Tailscale, an SSH tunnel or a TLS proxy and never publish the ports; the RDP password is limited to 8 characters. (5) The README says it uses unmodified Chromium with no stealth and no captcha solving, and has no telemetry or account; what an agent reads goes to its model. (6) Tested on Linux amd64 and Windows 11 with Docker Desktop; macOS, arm64 and some RDP clients are 'coming soon'. (7) Young project from one maintainer. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted: MCP over HTTP with a bearer token (per README; endpoint on 127.0.0.1:6900 by default), admin password for panel and viewer, RDP ports 3390-3399 on loopback. Installers (curl|sh, irm|iex) and docker run not executed; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/NicolasCarrasco/trumanbox",
+    "https://raw.githubusercontent.com/NicolasCarrasco/trumanbox/main/README.md",
+    "https://raw.githubusercontent.com/NicolasCarrasco/trumanbox/main/LICENSE",
+    "https://github.com/NicolasCarrasco/trumanbox/releases"
+  ],
+  "related": [
+    "playwright-mcp",
+    "browserbase",
+    "steel",
+    "anchor-browser"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

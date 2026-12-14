@@ -1,0 +1,45 @@
+{
+  "id": "lore-coding-memory",
+  "name": "lore (typed, reviewable memory for coding agents)",
+  "category": "mcp-servers",
+  "summary": "MIT Go daemon giving coding agents typed, reviewable memory (decisions, cascading conventions, API changes, commitments) over local MCP; review inbox, RU+EN hybrid search. Pre-1.0, needs Postgres.",
+  "url": "https://github.com/VadimKalaskin/lore",
+  "repo": "https://github.com/VadimKalaskin/lore",
+  "docs": "https://github.com/VadimKalaskin/lore/blob/main/docs/clients.md",
+  "tags": [
+    "mcp",
+    "memory",
+    "coding-agents",
+    "knowledge-graph",
+    "conventions",
+    "review-inbox",
+    "postgres",
+    "pgvector",
+    "local-first",
+    "golang"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Vadim Kalaskin",
+  "description": "lore (github.com/VadimKalaskin/lore; repo created 2026-12-10, v0.2.0 and v0.2.1 on 2026-12-11 with v0.2.1 at 08:00 CET, 6 stars and MIT when read 2026-12-14) treats engineering knowledge as structured data: typed nodes (decision, convention, change, plan, commitment, note, term) with validated fields, a lifecycle where a new decision supersedes the old one and every edit is versioned, conventions that cascade global to project to component to file, and a graph across projects. One Go binary serves a web UI and an MCP endpoint at http://127.0.0.1:7777/mcp. Per the README, tools include lore_context (a token-budgeted bundle of binding conventions and top decisions), lore_conventions, lore_search (full-text plus bge-m3 vectors fused with RRF, falling back to full-text without Ollama), lore_get, lore_neighbors, lore_remember, lore_propose, lore_update, lore_supersede and lore_commitments. `lore install claude` adds a Claude Code SessionStart hook with a 1.5 s budget; Cursor, Codex and other MCP clients use the same endpoint. Knowledge comes from you and your agents, a read-only Git poller, docs (CLAUDE.md, AGENTS.md, ADRs) and Claude Code session transcripts queued by a SessionEnd hook; LLM-extracted facts land in a review inbox as drafts with a verbatim quote and become active only after approval. Install per README: `brew install --cask vadimkalaskin/tap/lore` or a Linux tarball with checksum, plus a Docker Compose file for PostgreSQL 17 with pgvector on 127.0.0.1:5433 (none run). Disclosures: (1) Pre-1.0 personal project shared as is; MCP tools and REST API may change. (2) Optional model jobs (draft extraction and inbox review) default to `claude -p`; hosted providers such as OpenAI, Anthropic or free tiers receive the text they process, and the README warns that prompts on free tiers may be logged, while Ollama or LM Studio keep data local. (3) The README says secrets are redacted and a file denylist applies before anything is stored, and that it runs with no cloud and no telemetry; these are the author's claims. (4) Session transcripts feed extraction (the transcript itself is not stored per README). (5) The README does not describe authentication on the local MCP endpoint; its SECURITY.md threat model was not read. (6) Needs Docker for Postgres; macOS and Linux only. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Local daemon: MCP at http://127.0.0.1:7777/mcp (Claude Code via `lore install claude`; other clients per docs/clients.md) plus web UI and REST API. Needs PostgreSQL 17 + pgvector (Docker Compose), optional Ollama. Endpoint auth not stated in README. Install (brew cask, tarball, compose) not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/VadimKalaskin/lore",
+    "https://raw.githubusercontent.com/VadimKalaskin/lore/main/README.md",
+    "https://raw.githubusercontent.com/VadimKalaskin/lore/main/LICENSE",
+    "https://github.com/VadimKalaskin/lore/releases"
+  ],
+  "related": [
+    "capsa",
+    "project-brain",
+    "graphicle"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

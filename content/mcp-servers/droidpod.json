@@ -1,0 +1,41 @@
+{
+  "id": "droidpod",
+  "name": "DroidPod (spare Android phone as a remote MCP server)",
+  "category": "mcp-servers",
+  "summary": "MIT Android app that turns a spare phone into a remote MCP server (13 tools): read screens and notifications, tap, type, reply. Tailscale plus OAuth pairing; early release tested on one device.",
+  "url": "https://github.com/HyunSeob/droidpod",
+  "repo": "https://github.com/HyunSeob/droidpod",
+  "docs": "https://hyunseob.github.io/droidpod/install.html",
+  "tags": [
+    "mcp",
+    "android",
+    "phone",
+    "mobile",
+    "accessibility",
+    "streamable-http",
+    "oauth",
+    "tailscale",
+    "notifications",
+    "computer-use"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "HyunSeob",
+  "description": "DroidPod (github.com/HyunSeob/droidpod; repo created 2026-12-10 04:10 CET, v0.7.0 2026-12-12 and v0.7.1 2026-12-13 01:15 CET, 204 stars and MIT when read 2026-12-14; MCP Registry name io.github.HyunSeob/droidpod, published 2026-12-13) is an Android APK (Android 9+, arm64) that runs an embedded Go server on the phone itself: Tailscale, TLS, OAuth 2.0 and an MCP server over Streamable HTTP. Per the README an agent can read the screen as a compact text tree (screenshots on Android 11+), open and search installed apps, read and reply to notifications, tap and type; docs/tools.md lists 13 tools, one of which is phone_status. Setup per README: install the APK, grant Accessibility and notification access, sign in to Tailscale (MagicDNS and HTTPS certificates; Public Funnel for cloud MCP clients or Tailnet Only), add the phone's MCP URL as a remote connector and enter a six-digit pairing code only on the DroidPod consent page. The repository also ships an optional SKILL.md for agents. Pause and Revoke All stop access from the phone. Disclosures: (1) Real device control: the README says an agent with control access can read messages, operate apps and send replies, so use a dedicated phone with only accounts you are willing to share; text in apps and notifications can mislead or inject instructions into an agent. (2) Public Funnel, the default, exposes the endpoint to the internet behind OAuth; Tailnet Only limits it to your tailnet. (3) Sensitive App Guard blocks known banking, authentication and password-manager apps by default but cannot identify a banking website in a browser. (4) Early release: device testing covers one POCO X3 Pro; Android versions below 17 are untested, some phone makers restrict background services, and notification webhook deliveries are not retried. (5) A Tailscale account is required, and enabling the optional notification webhook sends notification content to your own endpoint. (6) The README suggests pasting a prompt that has an agent read docs/agent-setup.md and guide setup; read it first. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "oauth",
+    "notes": "Self-hosted on your own phone: remote MCP over Streamable HTTP at https://<hostname>.<tailnet>.ts.net/mcp (URL shown in the app; per MCP Registry), OAuth 2.0 with a six-digit pairing code approved on the phone's consent page. Needs Tailscale. 13 tools; optional SKILL.md. APK install not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/HyunSeob/droidpod",
+    "https://raw.githubusercontent.com/HyunSeob/droidpod/main/README.md",
+    "https://raw.githubusercontent.com/HyunSeob/droidpod/main/LICENSE",
+    "https://github.com/HyunSeob/droidpod/releases",
+    "https://hyunseob.github.io/droidpod/install.html"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

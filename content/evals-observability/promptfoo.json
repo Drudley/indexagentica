@@ -29,7 +29,7 @@
     "https://github.com/promptfoo/promptfoo",
     "https://www.promptfoo.dev/docs/intro/",
     "https://www.promptfoo.dev/blog/promptfoo-joining-openai/",
-    "https://www.npmjs.com/package/promptfoo"
+    "https://registry.npmjs.org/promptfoo"
   ],
   "added": "2026-10-02",
   "updated": "2026-10-21",

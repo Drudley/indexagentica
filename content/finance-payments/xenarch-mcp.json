@@ -33,7 +33,7 @@
     "https://raw.githubusercontent.com/xenarch-ai/xenarch-mcp/main/LICENSE",
     "https://github.com/xenarch-ai/xenarch-mcp/releases",
     "https://dash.xenarch.dev",
-    "https://www.npmjs.com/package/@xenarch/agent-mcp"
+    "https://registry.npmjs.org/@xenarch/agent-mcp"
   ],
   "added": "2026-12-06",
   "updated": "2026-12-07",

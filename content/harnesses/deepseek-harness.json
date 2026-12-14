@@ -30,7 +30,7 @@
   "sources": [
     "https://github.com/deepseek-ai/deepseek-harness",
     "https://deepseek-harness.github.io/deepseek-harness/",
-    "https://www.npmjs.com/package/@deepseek-ai/dsh",
+    "https://registry.npmjs.org/@deepseek-ai/dsh",
     "https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md",
     "https://deepseek-harness.github.io/deepseek-harness/en/guide/providers.md",
     "https://deepseek-harness.github.io/deepseek-harness/en/guide/python-sdk.md"

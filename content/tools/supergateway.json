@@ -23,7 +23,7 @@
   ],
   "sources": [
     "https://github.com/supercorp-ai/supergateway",
-    "https://www.npmjs.com/package/supergateway"
+    "https://registry.npmjs.org/supergateway"
   ],
   "added": "2026-10-24",
   "updated": "2026-10-24",

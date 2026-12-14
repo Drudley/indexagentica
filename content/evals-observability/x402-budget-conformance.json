@@ -1,0 +1,46 @@
+{
+  "id": "x402-budget-conformance",
+  "name": "x402-budget-conformance",
+  "category": "evals-observability",
+  "summary": "MIT open conformance suite (14 scenarios) testing whether spending limits in x402 clients, wallets and permission systems hold when an agent pushes on them; local chain with test USDC. v0.1.0.",
+  "url": "https://github.com/proofofian/x402-budget-conformance",
+  "repo": "https://github.com/proofofian/x402-budget-conformance",
+  "docs": "https://github.com/proofofian/x402-budget-conformance/blob/main/docs/FINDINGS.md",
+  "tags": [
+    "x402",
+    "conformance",
+    "spending-limits",
+    "agent-payments",
+    "usdc",
+    "base",
+    "test-suite",
+    "cdp",
+    "metamask",
+    "python"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Ian Staley (proofofian)",
+  "description": "x402-budget-conformance (github.com/proofofian/x402-budget-conformance; repo created 2026-12-09 20:59 CET, v0.1.0 on 2026-12-10 20:55 CET, 56 stars and MIT when read 2026-12-14) tests whether the spending limits offered by x402 clients, wallets and permission systems hold. Every test starts from an eight-field spending envelope (per-payment cap, cumulative cap, allowed payees, merchant categories, required attributes, validity window, substitution policy and a human-approval threshold) and runs fourteen scenarios: thirteen that each try one way to exceed authority and a control that checks allowed payments are not blocked. Expected verdicts come from a reference admissibility check and each tool gets pass, LET THROUGH, not expressible, over-blocked or skipped. Published results from the author's live local runs (2026-12-09): the official x402 client (@x402/core 2.33.0) with no policy passes 2 of 14; with its spend controls 4 (exact per-payment cap, no cumulative budget or payee list); Coinbase's applySpendControls (@coinbase/cdp-sdk 1.64.1) passes 5 and lets one scenario through (an agent restart paid 1.35 USDC against a 1.00 USDC cap because its default ledger lives in memory, and the SDK documents a persistent-ledger option); a MetaMask delegation setup (@metamask/x402 1.0.0) passes 7 (its limits are caveats checked on chain at settlement; the README says it has no owner-level per-payment cap and its payee rule pins a single address). Running per README: Python 3.10+ for unit tests and the mock scorecard (`python -m x402check`); live adapters also need Docker, Node.js and a local Anvil chain with test USDC. Disclosures: (1) Results come from one author's runs of specific package versions on a local network, not independent or production testing, and they can age quickly; the README says mocks validate the suite only. (2) The hosted scorecard shown in the README is a concept mockup; no such site exists. (3) It is a testing harness for local test funds; it does not move real money. (4) Single maintainer and new; a Lightning sibling suite, agent-budget-conformance, is referenced. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Python test suite (`python -m x402check`); live adapters need Docker, Node and a local Anvil chain with test USDC (localnet/README.md). No hosted service or MCP server. Not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/proofofian/x402-budget-conformance",
+    "https://raw.githubusercontent.com/proofofian/x402-budget-conformance/main/README.md",
+    "https://raw.githubusercontent.com/proofofian/x402-budget-conformance/main/LICENSE",
+    "https://github.com/proofofian/x402-budget-conformance/releases"
+  ],
+  "related": [
+    "x402",
+    "cdp-x402",
+    "x402-mcp",
+    "vapi-network"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

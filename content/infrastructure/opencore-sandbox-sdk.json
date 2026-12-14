@@ -31,7 +31,7 @@
     "https://github.com/opencoredev/sandbox-sdk",
     "https://raw.githubusercontent.com/opencoredev/sandbox-sdk/main/README.md",
     "https://raw.githubusercontent.com/opencoredev/sandbox-sdk/main/LICENSE",
-    "https://www.npmjs.com/package/@opencoredev/sandbox-sdk",
+    "https://registry.npmjs.org/@opencoredev/sandbox-sdk",
     "https://sandbox-sdk.app/docs"
   ],
   "related": [

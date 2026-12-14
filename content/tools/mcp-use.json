@@ -25,7 +25,7 @@
   ],
   "sources": [
     "https://github.com/mcp-use/mcp-use",
-    "https://www.npmjs.com/package/mcp-use",
+    "https://registry.npmjs.org/mcp-use",
     "https://pypi.org/project/mcp-use/"
   ],
   "added": "2026-10-26",

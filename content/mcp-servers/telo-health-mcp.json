@@ -1,0 +1,40 @@
+{
+  "id": "telo-health-mcp",
+  "name": "Telo by BlynkAI (Apple Health MCP)",
+  "category": "mcp-servers",
+  "summary": "Hosted remote MCP server that lets ChatGPT or Claude query Apple Health sleep, HRV, activity and workouts synced by the Telo iPhone app, with OAuth and pairing code; can also add Health Log entries.",
+  "url": "https://telo.blynkai.app/apple-health-mcp/",
+  "docs": "https://telo.blynkai.app/privacy/",
+  "tags": [
+    "mcp",
+    "health",
+    "apple-health",
+    "oauth",
+    "hosted",
+    "streamable-http",
+    "sleep",
+    "hrv",
+    "ios",
+    "queue-114"
+  ],
+  "license": "proprietary",
+  "pricing": "unknown",
+  "status": "active",
+  "maintainer": "BlynkAI",
+  "description": "Queue item #114. Telo (telo.blynkai.app; MCP Registry name app.ferryman.telo/telo, version 1.0.1 published 2026-11-28 00:38 CET with a Streamable HTTP remote at https://api.incubator.blynkai.app/v1/health/mcp) is an iPhone app that syncs Apple Health data and exposes it to assistants. Per the Apple Health MCP guide (page notes plan and region checks dated 2026-12-06), once Telo has permission and has synced, an assistant authorised through OAuth can read daily summaries of sleep (total, light, deep and REM where available), HRV and resting heart rate, active energy and exercise time, Telo readiness, recovery, sleep and load scores, individual workouts (start time, duration, distance when recorded) and sleep sessions, and can also save a workout or sleep entry to the Telo Health Log. Setup: install Telo on the iPhone, allow the Health categories you want, add Telo as a connector in ChatGPT or Claude Desktop, then in Telo go to Settings, AI Assistant Access, generate a pairing code and enter it on the authorization page. Disclosures: (1) Health data is sensitive: the assistant provider handles whatever it reads under its own privacy policy and settings; Telo's privacy page says a pairing code expires after about two minutes, an assistant authorization can last up to 90 days and can be revoked in the app, and records already synced or added stay in Telo after revocation. (2) It is not strictly read-only: the guide says you can ask the assistant to save workout or sleep entries to the Health Log; the queue request described it as read-only. (3) A query does not trigger an iPhone sync, so results lag until the app syncs; fields can be missing. (4) The daily summary has no separate blood pressure or step count field. (5) No MCP source code or open license was found, the hosted endpoint was not probed, and the app's price was not found in the pages read (the App Store listing and Terms of Use were not opened). (6) Results shown on the page come from a vendor demo dataset. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "mcp_endpoint": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "auth": "oauth",
+    "notes": "Hosted remote MCP (Streamable HTTP, per MCP Registry) with OAuth and a pairing code generated in the Telo iPhone app (Settings, AI Assistant Access); guides for ChatGPT and Claude Desktop. Needs the Telo app and synced Apple Health data. Endpoint not probed."
+  },
+  "sources": [
+    "https://telo.blynkai.app/apple-health-mcp/",
+    "https://telo.blynkai.app/privacy/",
+    "https://telo.blynkai.app/guides/apple-health-claude-desktop/",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=app.ferryman.telo"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

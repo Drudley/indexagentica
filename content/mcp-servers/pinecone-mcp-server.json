@@ -28,7 +28,7 @@
   "sources": [
     "https://github.com/pinecone-io/pinecone-mcp",
     "https://docs.pinecone.io/guides/agents/mcp-server",
-    "https://www.npmjs.com/package/@pinecone-database/mcp"
+    "https://registry.npmjs.org/@pinecone-database/mcp"
   ],
   "added": "2026-10-19",
   "updated": "2026-11-07",

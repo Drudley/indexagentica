@@ -1,0 +1,47 @@
+{
+  "id": "assetopsbench",
+  "name": "AssetOpsBench",
+  "category": "evals-observability",
+  "summary": "Apache-2.0 IBM benchmark and framework for industrial maintenance agents: 141 curated scenarios, six local stdio MCP servers (IoT, failure modes, work orders, time series, vibration), agent runners.",
+  "url": "https://github.com/ibm-opensource/AssetOpsBench",
+  "repo": "https://github.com/ibm-opensource/AssetOpsBench",
+  "docs": "https://github.com/ibm-opensource/AssetOpsBench/blob/main/docs/mcp-servers.md",
+  "tags": [
+    "benchmark",
+    "industrial",
+    "maintenance",
+    "mcp",
+    "multi-agent",
+    "tool-use",
+    "dataset",
+    "huggingface",
+    "prognostics",
+    "ibm"
+  ],
+  "license": "Apache-2.0 (code and dataset card)",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "IBM Research (AssetOpsBench team)",
+  "description": "AssetOpsBench (GitHub IBM/AssetOpsBench, which redirects to ibm-opensource/AssetOpsBench; repo created 2025-05-01, 2,589 stars, Apache-2.0 and last push 2026-12-12 21:14 CET when read 2026-12-14; no GitHub releases; Hugging Face dataset ibm-research/AssetOpsBench created 2025-06-26, Apache-2.0 per its card, last modified 2026-05-28) is IBM Research's benchmark and framework for AI agents in industrial asset operations and maintenance (arXiv 2506.03828). The README says the research benchmark has 141 expert-curated scenarios (99 single-agent and 42 multi-agent) and warns that the Hugging Face viewer showed 152 rows and that dataset versions differ, so record the dataset revision and code commit; the GitHub description says 460+ scenarios, a figure the README does not reconcile. The repository exposes six FastMCP servers run as local stdio processes by its agent runners: iot (read-only asset registry and telemetry), fmsr (failure modes and sensor relations), wo (work orders), tsfm (time-series model and feature catalogs), vibration (diagnostics) and utilities; per docs/mcp-servers.md the IoT server needs a CouchDB instance. Agent implementations listed: Plan Execute, Deep Agent, Claude Agent, OpenAI Agent, Stirrup and OpenCode. The README also describes a family of related benchmarks (DiagnosticIQ with 6,690 multiple-choice questions, FailureSensorIQ, PHMForge, IndustryAssetEQA), leaderboards and competitions (a Kaggle leaderboard it says currently covers FailureSensorIQ multiple-choice evaluation), and a KDD 2026 hands-on MCP tutorial. Setup per INSTRUCTIONS.md: clone, `pip install -e .` (Python 3.12+), Docker for CouchDB, and model credentials in a .env (WatsonX API key and project ID, or a LiteLLM proxy or TokenRouter key) (none run). Disclosures: (1) The headline research figures, scenario counts and community-reuse claims are the project's own README statements and were not independently checked; the README itself labels its metrics as a dated snapshot (2026-11-09). (2) Running agents needs your own paid model access and a local CouchDB; cost was not estimated. (3) Counts overlap across the family: the PHMForge card says 45 of its scenarios are also in AssetOpsBench's PHM configuration, so do not add the sets as independent tasks. (4) Active development is on main, while publication code lives on other branches (IndustryAssetEQA, main-0.x), so pin a commit. (5) The repository's agent runners can call hosted model providers with your keys. Nothing was downloaded, cloned or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs and dataset card only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Open GitHub repo and ungated Hugging Face dataset (`load_dataset('ibm-research/AssetOpsBench', 'scenarios')`, per card). Six local stdio MCP servers started by the repo's runners (no hosted endpoint); IoT server needs CouchDB via Docker; LLM runs need WatsonX, LiteLLM or TokenRouter credentials (none run, nothing contacted)."
+  },
+  "sources": [
+    "https://github.com/ibm-opensource/AssetOpsBench",
+    "https://raw.githubusercontent.com/IBM/AssetOpsBench/main/README.md",
+    "https://raw.githubusercontent.com/IBM/AssetOpsBench/main/INSTRUCTIONS.md",
+    "https://raw.githubusercontent.com/IBM/AssetOpsBench/main/docs/mcp-servers.md",
+    "https://raw.githubusercontent.com/IBM/AssetOpsBench/main/LICENSE",
+    "https://huggingface.co/datasets/ibm-research/AssetOpsBench",
+    "https://arxiv.org/abs/2506.03828"
+  ],
+  "related": [
+    "phmforge",
+    "agent-eval-harness"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

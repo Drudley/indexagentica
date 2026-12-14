@@ -28,7 +28,7 @@
   ],
   "sources": [
     "https://github.com/PaddleHQ/paddle-mcp-server",
-    "https://www.npmjs.com/package/@paddle/paddle-mcp",
+    "https://registry.npmjs.org/@paddle/paddle-mcp",
     "https://developer.paddle.com/sdks/ai/paddle-mcp",
     "https://developer.paddle.com/changelog/2026/paddle-mcp-oauth",
     "https://github.com/PaddleHQ/paddle-mcp-server/blob/main/src/toolkit.ts",

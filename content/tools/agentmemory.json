@@ -23,7 +23,7 @@
   ],
   "sources": [
     "https://github.com/rohitg00/agentmemory",
-    "https://www.npmjs.com/package/@agentmemory/agentmemory",
+    "https://registry.npmjs.org/@agentmemory/agentmemory",
     "https://github.com/rohitg00/agentmemory/releases"
   ],
   "added": "2026-10-25",

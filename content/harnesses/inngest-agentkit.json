@@ -24,7 +24,7 @@
   ],
   "sources": [
     "https://github.com/inngest/agent-kit",
-    "https://www.npmjs.com/package/@inngest/agent-kit",
+    "https://registry.npmjs.org/@inngest/agent-kit",
     "https://agentkit.inngest.com"
   ],
   "added": "2026-10-26",

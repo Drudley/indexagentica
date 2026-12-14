@@ -20,7 +20,7 @@
   ],
   "sources": [
     "https://www.finchtech.ai/.well-known/oauth-protected-resource",
-    "https://www.npmjs.com/package/@finchtech/cli"
+    "https://registry.npmjs.org/@finchtech/cli"
   ],
   "added": "2026-10-21",
   "updated": "2026-10-21",

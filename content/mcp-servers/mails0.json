@@ -33,7 +33,7 @@
     "https://mails0.com/docs/limits",
     "https://github.com/Digidai/mails",
     "https://github.com/Digidai/mails-mcp",
-    "https://www.npmjs.com/package/mails-agent-mcp",
+    "https://registry.npmjs.org/mails-agent-mcp",
     "https://pypi.org/project/mails-agent/"
   ],
   "maintainer": "Digidai / mails0",

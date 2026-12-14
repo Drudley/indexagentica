@@ -25,7 +25,7 @@
   ],
   "sources": [
     "https://github.com/getsentry/MobileBuildMCP",
-    "https://www.npmjs.com/package/mobilebuildmcp",
+    "https://registry.npmjs.org/mobilebuildmcp",
     "https://www.mobilebuildmcp.com/"
   ],
   "added": "2026-10-20",

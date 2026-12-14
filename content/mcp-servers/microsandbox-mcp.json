@@ -32,7 +32,7 @@
   "sources": [
     "https://github.com/superradcompany/microsandbox-mcp",
     "https://raw.githubusercontent.com/superradcompany/microsandbox-mcp/main/README.md",
-    "https://www.npmjs.com/package/microsandbox-mcp",
+    "https://registry.npmjs.org/microsandbox-mcp",
     "https://docs.microsandbox.dev"
   ],
   "added": "2026-10-12",

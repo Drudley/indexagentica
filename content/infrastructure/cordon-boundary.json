@@ -1,0 +1,44 @@
+{
+  "id": "cordon-boundary",
+  "name": "cordon (OS-level policy boundary for coding agents)",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 early prototype: one cordon.json policy and `cordon run -- <agent>` confine a coding agent's files, hosts and secrets from outside the agent, with exit records. macOS, Linux.",
+  "url": "https://github.com/ProjectMorrow/cordon",
+  "repo": "https://github.com/ProjectMorrow/cordon",
+  "docs": "https://github.com/ProjectMorrow/cordon/blob/main/README.md",
+  "tags": [
+    "sandbox",
+    "coding-agents",
+    "policy",
+    "network-allowlist",
+    "secrets",
+    "audit",
+    "boundary",
+    "nodejs",
+    "early-prototype",
+    "approvals"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "ProjectMorrow",
+  "description": "cordon (github.com/ProjectMorrow/cordon; repo created 2026-12-12 23:18 CET, 2 stars and Apache-2.0 when read 2026-12-14; README status 'early prototype') is a launcher that starts a coding agent and everything it spawns inside an operating-system boundary defined by one policy file. Per the README: `cordon init` creates cordon.json, `cordon check` shows what it allows, `cordon run -- claude` (or any command) runs inside the boundary on macOS and Linux today; the policy controls readable and writable folders, which hosts can be reached (an unlisted host pauses until `cordon approve <id>` or is refused), and named secrets that appear to the agent as placeholders and are injected only into requests to approved hosts; every outgoing request is written to `traffic-log.jsonl` and each session produces an exit record with commits, the person's own messages (from Claude Code session files) and the number of blocked actions. The agent cannot edit its own policy or settings. Install per README: `npm install -g cordon-boundary` or `sh scripts/install.sh` from source with Node 22 or later (not run). Disclosures: (1) The README says it is a safety net against mistakes, not yet a defence against a deliberately malicious program. (2) Name hazard: when checked on 2026-12-14 the npm registry returned 404 for `cordon-boundary`, so the README's npm install line did not resolve; install from source and check the registry before trusting that name. (3) Known gaps listed by the author: push handling is unit-tested but not tried with a real push, exit-record messages are only read for Claude Code, already-installed add-ons and hooks run outside the boundary, macOS refused file operations do not always appear in the block log, secrets in the agent's own configuration files remain readable, Windows is untested, and some sites fail certificate checks inside the boundary. (4) The policy schema is described as a proposal in the README's design section. (5) Single early repository. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI (`cordon run -- <agent>`), policy in cordon.json, logs under ~/.cordon/sessions/. Node 22+; macOS and Linux. README's `npm install -g cordon-boundary` did not resolve in the registry on 2026-12-14; install from source (not run). No MCP server or hosted endpoint."
+  },
+  "sources": [
+    "https://github.com/ProjectMorrow/cordon",
+    "https://raw.githubusercontent.com/ProjectMorrow/cordon/main/README.md",
+    "https://raw.githubusercontent.com/ProjectMorrow/cordon/main/LICENSE"
+  ],
+  "related": [
+    "nono",
+    "sandbox-runtime",
+    "dinery"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

@@ -32,7 +32,7 @@
     "https://resend.com/docs/mcp-server",
     "https://resend.com/changelog/remote-mcp-server",
     "https://github.com/resend/resend-mcp",
-    "https://www.npmjs.com/package/resend-mcp",
+    "https://registry.npmjs.org/resend-mcp",
     "https://resend.com/pricing",
     "https://resend.com/docs/api-reference/api-keys/create-api-key.md"
   ],

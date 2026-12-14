@@ -1,0 +1,46 @@
+{
+  "id": "evidencequest",
+  "name": "EvidenceQuest",
+  "category": "evals-observability",
+  "summary": "Apache-2.0 benchmark of 120 Brazilian Portuguese web-agent tasks with a typed, LLM-free grader and a frozen offline snapshot for replayable runs; 26 models evaluated. arXiv 2612.16826.",
+  "url": "https://github.com/Polygl0t/EvidenceQuest",
+  "repo": "https://github.com/Polygl0t/EvidenceQuest",
+  "docs": "https://huggingface.co/datasets/Polygl0t/EvidenceQuest",
+  "tags": [
+    "benchmark",
+    "web-agents",
+    "tool-use",
+    "portuguese",
+    "deterministic-grader",
+    "offline-snapshot",
+    "reproducibility",
+    "huggingface",
+    "dataset",
+    "arxiv"
+  ],
+  "license": "Apache-2.0 (tasks, code); snapshot sources keep their own licenses",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Polygl0t (Corrêa et al.)",
+  "description": "EvidenceQuest (arXiv 2612.16826, submitted 2026-12-10 15:25 CET; GitHub Polygl0t/EvidenceQuest created 2026-09-29, last push 2026-12-11, Apache-2.0; Hugging Face dataset Polygl0t/EvidenceQuest created 2026-11-25, updated 2026-12-11, 91 downloads when read 2026-12-14) is a benchmark of 120 web-agent tasks in Brazilian Portuguese. Each answer sits at the end of a chain of facts woven from long-lived public sources (2 to 8 evidence steps) and is graded by a typed deterministic grader with no LLM judge; the paper reports 99.0 percent agreement with human review on 300 audited answers. A frozen local snapshot (a mock server over parquet files) serves all tools offline so runs replay exactly. The paper reports 26 models scoring from 0 to 99.2 percent, thirteen models without tools solving only 2.7 percent, local and live scores correlating at r=0.99 while live search endpoints degraded five of ten live runs (up to 15 points for one model), and reasoning budgets lowering accuracy in eleven of thirteen model pairs. The harness (`pip install -e .`, `python -m evidencequest.run_eval`, tool set of web search, page visit, Wikipedia, arXiv, IBGE, Crossref and code execution, `--env local` for the snapshot) and a leaderboard are in the GitHub repo; recorded traces are in the Hugging Face dataset Polygl0t/EvidenceQuest-traces (created 2026-12-06; no license tag was found on it). Disclosures: (1) Gold answers and evidence sources are public in the dataset, so contamination is possible; the card says the harness never reads the sources field when scoring. (2) The task data is Apache-2.0, but the local snapshot's third-party material keeps its original terms: Wikipedia text is CC BY-SA 4.0, IBGE data is open public data, Crossref and arXiv metadata are CC0, and other web pages remain under their owners' terms. (3) Local and live scores are not comparable, per the README. (4) Running models needs your own provider keys or a local engine (vLLM extra) and live runs call web search services; costs were not estimated. (5) Results are the authors' own. Nothing was downloaded or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Hugging Face dataset (ungated) with 120 tasks and a local snapshot, plus a GitHub harness (`pip install -e \".[local]\"`, evidencequest-local, `--env local`); needs your own model/provider access (not run). Traces in Polygl0t/EvidenceQuest-traces."
+  },
+  "sources": [
+    "https://github.com/Polygl0t/EvidenceQuest",
+    "https://raw.githubusercontent.com/Polygl0t/EvidenceQuest/main/README.md",
+    "https://huggingface.co/datasets/Polygl0t/EvidenceQuest",
+    "https://huggingface.co/datasets/Polygl0t/EvidenceQuest/blob/main/README.md",
+    "https://arxiv.org/abs/2612.16826"
+  ],
+  "related": [
+    "browsecomp",
+    "webarena",
+    "gaia-benchmark"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

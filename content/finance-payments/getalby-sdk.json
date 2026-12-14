@@ -25,7 +25,7 @@
   ],
   "sources": [
     "https://github.com/getAlby/js-sdk",
-    "https://www.npmjs.com/package/@getalby/sdk"
+    "https://registry.npmjs.org/@getalby/sdk"
   ],
   "added": "2026-10-21",
   "updated": "2026-10-21",

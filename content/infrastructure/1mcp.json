@@ -23,7 +23,7 @@
   ],
   "sources": [
     "https://github.com/1mcp-app/agent",
-    "https://www.npmjs.com/package/@1mcp/agent"
+    "https://registry.npmjs.org/@1mcp/agent"
   ],
   "added": "2026-10-30",
   "updated": "2026-10-30",

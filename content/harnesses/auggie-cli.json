@@ -23,7 +23,7 @@
   ],
   "sources": [
     "https://github.com/augmentcode/auggie",
-    "https://www.npmjs.com/package/@augmentcode/auggie",
+    "https://registry.npmjs.org/@augmentcode/auggie",
     "https://www.augmentcode.com/pricing"
   ],
   "added": "2026-10-26",

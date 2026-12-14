@@ -1,0 +1,47 @@
+{
+  "id": "dinery",
+  "name": "dinery (run coding agents in microVM sandboxes on your own machines)",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 Rust system running coding agents (Claude Code, Codex, Gemini) in per-agent microVMs with a credential-swapping proxy and per-host network audit, from a local web app or iPhone.",
+  "url": "https://github.com/aktech/dinery",
+  "repo": "https://github.com/aktech/dinery",
+  "docs": "https://github.com/aktech/dinery/blob/main/docs/security.md",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "coding-agents",
+    "credential-proxy",
+    "network-audit",
+    "self-hosted",
+    "rust",
+    "kvm",
+    "gvisor",
+    "iroh"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "aktech",
+  "description": "dinery (github.com/aktech/dinery; repo created 2026-12-10 10:19 CET, v0.2.0 released 2026-12-11 13:13 CET with an edge pre-release, 3 stars and Apache-2.0 when read 2026-12-14; README badge 'early development') runs coding agents on machines you own. Per the README and docs/security.md: each workspace runs in its own microVM (microsandbox, own kernel) on Linux x86_64 with KVM or an Apple-silicon Mac, with gVisor as a weaker fallback on machines without KVM; a credentials proxy on the host swaps placeholders for real tokens only on requests to the hosts a credential is granted for; credential-minting calls are blocked; network calls are logged and allowed per host; SSH keys and browser cookies stay on the host; the web app served by `dine app` listens on 127.0.0.1:7433 only; devices connect through iroh (QUIC, end-to-end encrypted, public relays unless you self-host one) and are admitted with a code approved on the machine. Agents named in the README are Claude Code, Codex and Gemini; an iPhone app and Mac app exist. Install per README: `curl -fsSL https://dinery.aktech.app/install.sh | sh` then `dine app` (not run; docs/install.md explains how to read the script). Disclosures: (1) The threat model is the project's own, with a self-published November 2026 security review; no independent audit was found. (2) A sandboxed agent can still use every credential granted to it against that credential's hosts, so grant narrow tokens. (3) Without KVM the gVisor fallback cannot hold credentials yet, per the quick start, and it is a weaker boundary. (4) Installation builds a sandbox image and starts a background service (systemd user unit or launchd agent). (5) Only the latest release and edge build get security support. (6) No MCP server is described; it is an agent runner rather than a tool server. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Self-hosted: local CLI (`dine`), web app on 127.0.0.1:7433 and iPhone/Mac apps; devices paired with a code approved on the host (`dine device approve`). No MCP endpoint or llms.txt found. Install script not run; nothing contacted."
+  },
+  "sources": [
+    "https://github.com/aktech/dinery",
+    "https://raw.githubusercontent.com/aktech/dinery/main/README.md",
+    "https://raw.githubusercontent.com/aktech/dinery/main/docs/security.md",
+    "https://raw.githubusercontent.com/aktech/dinery/main/docs/quickstart.md",
+    "https://raw.githubusercontent.com/aktech/dinery/main/LICENSE"
+  ],
+  "related": [
+    "microsandbox",
+    "nono",
+    "sandbox-runtime",
+    "cube-sandbox"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

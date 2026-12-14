@@ -25,7 +25,7 @@
   ],
   "sources": [
     "https://github.com/runreal/unreal-mcp",
-    "https://www.npmjs.com/package/@runreal/unreal-mcp",
+    "https://registry.npmjs.org/@runreal/unreal-mcp",
     "https://github.com/runreal/unreal-mcp/releases"
   ],
   "added": "2026-10-12",

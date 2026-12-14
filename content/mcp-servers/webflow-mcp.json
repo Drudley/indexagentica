@@ -30,7 +30,7 @@
     "https://developers.webflow.com/mcp/reference/overview",
     "https://developers.webflow.com/mcp/installing/claude-code.md",
     "https://github.com/webflow/mcp-server",
-    "https://www.npmjs.com/package/webflow-mcp-server"
+    "https://registry.npmjs.org/webflow-mcp-server"
   ],
   "added": "2026-10-26",
   "updated": "2026-10-26",

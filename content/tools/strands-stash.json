@@ -34,7 +34,7 @@
     "https://raw.githubusercontent.com/strands-agents/stash/main/docs/user/guides/security.md",
     "https://strandsagents.com/blog/introducing-strands-stash/",
     "https://github.com/strands-agents/stash/releases",
-    "https://www.npmjs.com/package/@strands-agents/stash"
+    "https://registry.npmjs.org/@strands-agents/stash"
   ],
   "related": [
     "strands-agents",

@@ -23,7 +23,7 @@
   ],
   "sources": [
     "https://github.com/punkpeye/mcp-remote",
-    "https://www.npmjs.com/package/mcp-remote"
+    "https://registry.npmjs.org/mcp-remote"
   ],
   "added": "2026-10-24",
   "updated": "2026-10-24",

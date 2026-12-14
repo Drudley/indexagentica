@@ -1,0 +1,42 @@
+{
+  "id": "apptrendkit-mcp",
+  "name": "AppTrendKit MCP (App Store data)",
+  "category": "mcp-servers",
+  "summary": "Free hosted remote MCP server, five read-only tools for App Store research: app search and details with estimated downloads and revenue, top charts, keyword difficulty, proceeds. No signup.",
+  "url": "https://www.apptrendkit.com/app-store-mcp-server",
+  "repo": "https://github.com/abannout/apptrendkit-mcp",
+  "docs": "https://github.com/abannout/apptrendkit-mcp/blob/main/docs/tools.md",
+  "tags": [
+    "mcp",
+    "app-store",
+    "aso",
+    "market-data",
+    "read-only",
+    "hosted",
+    "streamable-http",
+    "no-auth",
+    "estimates",
+    "queue-118"
+  ],
+  "license": "MIT (docs and configs repo); hosted server proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "maintainer": "AppTrendKit",
+  "description": "Queue item #118. AppTrendKit (apptrendkit.com) offers a hosted remote MCP server at https://www.apptrendkit.com/mcp (Streamable HTTP, no account, API key or sign-in) whose repository abannout/apptrendkit-mcp (created 2026-10-23, 2 stars, MIT, when read 2026-12-14) holds the setup guide, per-client config files, the tool reference and a changelog. Per docs/tools.md all five tools are read-only and need no authentication: search_apps (among AppTrendKit's top 300 apps, up to 20 results), get_app_details (listing, chart ranks, estimated downloads and revenue for 7 and 30 days, top countries, similar apps), get_top_charts (top free, paid and grossing by country and category, climbers and new entries), check_keyword_difficulty (US App Store keywords) and calculate_app_store_proceeds (what a developer keeps after VAT/GST and Apple's 30 or 15 percent commission). Setup per the page: ChatGPT developer mode with No authentication, Claude custom connector, Claude Code (`claude mcp add --transport http apptrendkit https://www.apptrendkit.com/mcp`), Cursor, VS Code and other remote-MCP clients. Disclosures: (1) Downloads and revenue are AppTrendKit's own estimates modelled from public App Store signals such as ranks, ratings and prices, and the site labels them estimates, not official figures; estimated downloads and revenue cover only the top 300 apps, and keyword difficulty is US-only. (2) Only the lookups your assistant sends reach AppTrendKit per the page, which also says it does not receive your conversation; the privacy policy was not read. (3) The server itself is hosted and not open source; the repository covers documentation and configs. (4) The site has paid plans (a Pricing page exists and was not read), so the free MCP tier is one part of a larger product. (5) Not affiliated with Apple, per the site footer. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "mcp_endpoint": "https://www.apptrendkit.com/mcp",
+    "auth": "none",
+    "notes": "Hosted remote MCP (Streamable HTTP) at https://www.apptrendkit.com/mcp, no account or key; five read-only tools per docs/tools.md; config files per client in the GitHub repo. Endpoint not probed; claims from the setup page and README."
+  },
+  "sources": [
+    "https://www.apptrendkit.com/app-store-mcp-server",
+    "https://github.com/abannout/apptrendkit-mcp",
+    "https://raw.githubusercontent.com/abannout/apptrendkit-mcp/main/README.md",
+    "https://raw.githubusercontent.com/abannout/apptrendkit-mcp/main/docs/tools.md",
+    "https://raw.githubusercontent.com/abannout/apptrendkit-mcp/main/LICENSE"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

@@ -27,7 +27,7 @@
   ],
   "sources": [
     "https://github.com/XeroAPI/xero-mcp-server",
-    "https://www.npmjs.com/package/@xeroapi/xero-mcp-server",
+    "https://registry.npmjs.org/@xeroapi/xero-mcp-server",
     "https://github.com/XeroAPI/xero-mcp-server/blob/main/package.json",
     "https://github.com/XeroAPI/xero-mcp-server/tree/main/src/tools"
   ],

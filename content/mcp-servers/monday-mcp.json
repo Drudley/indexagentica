@@ -27,7 +27,7 @@
   ],
   "sources": [
     "https://github.com/mondaycom/mcp",
-    "https://www.npmjs.com/package/@mondaydotcomorg/monday-api-mcp",
+    "https://registry.npmjs.org/@mondaydotcomorg/monday-api-mcp",
     "https://monday.com/w/mcp"
   ],
   "added": "2026-10-26",

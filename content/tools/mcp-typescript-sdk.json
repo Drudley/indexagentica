@@ -24,7 +24,7 @@
   ],
   "sources": [
     "https://github.com/modelcontextprotocol/typescript-sdk",
-    "https://www.npmjs.com/package/@modelcontextprotocol/server"
+    "https://registry.npmjs.org/@modelcontextprotocol/server"
   ],
   "added": "2026-10-21",
   "updated": "2026-10-21",

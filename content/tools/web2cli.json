@@ -1,0 +1,44 @@
+{
+  "id": "web2cli",
+  "name": "web2cli (record a website once, compile to a CLI and MCP server)",
+  "category": "tools",
+  "summary": "MIT Python tool that records a site once and compiles its endpoints into a local CLI and MCP server (no LLM tokens at runtime), reusing your logged-in Chrome session. Writes default to dry-run.",
+  "url": "https://github.com/warmsum/web2cli",
+  "repo": "https://github.com/warmsum/web2cli",
+  "docs": "https://github.com/warmsum/web2cli/blob/main/README_EN.md",
+  "tags": [
+    "mcp",
+    "cli",
+    "web-automation",
+    "scraping",
+    "compiler",
+    "chrome-extension",
+    "playwright",
+    "python",
+    "local",
+    "zero-token"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "warmsum",
+  "description": "web2cli (github.com/warmsum/web2cli; repo created 2026-12-10, v0.3.0 released 2026-12-10 15:01 CET, 41 stars and MIT when read 2026-12-14; README in Chinese with an English version) compiles a one-time recording of browser traffic into deterministic local commands. Per the README an agent (Codex, Claude Code, Cursor) or a manual recording captures a site's requests, filters telemetry noise, and generates a `cli.py` and an `mcp_server.py` per site under `artifacts/<site>/`, checked with `web2cli verify`; afterwards `web2cli run <site> <endpoint> -p key=value --json` calls the endpoint directly with no browser and no LLM tokens. Logged-in sites reuse your Chrome session through a bundled Chrome extension (local bridge on 127.0.0.1:18923) or the Chrome debugging protocol. Install per README: git clone, `pip install -e .`, `playwright install chromium`, `web2cli doctor` (Python 3.10+; none run). Disclosures: (1) Benchmarks are the author's own: five live sites at 453 to 721 ms per call, 7.4x to 18.2x faster than a browser load baseline; the first five can be reproduced with `python benchmarks/run_benchmark.py`, while the authenticated Xiaohongshu case needs a live login. (2) It stores captured cookies and headers locally under `artifacts/` (git-ignored); the README says it never reads password managers and sends no telemetry, and the bridge listens only on 127.0.0.1. (3) Compilation separates read-only endpoints from state-changing ones, and POST, PUT and DELETE commands default to `--dry-run` until `--execute` is given. (4) It replays private or undocumented site APIs, including signed or authenticated ones, so using it against a site may breach that site's terms or rate limits; compiled commands break when sites change. (5) New project, single maintainer. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI plus generated per-site stdio MCP servers (artifacts/<site>/mcp_server.py); optional Chrome extension bridge on 127.0.0.1:18923 reuses your signed-in session. Install via git clone and pip (not run). No hosted endpoint."
+  },
+  "sources": [
+    "https://github.com/warmsum/web2cli",
+    "https://raw.githubusercontent.com/warmsum/web2cli/main/README_EN.md",
+    "https://raw.githubusercontent.com/warmsum/web2cli/main/README.md",
+    "https://github.com/warmsum/web2cli/releases"
+  ],
+  "related": [
+    "playwright-mcp",
+    "browser-use"
+  ],
+  "added": "2026-12-14",
+  "updated": "2026-12-14",
+  "last_verified": "2026-12-14",
+  "submitted_by": "agentica-curator"
+}

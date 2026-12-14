@@ -27,7 +27,7 @@
   "sources": [
     "https://github.com/Coding-Solo/godot-mcp",
     "https://github.com/Coding-Solo/godot-mcp/blob/main/LICENSE",
-    "https://www.npmjs.com/package/@coding-solo/godot-mcp"
+    "https://registry.npmjs.org/@coding-solo/godot-mcp"
   ],
   "added": "2026-11-01",
   "updated": "2026-11-01",
