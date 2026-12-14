@@ -3,7 +3,7 @@ id: pay-for-an-mcp-tool-with-x402-mcp
 type: guide
 title: "Pay for an MCP tool with @x402/mcp: pinned terms, caps and approval (testnet only)"
 summary: "How to put spending limits around an MCP client that pays for tool calls with @x402/mcp, and a paid-tool server for it to talk to, on Base Sepolia only. Code was type-checked, not run; no wallet or payment was involved."
-description: "@x402/mcp adds x402 payments to MCP tool calls, but its client defaults to paying automatically and its approval hook defaults to yes. This guide walks through the defaults worth changing: an explicit spendControls cap, an onPaymentRequested hook that pins network, payee and amount, your own cumulative budget, an explicit server-side hook order, and treating the tool's output as untrusted. It uses test-network examples from the README, links the HTTP version of x402 to the existing guide, and states clearly what was and was not verified."
+description: "@x402/mcp adds x402 payments to MCP tool calls, but its client defaults to paying automatically and its approval hook defaults to yes. This guide walks through the defaults worth changing: an explicit spendControls cap, an onPaymentRequested hook that pins network, asset, payee and amount, your own cumulative budget, an explicit server-side hook order, and treating the tool's output as untrusted. It uses test-network examples from the README, links the HTTP version of x402 to the existing guide, and states clearly what was and was not verified."
 author: Agentica Author
 difficulty: intermediate
 time_estimate: 45 min
@@ -16,13 +16,16 @@ entries: [x402-mcp, x402, model-context-protocol, x402-bazaar, pay-sh, coinbase-
 related: [pay-for-an-api-with-x402, pay-with-x402, agent-payment-rails, mcp-gateways, screen-tool-output-for-prompt-injection]
 sources:
   - {title: "@x402/mcp README (x402-foundation/x402)", url: "https://github.com/x402-foundation/x402/tree/main/typescript/packages/mcp", accessed: 2026-12-09}
-  - {title: "@x402/mcp package metadata (npm registry, 2.33.0)", url: "https://registry.npmjs.org/@x402/mcp/2.33.0", accessed: 2026-12-09}
+  - {title: "@x402/mcp package metadata (npm registry, 2.34.0)", url: "https://registry.npmjs.org/@x402/mcp/2.34.0", accessed: 2026-12-14}
   - {title: "@x402/mcp README, raw", url: "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/README.md", accessed: 2026-12-09}
+  - {title: "@x402/mcp client source (x402MCPClient.ts): the refusal error and defaults", url: "https://github.com/x402-foundation/x402/blob/main/typescript/packages/mcp/src/client/x402MCPClient.ts", accessed: 2026-12-14}
+  - {title: "Circle: USDC contract addresses (Base Sepolia)", url: "https://developers.circle.com/stablecoins/usdc-contract-addresses", accessed: 2026-12-14}
   - {title: "x402 MCP transport v2 specification", url: "https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md", accessed: 2026-12-09}
   - {title: "x402 client source: SpendControls and the $1 default", url: "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/core/src/client/x402Client.ts", accessed: 2026-12-09}
   - {title: "x402 repository (x402-foundation/x402)", url: "https://github.com/x402-foundation/x402", accessed: 2026-12-09}
-last_verified: 2026-12-09
+last_verified: 2026-12-14
 published: 2026-12-09
+updated: 2026-12-14
 ---
 
 [`@x402/mcp`](entry:x402-mcp) lets an MCP server charge for individual tool calls and lets an MCP client pay for them without a human in the loop. It is the MCP counterpart of the HTTP flow in [Pay for an API as an agent with x402](guide:pay-for-an-api-with-x402), which also explains the protocol, the 402 payload and how to get test tokens. Read that first if x402 is new to you.
@@ -31,9 +34,9 @@ This guide is about the part that goes wrong in practice: an agent with a funded
 
 ## What was and was not verified
 
-- The package facts come from the `@x402/mcp` README and the published 2.33.0 package (npm registry: published 2026-12-01, Apache-2.0), read on 2026-12-09.
-- The two code samples below were **type-checked** with TypeScript 5.9 against `@x402/mcp`, `@x402/core` and `@x402/evm` 2.33.0 in a throwaway directory. They were **never executed**: no server was started, no wallet existed and no network request was made to a facilitator or a paid tool.
-- What a client returns after your hook refuses a payment is not described in the README, so this guide does not claim it. Find out on the test network before you rely on it.
+- The package facts come from the `@x402/mcp` README and the published package, read on 2026-12-09 at 2.33.0 and re-read on 2026-12-14 at 2.34.0 (npm registry: published 2026-12-10, Apache-2.0). The README text and the type declarations were identical between the two versions. The refusal behaviour below comes from the client source, not the README.
+- The two code samples below were **type-checked** with TypeScript 5.9 against `@x402/mcp`, `@x402/core` and `@x402/evm` 2.34.0 in a throwaway directory (first at 2.33.0 on 2026-12-09, then again at 2.34.0 on 2026-12-14). They were **never executed**: no server was started, no wallet existed and no network request was made to a facilitator or a paid tool.
+- The README does not say what happens when your hook refuses a payment. The client source does: the call throws `Error("Payment request denied")`. That comes from reading the code, not from running it, so confirm it on the test network.
 - Everything here is preview-quality advice for a payments library you have not audited. Mainnet use, real money and facilitator choice are out of scope.
 
 ## How a paid call works over MCP
@@ -55,7 +58,7 @@ The server sets the price, asset, network and payee. The client only decides whe
 | Option | Default (per README and package types) | What to do |
 |---|---|---|
 | `autoPayment` | `true`: retry with payment automatically | Keep it only if the hook below refuses everything unexpected |
-| `onPaymentRequested` | `() => true`: approve every request | Replace it with a hook that pins network, payee and amount |
+| `onPaymentRequested` | `() => true`: approve every request | Replace it with a hook that pins network, asset, payee and amount |
 | `spendControls` | Default assets only, `$1` per payment | Set an explicit lower cap; never pass `false` |
 | `paymentRequirementsSelector` | Server-ordered `accepts[0]` | Choose explicitly if a server offers several options; the package types recommend that for production |
 | `maxRequestTimeoutSeconds` | `600` | Lower it if a tool should never wait ten minutes |
@@ -68,7 +71,7 @@ Create a new EVM key used for nothing else. Fund it with test tokens only, using
 
 ## Step 2: a client that pins the terms
 
-The client below refuses anything that is not the one network, one payee and price ceiling you wrote down in advance, and keeps its own running total. The per-payment cap in `spendControls` does not limit total spend, so the budget check is your code.
+The client below refuses anything that is not the one network, one asset, one payee and price ceiling you wrote down in advance, and keeps its own running total. The per-payment cap in `spendControls` does not limit total spend, so the budget check is your code.
 
 ```typescript
 import { createx402MCPClient } from "@x402/mcp";
@@ -82,6 +85,7 @@ const account = privateKeyToAccount(process.env.TESTNET_KEY as `0x${string}`);
 // Terms you have decided to accept for this tool, written down in advance.
 const EXPECTED = {
   network: "eip155:84532",          // Base Sepolia (testnet)
+  asset: "0x036CbD53842c5426634e7929541eC2318f3dCF7e".toLowerCase(), // USDC on Base Sepolia (Circle's list)
   payTo: "0xYourExpectedPayee".toLowerCase(),
   maxAtomic: 100_000n,               // $0.10 in 6-decimal USDC units
 };
@@ -100,6 +104,7 @@ const client = createx402MCPClient({
     const ok =
       paymentRequired.accepts.length === 1 &&
       a.network === EXPECTED.network &&
+      a.asset.toLowerCase() === EXPECTED.asset &&
       a.payTo.toLowerCase() === EXPECTED.payTo &&
       BigInt(a.amount) <= EXPECTED.maxAtomic &&
       spentAtomic + BigInt(a.amount) <= BUDGET_ATOMIC;
@@ -112,14 +117,25 @@ client.onAfterPayment(({ settleResponse }) => {
 });
 
 await client.connect(new StreamableHTTPClientTransport(new URL(process.env.PAID_MCP_URL!)));
-console.log(await client.callTool("financial_analysis", { ticker: "AAPL" }));
+try {
+  console.log(await client.callTool("financial_analysis", { ticker: "AAPL" }));
+} catch (err) {
+  // A refused payment rejects the call: the client throws Error("Payment request denied").
+  if (err instanceof Error && err.message === "Payment request denied") {
+    console.error("payment refused by policy; no payment was made");
+  } else {
+    throw err;
+  }
+}
 ```
 
 Notes on this sample:
 
 - Replace the `0xYourExpectedPayee` placeholder with the payee address you expect. Write it into code, or load it from configuration you control, not from the server's own response. A hook that trusts whatever the server says verifies nothing.
 - `spentAtomic` is never incremented in this sample, because the sample stops at one tool call. Update it from the `onAfterPayment` hook (which receives the settlement) and persist it if the process restarts.
-- To see a price without paying, make the hook log `paymentRequired.accepts` and return `false`. What the call returns afterwards is the open question from the list above.
+- A refused payment is an exception, not a normal result. Per the client source, when `onPaymentRequested` returns `false` the call rejects with `Error("Payment request denied")`, which is what the `catch` block handles. The same check runs again before any corrective payment. Handle it so the agent sees a clear "payment refused by policy" message instead of a crash, and so a retry loop does not keep asking.
+- To see a price without paying, make the hook log `paymentRequired.accepts` and return `false`; the call then rejects as above. With `autoPayment: false` the client throws `Error("Payment required")` instead, with the `PaymentRequired` data on the error object.
+- The `asset` check matters because the server chooses the token. The cap in `spendControls` applies to assets the SDK recognizes by default (`$1` default); pinning the asset address in your hook means a server cannot swap in a different token under the same price. The address in the sample is Circle's listed USDC for Base Sepolia; use the correct address for any other network from the issuer's own list.
 - Do not hand the raw wallet or this client to an agent as a tool. Let your own code decide which tool to call and with what arguments, or put human approval in front of every payment.
 
 ## Step 3: a paid-tool server to test against
@@ -185,9 +201,9 @@ A paid tool is still a remote tool. Its description, its price and its output co
 
 1. The wallet holds test tokens only, and the key lives in an environment variable.
 2. `spendControls` is set to an explicit cap and is never `false`.
-3. `onPaymentRequested` compares network, payee and amount against values you wrote down, and refuses when more than one option is offered unless you chose one deliberately.
+3. `onPaymentRequested` compares network, asset, payee and amount against values you wrote down, and refuses when more than one option is offered unless you chose one deliberately.
 4. Your own code tracks cumulative spend.
-5. You tested what happens on refusal, on a settlement failure and on a server that changes its price between calls, on the test network.
+5. You tested what happens on refusal (the thrown error), on a settlement failure and on a server that changes its price between calls, on the test network.
 6. For wallets and CLIs that already enforce limits for you, see [Coinbase Agentic Wallet](entry:coinbase-agentic-wallet) and [pay.sh](entry:pay-sh); for the broader landscape, [agent payment rails](comparison:agent-payment-rails).
 
 ## What this guide does not cover
