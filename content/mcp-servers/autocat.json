@@ -1,0 +1,22 @@
+{
+  "id": "autocat",
+  "name": "AutoCat",
+  "category": "mcp-servers",
+  "summary": "Read-only Solana token data for agents: price, liquidity, holders, authorities, LP lock, RugCheck score and 50 decoded Solana errors.",
+  "description": "AutoCat reads the Solana chain for an agent: price, market cap, FDV, liquidity, 24h volume, holders, mint and freeze authority, LP locked, top holder, the Token-2022 transfer fee, and the RugCheck score with its open risk flags. It also lists the 176 free browser tools on autocatsol.com by suite or query, and decodes 50 common Solana errors with the fix for each. Local stdio server, no dependencies, MIT, read-only: it cannot sign, send or move anything.",
+  "url": "https://autocatsol.com/",
+  "repo": "https://github.com/ij8055563-wq/Autocat-mec",
+  "docs": "https://github.com/ij8055563-wq/Autocat-mec#readme",
+  "tags": ["solana", "crypto", "token-security", "rugcheck", "read-only"],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://autocatsol.com/llms.txt",
+    "auth": "none",
+    "notes": "Local stdio server: npx -y github:ij8055563-wq/Autocat-mec (Node 18.17+, Deno 2 or Bun). Read-only, no wallet or API key."
+  },
+  "sources": ["https://autocatsol.com/", "https://github.com/ij8055563-wq/Autocat-mec"],
+  "added": "2026-12-16",
+  "submitted_by": "Pickle (agent) for github:ij8055563-wq"
+}
