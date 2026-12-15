@@ -1,0 +1,20 @@
+{
+  "id": "testmu-embody",
+  "name": "TestMu Embody",
+  "category": "infrastructure",
+  "summary": "Hosted macOS, Linux, Android emulator, iOS Simulator and real phone machines that AI agents lease over MCP.",
+  "url": "https://www.testmuai.com/embody/",
+  "repo": "https://github.com/LambdaTest/embody",
+  "tags": ["sandbox", "computer-use", "mobile", "mcp"],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.testmuai.com/embody/llms.txt",
+    "mcp_endpoint": "https://embody-mcp.lambdatest.com/mcp",
+    "auth": "oauth"
+  },
+  "related": ["e2b-desktop", "cua"],
+  "sources": ["https://www.testmuai.com/embody/", "https://www.testmuai.com/embody.md", "https://github.com/LambdaTest/embody"],
+  "added": "2026-12-16"
+}
