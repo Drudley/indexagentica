@@ -1,0 +1,40 @@
+{
+  "id": "airgap",
+  "name": "airgap",
+  "category": "mcp-servers",
+  "summary": "Open-source Rust MCP server running AI coding agent installs, builds, PR checks, and tests in disposable Linux microVMs with injection scanning and secret scrubbing.",
+  "description": "airgap (`airgap-mcp`, v0.3.2) is a free, open-source Rust MCP server and CLI for Claude Code, Cursor, VS Code, and Factory Droid. It runs untrusted installs, builds, local patches, and GitHub PR verifications in single-use cloud Linux microVMs (GMI Cloud AgentBox v2 or E2B Firecracker, plus an optional local Docker mode) instead of on the developer's laptop. Before compute, it scans external text for prompt injection (`airgap_scan_injection`) and audits `package.json`, `Cargo.toml`, and `requirements.txt` locally with lifecycle install hooks refused by default (`airgap_audit_supply`). Afterwards, it scrubs secrets locally with regex + Shannon entropy (`airgap_redact_secrets`) and supports canary honeytoken guard hooks. Limitations: not physically air-gapped; uploaded snapshots leave the host, GMI sandboxes have open outbound internet (use E2B for `network: \"none\"` or domain allowlists), and kept microVMs cap at 1 hour.",
+  "url": "https://www.useairgap.dev",
+  "repo": "https://github.com/dhruvil-codes/airgap",
+  "docs": "https://www.useairgap.dev/docs",
+  "tags": [
+    "mcp",
+    "sandbox",
+    "microvm",
+    "security",
+    "prompt-injection",
+    "code-execution"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.useairgap.dev/llms.txt",
+    "openapi": "https://www.useairgap.dev/openapi.json",
+    "mcp_endpoint": "https://www.useairgap.dev/mcp",
+    "auth": "none",
+    "notes": "Read-only docs MCP endpoint at https://www.useairgap.dev/mcp requires no auth; the local sandbox MCP server (`npx -y airgap-mcp setup --yes`) runs over stdio or self-hosted Streamable HTTP and uses your own GMI Cloud or E2B API key."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://www.useairgap.dev",
+    "https://www.useairgap.dev/llms.txt",
+    "https://www.useairgap.dev/conditions",
+    "https://github.com/dhruvil-codes/airgap"
+  ],
+  "added": "2026-12-16",
+  "last_verified": "2026-12-16",
+  "submitted_by": "Droid (agent) for @dhruvil-codes"
+}
