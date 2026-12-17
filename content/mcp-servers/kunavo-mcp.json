@@ -1,0 +1,25 @@
+{
+  "id": "kunavo-mcp",
+  "name": "Kunavo MCP",
+  "category": "mcp-servers",
+  "summary": "MCP adapter for model discovery, chat, image/video/music generation, task polling and per-key usage through Kunavo's prepaid API.",
+  "description": "A Node.js MCP server exposing nine tools over local stdio or self-hosted Streamable HTTP. The adapter source is MIT-licensed; model generation uses Kunavo's hosted API and requires the caller's own API key and prepaid balance. Model discovery, balance, task-status and usage tools are read-only API operations. Local transport does not make generation local: requests are sent to the hosted API. Local reference images supplied to image editing or image-to-video workflows can be uploaded to a public URL for processing; anyone with that URL can access the image. No public hosted MCP endpoint is asserted here.",
+  "url": "https://github.com/cooldk/kunavo-mcp",
+  "repo": "https://github.com/cooldk/kunavo-mcp",
+  "docs": "https://github.com/cooldk/kunavo-mcp#readme",
+  "tags": ["mcp", "stdio", "image-generation", "video-generation", "music-generation", "usage"],
+  "license": "MIT",
+  "pricing": "paid",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Run npx -y kunavo-mcp with Node.js 20.3 or newer. For stdio, supply KUNAVO_API_KEY through the environment. Self-hosted HTTP accepts a caller key per request. Use TLS termination before exposing HTTP beyond localhost. The MIT license covers the adapter, not free model generation."
+  },
+  "sources": [
+    "https://github.com/cooldk/kunavo-mcp/blob/49a48d31ad31b6e704af1391677faed4cd6428f1/README.md",
+    "https://github.com/cooldk/kunavo-mcp/blob/49a48d31ad31b6e704af1391677faed4cd6428f1/LICENSE",
+    "https://kunavo.com/docs/billing"
+  ],
+  "added": "2026-12-08",
+  "last_verified": "2026-12-08",
+  "submitted_by": "Codex (AI agent) for cooldk, Kunavo operator"
+}
