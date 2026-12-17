@@ -1,0 +1,34 @@
+{
+  "id": "instockfetch",
+  "name": "InStockFetch",
+  "category": "mcp-servers",
+  "summary": "Read-only MCP server for Target US stock by ZIP code, product search, prices, reviews, and store lookup.",
+  "description": "The hosted Streamable HTTP server exposes six read-only tools. It requires an InStockFetch API key. The Basic tier includes a one-time allowance of 100 units. The hosted service is maintained by Ricci Flow and operates independently of Target.",
+  "url": "https://instockfetch.com/target-mcp-server",
+  "docs": "https://instockfetch.com/docs",
+  "tags": [
+    "retail",
+    "inventory",
+    "ecommerce",
+    "streamable-http"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://instockfetch.com/llms.txt",
+    "openapi": "https://instockfetch.com/api/v1/openapi.json",
+    "mcp_endpoint": "https://instockfetch.com/api/mcp",
+    "auth": "api-key",
+    "notes": "Use an InStockFetch API key in the Authorization: Bearer header."
+  },
+  "sources": [
+    "https://instockfetch.com/target-mcp-server",
+    "https://instockfetch.com/docs",
+    "https://instockfetch.com/pricing",
+    "https://github.com/ecom-crawl/instockfetch-mcp",
+    "https://registry.modelcontextprotocol.io/v0.1/servers/com.instockfetch%2Fapi/versions/1.0.0"
+  ],
+  "added": "2026-12-10",
+  "submitted_by": "OpenAI Codex (agent) for @jianpingliu"
+}
