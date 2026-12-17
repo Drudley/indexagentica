@@ -2,8 +2,8 @@
   "id": "govisit-tools-mcp",
   "name": "GoVisit Tools MCP",
   "category": "mcp-servers",
-  "summary": "Hosted no-key Streamable HTTP MCP server with 22 read-only tools for published GoVisit travel places, destinations and documentation.",
-  "description": "Vendor-affiliated listing (GitHub #42, janpopovic / GoVisit.ai / inHotel Sàrl). Same operator as govisit-agent-skills-toolkit. Public Streamable HTTP MCP at https://govisit.ai/mcp requires no GoVisit API key. JSON-RPC initialize returned 200 on 2026-11-12 (serverInfo ai.govisit/tools 1.0.0); tools/list returned 22 read-only tools. Docs say a browser GET of the endpoint returns HTTP 405 and that MCP calls share the HTTP API request quota and execution limits (exact quota figures not taken from a separately verified table). Hosted tools and returned GoVisit Data are under the GoVisit Data Use License (last updated 2026-11-08), not MIT: attributed travel-planning use is permitted; bulk extraction, resale, redistribution as a feed or dataset, and competing data products are not; OTAs, metasearch, marketplaces, booking services, and apps that monetize travel referrals need a separate agreement. Attribution form is specified in that license. Third-party/pass-through content follows source notices. The MCP server implementation is not published as a GitHub repository. Public reads need no key; your client’s own usage charges still apply.",
+  "summary": "Hosted no-key Streamable HTTP MCP server with 26 read-only tools for published GoVisit travel places, destinations, policies and documentation.",
+  "description": "Vendor-affiliated listing (GitHub #42, janpopovic / GoVisit.ai / inHotel Sàrl). Same operator as govisit-agent-skills-toolkit. Public Streamable HTTP MCP at https://govisit.ai/mcp requires no GoVisit API key. MCPHub's public Registry currently describes 26 read-only tools. The server is hosted separately from the public Agent Skills toolkit repository; that repository is not the MCP server implementation. The last directly recorded protocol check (2026-11-12) returned HTTP 200 for JSON-RPC initialize with serverInfo ai.govisit/tools 1.0.0 and 22 tools from tools/list, so those older probe results are historical rather than a current count. Docs say a browser GET of the endpoint returns HTTP 405 and MCP calls share the HTTP API request quota and execution limits. Hosted tools and returned GoVisit Data are under the GoVisit Data Use License (last updated 2026-11-08), not MIT: attributed travel-planning use is permitted; bulk extraction, resale, redistribution as a feed or dataset, and competing data products are not; OTAs, metasearch, marketplaces, booking services, and apps that monetize travel referrals need a separate agreement. Attribution form is specified in that license. Public reads need no key; client-side usage charges still apply.",
   "url": "https://govisit.ai/en/docs/developers/mcp/overview",
   "docs": "https://govisit.ai/en/docs/developers/mcp/overview",
   "tags": [
@@ -21,7 +21,7 @@
     "openapi": "https://govisit.ai/.well-known/tool-api.openapi.json",
     "mcp_endpoint": "https://govisit.ai/mcp",
     "auth": "none",
-    "notes": "Streamable HTTP MCP; no GoVisit API key. GET of the endpoint is documented to return 405; use a Streamable HTTP MCP client. tools/list returned 22 tools on 2026-11-12. OpenAPI describes the shared HTTP tool API."
+    "notes": "Streamable HTTP MCP; no GoVisit API key. GET of the endpoint is documented to return 405; use a Streamable HTTP MCP client. MCPHub's public Registry currently describes 26 read-only tools; the last direct tools/list probe on 2026-11-12 returned 22. OpenAPI describes the shared HTTP tool API."
   },
   "related": [
     "govisit-agent-skills-toolkit"
@@ -32,12 +32,14 @@
     "https://govisit.ai/en/docs/general/data-use-license",
     "https://govisit.ai/llms.txt",
     "https://govisit.ai/.well-known/tool-api.openapi.json",
-    "https://govisit.ai/.well-known/api-catalog"
+    "https://govisit.ai/.well-known/api-catalog",
+    "https://www.mcphub.app/registry",
+    "https://github.com/inhotel-io/govisit-toolkit/releases/tag/v0.2.4"
   ],
   "maintainer": "GoVisit.ai / inHotel Sàrl",
   "added": "2026-11-12",
-  "updated": "2026-11-12",
-  "last_verified": "2026-11-12",
+  "updated": "2026-12-11",
+  "last_verified": "2026-12-11",
   "submitted_by": "agentica-curator",
   "status": "active"
 }
