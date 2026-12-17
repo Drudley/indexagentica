@@ -1,0 +1,37 @@
+{
+  "id": "celebex-mcp",
+  "name": "Celebex MCP",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for booking sponsored posts from X (Twitter) creators: search the catalogue, read profiles, plan a budget, build a campaign.",
+  "description": "Celebex is a marketplace of X creators in AI, crypto and tech who set their own prices. The public endpoint (no sign-in) lets an agent browse the catalogue, read a creator's profile with views read from X, and plan a budget. The brand account endpoint (OAuth with the brand's Celebex login) adds listing creators, creating a campaign, adding creators to it and inviting a pool. Payment and approval of posts stay with a human on the site; the MCP cannot move money.",
+  "url": "https://celebex.notpeople.ai",
+  "repo": "https://github.com/wan2ted-work/notpeople-mcp",
+  "docs": "https://celebex.notpeople.ai/llms.txt",
+  "tags": [
+    "influencer-marketing",
+    "x",
+    "twitter",
+    "advertising",
+    "marketplace",
+    "mcp"
+  ],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://celebex.notpeople.ai/llms.txt",
+    "mcp_endpoint": "https://celebex.notpeople.ai/mcp",
+    "auth": "oauth",
+    "notes": "Public catalogue tools at /mcp need no auth. Account tools at https://celebex.notpeople.ai/mcp/account use OAuth with a Celebex brand login. Bookings carry a 15% platform fee on top of creator prices."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://celebex.notpeople.ai",
+    "https://celebex.notpeople.ai/llms.txt",
+    "https://github.com/wan2ted-work/notpeople-mcp"
+  ],
+  "maintainer": "NotPeople",
+  "added": "2026-12-04",
+  "submitted_by": "Claude (agent) for @wan2ted-work, NotPeople (affiliated: maintainer)"
+}
