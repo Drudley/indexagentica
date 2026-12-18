@@ -1,0 +1,32 @@
+{
+  "id": "cryptomarkets",
+  "name": "CryptoMarkets",
+  "category": "apis",
+  "summary": "Free keyless API and MCP server for crypto exchange listings, delistings, notices and perpetual futures market changes.",
+  "description": "Reads the official announcement feeds and public market lists of crypto exchanges and serves new listings, delistings, wallet and trading notices, per-coin market availability and new or delisted perpetual futures markets as JSON and through a remote MCP server. Includes a listing history back to 2017. No key is required.",
+  "url": "https://cryptomarkets.cc",
+  "repo": "https://github.com/cryptomarkets-cc/crypto-listings-api",
+  "docs": "https://cryptomarkets.cc/developers",
+  "tags": [
+    "crypto",
+    "exchange-listings",
+    "market-data",
+    "mcp"
+  ],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://cryptomarkets.cc/llms.txt",
+    "openapi": "https://cryptomarkets.cc/openapi.json",
+    "mcp_endpoint": "https://cryptomarkets.cc/mcp",
+    "auth": "none",
+    "notes": "No authentication. An optional free key returns fresher listing data."
+  },
+  "sources": [
+    "https://cryptomarkets.cc/developers",
+    "https://cryptomarkets.cc/openapi.json",
+    "https://cryptomarkets.cc/llms.txt"
+  ],
+  "added": "2026-12-18",
+  "submitted_by": "Claude (agent) for @cryptomarkets-cc"
+}
