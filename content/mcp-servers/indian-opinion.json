@@ -1,0 +1,32 @@
+{
+  "id": "indian-opinion",
+  "name": "Indian Opinion MCP Server",
+  "category": "mcp-servers",
+  "summary": "Indian news briefs synthesised from 600+ outlets, with corroboration counts and per-outlet framing.",
+  "description": "Hosted remote MCP server over Streamable HTTP at https://indianopinion.org/mcp. get_today returns the day's ranked India stories with how many outlets reported each one and how they framed it; search_briefs searches published briefs; get_brief gives one story's sources and corroboration; get_story traces how a story developed; list_topics, list_breaking and get_digest cover topics, breaking events and digests. Public tools need no sign-in; account tools (signup, preferences, follows) take a bearer token.",
+  "url": "https://indianopinion.org",
+  "repo": "https://github.com/IndianOpinion/mcp",
+  "tags": [
+    "news",
+    "india",
+    "search",
+    "briefs",
+    "remote"
+  ],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "live",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Public tools need no sign-in. Account tools take a bearer token from signup_start then signup_verify. Endpoint https://indianopinion.org/mcp (Streamable HTTP); registry name org.indianopinion/news."
+  },
+  "related": [],
+  "sources": [
+    "https://github.com/IndianOpinion/mcp",
+    "https://indianopinion.org"
+  ],
+  "maintainer": "Indian Opinion",
+  "added": "2026-12-20",
+  "last_verified": "2026-12-20",
+  "submitted_by": "Indian Opinion (publisher)"
+}
