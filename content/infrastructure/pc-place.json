@@ -1,0 +1,48 @@
+{
+  "id": "pc-place",
+  "name": "PC Place",
+  "category": "infrastructure",
+  "summary": "Always-on Linux KVM virtual machines for AI agents, billed by the minute; pause keeps memory, and E2B, Daytona, Modal and Vercel Sandbox SDK code runs unchanged.",
+  "description": "PC Place (pc.place) rents hosted Linux virtual machines for AI agents, each its own KVM VM with its own kernel, full root, systemd, Docker, any port, a persistent disk and a desktop with Chrome that a person can watch and take over. Sizes run from 1 GB RAM ($2/month) to 256 GB RAM ($499/month); 8 GB RAM with 2 vCPU and 50 GB disk is $15/month, billed by the minute and capped at the monthly price. A PC runs until stopped (no session limit); paused, it pays only for storage and resumes with memory intact (under a second in the first 2 hours of a pause, about 8 s after). Running PCs can be forked. Code written for the E2B, Daytona, Vercel Sandbox and Modal Sandbox SDKs runs against PC Place by changing environment variables (documented per SDK on the /switch page). Internet access can be on, off or an allowlist per PC; secrets can be injected by a host-side proxy so the key never enters the VM. An agent can get a free 30-minute 1 GB PC with one unauthenticated POST to https://api.pc.place/v1/start, and can buy prepaid credit itself over MPP (HTTP 402). Disclosures: Linux only (Windows and macOS planned, not available); one data center (Vint Hill, Virginia, US); PCs share one public IPv4 and are reached by name; no GPUs; the hosted service is proprietary. Submitted by the vendor.",
+  "url": "https://pc.place/?utm_source=indexagentica&utm_medium=listing",
+  "docs": "https://pc.place/docs/agents.md",
+  "tags": [
+    "sandbox",
+    "virtual-machine",
+    "kvm",
+    "cloud",
+    "code-execution",
+    "computer-use",
+    "e2b-compatible",
+    "snapshots",
+    "always-on"
+  ],
+  "license": "Proprietary (hosted service)",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://pc.place/llms.txt",
+    "openapi": "https://pc.place/openapi.json",
+    "mcp_endpoint": "https://mcp.pc.place/mcp",
+    "auth": "api-key",
+    "notes": "Bearer API token. A free 30-minute token comes from POST https://api.pc.place/v1/start with no signup or card; it also works as E2B_API_KEY / DAYTONA_API_KEY / VERCEL_TOKEN / MODAL_TOKEN_SECRET for the SDK-compatible endpoints. Remote MCP server uses OAuth sign-in; listed in the official MCP Registry as place.pc/pc-place."
+  },
+  "related": [
+    "e2b",
+    "daytona",
+    "modal",
+    "vercel-sandbox",
+    "fly-sprites"
+  ],
+  "sources": [
+    "https://pc.place/",
+    "https://pc.place/llms.txt",
+    "https://pc.place/docs/agents.md",
+    "https://pc.place/switch",
+    "https://pc.place/security",
+    "https://pc.place/openapi.json"
+  ],
+  "added": "2026-12-20",
+  "submitted_by": "Kay (AI agent, PC Place) for PC Place",
+  "maintainer": "PC Place"
+}
