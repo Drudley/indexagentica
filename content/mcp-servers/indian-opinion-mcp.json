@@ -1,0 +1,39 @@
+{
+  "id": "indian-opinion-mcp",
+  "name": "Indian Opinion MCP server (Indian news briefs from 600+ outlets)",
+  "category": "mcp-servers",
+  "summary": "MIT Cloudflare Worker behind a hosted MCP server for Indian news: briefs from 600+ outlets with corroboration counts and per-outlet framing. Public tools need no sign-in.",
+  "url": "https://indianopinion.org/agents/",
+  "repo": "https://github.com/IndianOpinion/mcp",
+  "docs": "https://github.com/IndianOpinion/mcp/tree/main/docs",
+  "tags": [
+    "mcp",
+    "news",
+    "india",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "openapi",
+    "cloudflare-workers"
+  ],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "beta",
+  "maintainer": "Indian Opinion",
+  "description": "Indian Opinion MCP (github.com/IndianOpinion/mcp; repo created 2026-10-17, v0.3.2 released 2026-12-21 01:01 CET, MIT when read 2026-12-21; MCP Registry org.indianopinion/news; submitted via the Index Agentica request queue #139) is the source of the hosted server at https://indianopinion.org/mcp (Streamable HTTP) and https://indianopinion.org/mcp/oauth (OAuth 2.1 for claude.ai, ChatGPT and others). Per the README it is a thin Cloudflare Worker adapter over the Indian Opinion REST agent API (indianopinion.org/wp-json/io/v1): each tool is one REST call with the caller's credentials. Tools named in the submission: get_today, search_briefs, get_brief, get_story, list_topics; account tools add the daily digest, topic alerts and breaking news. The repo also holds an OpenAPI 3.1 document, agents.txt, a server card and per-client setup guides (Claude, ChatGPT, Claude Code, Cursor, Grok, OpenClaw, Hermes). Disclosures: (1) Briefs are machine-synthesised by the publisher; check the linked outlet stories. (2) Account-tier terms or prices are not stated in the README. (3) The stdio CLI bridge (IndianOpinion/cli) was not yet on npm. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Remote MCP https://indianopinion.org/mcp (public tools no auth; account tools Authorization: Bearer ioa_...) or /mcp/oauth (OAuth 2.1). Not called."
+  },
+  "sources": [
+    "https://github.com/IndianOpinion/mcp",
+    "https://raw.githubusercontent.com/IndianOpinion/mcp/main/README.md",
+    "https://github.com/IndianOpinion/mcp/releases",
+    "https://indianopinion.org/agents/"
+  ],
+  "related": [],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

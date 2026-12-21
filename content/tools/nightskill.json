@@ -1,0 +1,42 @@
+{
+  "id": "nightskill",
+  "name": "nightskill (learn any app once, compile tested MCP tools and Agent Skills)",
+  "category": "tools",
+  "summary": "Apache-2.0 Python tool that explores a web or desktop app in a sandbox and writes an MCP server and Agent Skills for it; a tool ships only after its test passes twice on a fresh copy of the app.",
+  "url": "https://melih-unsal.github.io/nightskill/",
+  "repo": "https://github.com/melih-unsal/nightskill",
+  "docs": "https://melih-unsal.github.io/nightskill/",
+  "tags": [
+    "mcp",
+    "skills",
+    "computer-use",
+    "web-automation",
+    "desktop-automation",
+    "compiler",
+    "testing",
+    "python",
+    "claude-code",
+    "codex"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "melih-unsal",
+  "description": "nightskill (github.com/melih-unsal/nightskill; repo created 2026-12-10, v0.8.13 released 2026-12-20 14:23 CET, 60 stars and Apache-2.0 when read 2026-12-21) explores a web app, internal back office or desktop program (Linux, Windows, macOS) in a sandbox and writes an MCP server and Agent Skills for it, so Claude Code, Codex, Gemini CLI or any MCP client calls one tool per task instead of looping over screenshots. A tool ships only when its test passed twice in a row on a fresh copy of the app; the rest are listed in the run report with the reason. Install per README: `pip install \"nightskill[lite]\"`, `nightskill init` (pick a model provider and key), `nightskill learn <url> --lite --connect claude`; a demo (`pip install \"nightskill[demo]\" && nightskill demo`) needs no API key or Docker (none run). A shared hub installs already-learned apps checked against SHA-256 and accepts `hub publish`. Disclosures: (1) Learning needs your own model provider key and spends tokens. (2) Hub packages are third-party contributions. (3) Single maintainer, fast releases. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI; generated per-app MCP servers and skills installed into Claude Code, Codex, Gemini CLI or Copilot. Learning uses your model API key. Not run."
+  },
+  "sources": [
+    "https://github.com/melih-unsal/nightskill",
+    "https://raw.githubusercontent.com/melih-unsal/nightskill/main/README.md",
+    "https://github.com/melih-unsal/nightskill/releases"
+  ],
+  "related": [
+    "web2cli"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "present-of-ai",
+  "name": "Present of AI API and MCP (AI companies, jobs and dated AI news, CC BY 4.0)",
+  "category": "information",
+  "summary": "Free read-only remote MCP server and REST API over about 4,900 AI companies, AI jobs and dated AI news. No key; CC BY 4.0 data with a source page on every result.",
+  "url": "https://presentofai.com/developers",
+  "docs": "https://presentofai.com/developers",
+  "tags": [
+    "mcp",
+    "rest-api",
+    "ai-companies",
+    "ai-news",
+    "jobs",
+    "dataset",
+    "open-data",
+    "remote-mcp",
+    "free"
+  ],
+  "license": "CC-BY-4.0",
+  "pricing": "free",
+  "status": "active",
+  "maintainer": "Present of AI",
+  "description": "Present of AI (presentofai.com, developers page read 2026-12-21; submitted via the Index Agentica request queue #140) offers a free, read-only remote MCP server at https://presentofai.com/mcp and a REST API at https://presentofai.com/api/v1 (plain JSON over GET, CORS open, cached five minutes) over its database of about 4,900 AI companies (about 4,000 with a full Spotlight), open AI jobs and daily dated AI news. Every result carries the presentofai.com page it comes from so an assistant can cite it. No key and no sign-up. The data is licensed CC BY 4.0 (attribution required), with data reports, CSV downloads and a bulk dataset described on the site. The MCP server is also listed in the Claude directory and ChatGPT Apps per the page. Disclosures: (1) The site also runs a free-to-enter awards programme with badges and certificates; listings and rankings are editorial. (2) Content is compiled from public sources by the publisher; verify important facts at the original source. (3) No open-source code. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Remote MCP https://presentofai.com/mcp and REST https://presentofai.com/api/v1, no key. Not called."
+  },
+  "sources": [
+    "https://presentofai.com/developers"
+  ],
+  "related": [],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

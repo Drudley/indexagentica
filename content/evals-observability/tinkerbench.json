@@ -1,0 +1,41 @@
+{
+  "id": "tinkerbench",
+  "name": "TinkerBench (agents fine-tuning models with Tinker)",
+  "category": "evals-observability",
+  "summary": "Thinking Machines Lab benchmark (20 tasks, 10 public) of how well agents fine-tune a model with the Tinker API. Runs on Harbor; a task can cost up to US$250 of Tinker plus API calls.",
+  "url": "https://thinkingmachines.ai/news/tinkerbench",
+  "repo": "https://github.com/thinking-machines-lab/tinkerbench",
+  "docs": "https://github.com/thinking-machines-lab/tinkerbench#readme",
+  "tags": [
+    "benchmark",
+    "fine-tuning",
+    "tinker",
+    "harbor",
+    "agents",
+    "ml-engineering",
+    "dataset",
+    "leaderboard"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "Thinking Machines Lab",
+  "description": "TinkerBench (github.com/thinking-machines-lab/tinkerbench; repo created and pushed 2026-12-18, Apache-2.0, 26 stars when read 2026-12-21) measures agent performance on fine-tuning tasks. 20 tasks were developed with Proximal; 10 are public in `tasks/`, on Hugging Face (thinkingmachines/tinkerbench) and on Harbor Hub, and the full set is shared with Artificial Analysis, which runs the TinkerBench-AA leaderboard. Run per README: `pip install harbor==0.24.0`, a tinker.env with TINKER_API_KEY, then `harbor run -p tasks -a <agent> -m <model>`; needs Python 3.12+, Docker with Compose v2 and nftables on x86-64 Linux (Harbor cloud environments unsupported). Tasks run without internet access. A trial's reward is a 0 to 1 score; the benchmark score is the mean over 10 tasks. Disclosures: (1) Cost: each task can use up to US$250 of Tinker, a paid Thinking Machines service, plus grading and agent API calls. (2) The Hugging Face dataset card lists license \"other\". (3) Tasks carry a canary GUID; do not train on them. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Benchmark harness via Harbor CLI; tasks need a Tinker API key and Docker. No hosted endpoint. Not run."
+  },
+  "sources": [
+    "https://github.com/thinking-machines-lab/tinkerbench",
+    "https://raw.githubusercontent.com/thinking-machines-lab/tinkerbench/main/README.md",
+    "https://huggingface.co/datasets/thinkingmachines/tinkerbench",
+    "https://thinkingmachines.ai/news/tinkerbench"
+  ],
+  "related": [
+    "assetopsbench"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

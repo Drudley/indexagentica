@@ -1,0 +1,38 @@
+{
+  "id": "pdd-kit",
+  "name": "PDD Kit (GitHub Next proof-driven development skills for coding agents)",
+  "category": "skills",
+  "summary": "MIT kit from GitHub Next giving coding agents formal-verification skills: turn described behaviour into a spec, prove the code meets it, run a verifier, and add the checks to CI.",
+  "url": "https://github.com/githubnext/pdd-kit",
+  "repo": "https://github.com/githubnext/pdd-kit",
+  "docs": "https://github.com/githubnext/pdd-kit/tree/main/docs",
+  "tags": [
+    "skills",
+    "formal-verification",
+    "proofs",
+    "coding-agents",
+    "ci",
+    "github-next",
+    "specs",
+    "testing"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "GitHub Next",
+  "description": "PDD Kit (github.com/githubnext/pdd-kit; repo created 2026-12-09, release 0.0.15 on 2026-12-21 04:10 CET, 462 stars and MIT when read 2026-12-21) gives a coding agent skills and tools for proof-driven development: the agent helps turn a description of what code should do into logical rules, writes proofs that the code satisfies them, runs a verifier, and adds the checks to CI. The README walk-through uses a shipping-fee rule where two independent agents look for cases where the proof passes but behaviour is still wrong; results are labelled (e.g. Proven = passed for every input the spec covers, under stated assumptions). Install per README: `curl -fsSL https://raw.githubusercontent.com/githubnext/pdd-kit/main/scripts/install.sh | bash` (PowerShell variant for Windows) downloads a public release for your user account with prebuilt native modules for macOS, Linux and Windows on x64/arm64; no GitHub sign-in or admin rights (not run). Disclosures: (1) GitHub Next is a research group; 0.0.x releases ship almost daily. (2) The installer is a pipe-to-shell script; review it first. Supported languages and agents are listed in the repo docs. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Agent skills plus local verifier tooling installed per user by scripts/install.sh or install.ps1. Not run."
+  },
+  "sources": [
+    "https://github.com/githubnext/pdd-kit",
+    "https://raw.githubusercontent.com/githubnext/pdd-kit/main/README.md",
+    "https://github.com/githubnext/pdd-kit/releases"
+  ],
+  "related": [],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

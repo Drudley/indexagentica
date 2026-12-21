@@ -1,0 +1,44 @@
+{
+  "id": "cocomem",
+  "name": "cocomem (search over coding agents' own session logs)",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 local tool from CocoIndex that indexes the session logs coding agents already write (Claude Code, Codex, Gemini CLI, Cursor and more) and lets them search it over MCP. No model.",
+  "url": "https://cocoindex.io/blogs/cocomem/",
+  "repo": "https://github.com/cocoindex-io/cocomem",
+  "docs": "https://github.com/cocoindex-io/cocomem#readme",
+  "tags": [
+    "memory",
+    "mcp",
+    "coding-agents",
+    "session-history",
+    "search",
+    "local",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "cursor"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "CocoIndex",
+  "description": "cocomem (github.com/cocoindex-io/cocomem; repo created 2026-12-07, v0.1.5 released 2026-12-15 08:35 CET, 37 stars and Apache-2.0 when read 2026-12-21; MCP Registry name io.github.cocoindex-io/cocomem) treats the raw session log as memory. Claude Code, Codex and other agents already write every prompt, answer and tool call to disk; cocomem indexes those logs on your machine with no model and exposes a search tool. Install per README: `uv tool install cocomem`, `cocomem init` to build the index, then `cocomem install <agent>`, which adds an MCP server, a skill or hooks and an instructions section depending on the agent (Claude Code plugin and Gemini CLI extension also offered; none run). Supported log locations listed: ~/.codex/sessions, ~/.gemini/tmp/*/chats, opencode.db, Cursor state.vscdb, Antigravity brain logs. Disclosures: (1) Benchmarks are the vendor's own (LongMemEval V1-S/M, BEAM 1M/10M with Sonnet 5.5 and Opus 5.5), e.g. LongMemEval V1-S Sonnet 12.0 without to 56.3 with cocomem. (2) It reads your full agent transcripts locally, which may contain secrets. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP server / skill / hooks added by `cocomem install <agent>`; index built locally from agent log files. Not run."
+  },
+  "sources": [
+    "https://github.com/cocoindex-io/cocomem",
+    "https://raw.githubusercontent.com/cocoindex-io/cocomem/main/README.md",
+    "https://github.com/cocoindex-io/cocomem/releases",
+    "https://cocoindex.io/blogs/cocomem/"
+  ],
+  "related": [
+    "lore-coding-memory",
+    "mindforge"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

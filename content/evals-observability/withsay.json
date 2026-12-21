@@ -1,0 +1,43 @@
+{
+  "id": "withsay",
+  "name": "Withsay (check what an agent says it did against what happened)",
+  "category": "evals-observability",
+  "summary": "Apache-2.0 Rust CLI with Python/TypeScript clients that checks an agent's claims against its tool calls, Git, files and test re-runs, and prints a VERIFIED or CONTRADICTED receipt.",
+  "url": "https://withsay.ai/",
+  "repo": "https://github.com/withsay-ai/withsay",
+  "docs": "https://withsay.ai/docs/",
+  "tags": [
+    "verification",
+    "agent-claims",
+    "receipts",
+    "git",
+    "testing",
+    "cli",
+    "rust",
+    "python",
+    "typescript",
+    "opentelemetry"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "withsay-ai",
+  "description": "Withsay (github.com/withsay-ai/withsay; repo created 2026-12-12, v0.1.1 released 2026-12-14 16:21 CET, 102 stars and Apache-2.0 when read 2026-12-21) checks what an AI agent says it did against what actually happened: its own tool calls, Git, the file system and a re-run of the tests. Example from the README: `withsay check \"pushed to origin/main\"` returns CONTRADICTED (exit 2) until main is on the remote, then VERIFIED (exit 0). Install per README: release install.sh, `cargo install withsay --locked` (Rust 1.95+), plus `pip install withsay` (Python 3.10+) or `npm install withsay` (Node 20+) client libraries that talk to the local binary; it needs Git and no API key (none run). Integrations are documented for agent frameworks and OpenTelemetry traces. The README also describes an Unlearn feature that withholds a named record (a retired price, an old clause) from files, prompts, memory stores and tool results. Disclosures: (1) New project (v0.1.x). (2) The README states no hosted service or pricing; withsay.ai hosts docs. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI (`withsay check \"<claim>\"`, exit codes 0/2) and Python/TypeScript client libraries; needs Git, no API key. Not run."
+  },
+  "sources": [
+    "https://github.com/withsay-ai/withsay",
+    "https://raw.githubusercontent.com/withsay-ai/withsay/main/README.md",
+    "https://github.com/withsay-ai/withsay/releases",
+    "https://withsay.ai/docs/"
+  ],
+  "related": [
+    "evidencequest"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

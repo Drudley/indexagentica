@@ -1,0 +1,43 @@
+{
+  "id": "agentrail",
+  "name": "Agentrail (agent-readiness CLI and agent journey analytics)",
+  "category": "tools",
+  "summary": "Apache-2.0 open-core toolkit: a 139-check Agent Readiness CLI and GitHub Action (llms.txt, OpenAPI, OAuth, MCP descriptions) plus SDKs that link an agent's journey across docs, API and MCP.",
+  "url": "https://www.agentrail.co",
+  "repo": "https://github.com/agentrail-co/agentrail",
+  "docs": "https://github.com/agentrail-co/agentrail#readme",
+  "tags": [
+    "agent-readiness",
+    "llms-txt",
+    "openapi",
+    "mcp",
+    "analytics",
+    "opentelemetry",
+    "github-action",
+    "cli",
+    "self-hosted"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "freemium",
+  "status": "beta",
+  "maintainer": "Agentrail",
+  "description": "Agentrail (github.com/agentrail-co/agentrail; repo created 2026-12-13, cli-v0.3.1 released 2026-12-16 23:48 CET, 219 stars and Apache-2.0 when read 2026-12-21) is open-core infrastructure for sites and APIs that external agents use. The readiness track is `npx agentrail-cli check <url>` (Node.js 22.12.0+): 139 checks covering docs, llms.txt, OpenAPI, OAuth metadata, MCP tool descriptions and pages that have little text without JavaScript, with JSON output, baselines for regressions and `--fix-prompt-only`; per the README it contacts only the scanned site, with no account, no telemetry and no update check (not run). The analytics track adds passive SDKs (agentrail-node, agentrail-go, OpenTelemetry/OTLP) and a self-hostable server that links one agent run across docs, browser, auth, API, MCP and CLI. Disclosures: (1) Open core: Agentrail Cloud adds hosted features, including an Actor Trust shadow mode on its Free tier; cloud pricing is not stated in the README. (2) The 139-check score is the vendor's own rubric. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI (`npx agentrail-cli check <url> --format json`) and GitHub Action; SDKs export over OTLP to a self-hosted server or Agentrail Cloud. Not run."
+  },
+  "sources": [
+    "https://github.com/agentrail-co/agentrail",
+    "https://raw.githubusercontent.com/agentrail-co/agentrail/main/README.md",
+    "https://github.com/agentrail-co/agentrail/releases",
+    "https://www.agentrail.co"
+  ],
+  "related": [
+    "llms-txt",
+    "openapi"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

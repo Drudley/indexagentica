@@ -1,0 +1,39 @@
+{
+  "id": "openskydive",
+  "name": "OpenSkydive (background MCP computer use on macOS and Windows)",
+  "category": "mcp-servers",
+  "summary": "MIT local service giving any MCP agent background computer use on macOS (Windows 11 preview), several cursors at once, local step checks and vision on a model you choose. Optional paid plan.",
+  "url": "https://openskydive.bot/",
+  "repo": "https://github.com/Mars-CRM-Agent/OpenSkydive",
+  "docs": "https://github.com/Mars-CRM-Agent/OpenSkydive#readme",
+  "tags": [
+    "mcp",
+    "computer-use",
+    "macos",
+    "windows",
+    "desktop-automation",
+    "vision",
+    "local",
+    "multi-cursor"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "status": "beta",
+  "maintainer": "Mars-CRM-Agent",
+  "description": "OpenSkydive (github.com/Mars-CRM-Agent/OpenSkydive; repo created 2026-12-15, v0.1.34 released 2026-12-21 03:32 CET, 171 stars and MIT when read 2026-12-21) is a local service with an MCP endpoint that gives any AI agent background computer use on macOS (available) and Windows 11 (preview; Linux planned). Several MCP clients can each drive their own cursor at once. Steps are checked locally (accessibility text, frame hashes or a small local vision model), and vision runs on any OpenAI-compatible endpoint with image input, including local models. Install: Windows installer from releases, or `git clone` plus `npm install` (not run). Disclosures: (1) One documented mode drives the computer-use runtime shipped with the ChatGPT desktop app (signed by OpenAI), launched directly from the installed app; see the repo NOTICE.md, and check that this fits OpenAI's terms. (2) Optional hosted plan for vision credits: Starter US$1.9, Pro US$26.9, Max US$100 a month with 300, 4,500 and 18,000 credits; connecting an agent over MCP is free on every plan. (3) Vendor benchmark: headless Claude pixel-only task median 3 turns vs 7 and $0.17 vs $0.43 (4 runs each). (4) Full desktop control: grant only to agents you trust. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local MCP endpoint from the OpenSkydive service on the controlled machine; vision via your own OpenAI-compatible endpoint or the optional hosted plan. Not run."
+  },
+  "sources": [
+    "https://github.com/Mars-CRM-Agent/OpenSkydive",
+    "https://raw.githubusercontent.com/Mars-CRM-Agent/OpenSkydive/main/README.md",
+    "https://github.com/Mars-CRM-Agent/OpenSkydive/releases",
+    "https://openskydive.bot/pricing.html"
+  ],
+  "related": [],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}

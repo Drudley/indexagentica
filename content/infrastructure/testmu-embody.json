@@ -1,0 +1,44 @@
+{
+  "id": "testmu-embody",
+  "name": "TestMu Embody (real phones, emulators, macOS VMs and cloud Chrome for agents)",
+  "category": "infrastructure",
+  "summary": "Hosted MCP server from TestMu AI (LambdaTest) that leases real phones, emulators, an iOS Simulator on macOS, Linux desktops or cloud Chrome to an agent, then wipes them. Credit-based, free trial.",
+  "url": "https://www.testmuai.com/embody/",
+  "repo": "https://github.com/LambdaTest/embody",
+  "docs": "https://github.com/LambdaTest/embody#readme",
+  "tags": [
+    "mcp",
+    "sandbox",
+    "mobile",
+    "ios",
+    "android",
+    "browser",
+    "cdp",
+    "device-cloud",
+    "computer-use",
+    "skills"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "freemium",
+  "status": "beta",
+  "maintainer": "TestMu AI (LambdaTest)",
+  "description": "TestMu Embody (github.com/LambdaTest/embody; repo created 2026-12-14, v0.1.1 released 2026-12-15 13:41 CET, 111 stars and Apache-2.0 when read 2026-12-21) gives an agent its own machine: a real iPhone or Android phone, an Android emulator, the iOS Simulator on a macOS VM, a Linux desktop, or a cloud Chrome browser. Machines are reached through a hosted Streamable HTTP MCP server (MCP Registry com.testmuai/embody at https://embody-mcp.lambdatest.com/mcp) with tools such as lease_get, exec, file_transfer, simulator, app_upload/app_control, device_logs and record; web-only work uses the embody-browser skill, which connects Playwright or Puppeteer to cloud Chrome over CDP. `npx @testmuai/embody` adds the server to Claude Code, Cursor, VS Code, Codex CLI and Gemini CLI and installs the skills (not run). Disclosures: (1) The repository holds the client, CLI and skills; the devices and MCP server are a hosted commercial service. (2) Per the README, installation uses no credits; with no account an agent can start a free trial after asking you (60 minutes and 100 credits on the Android emulator), and the free plan includes Embody credits; paid usage beyond that is not priced in the README. (3) Real phones come from a shared pool and can queue. (4) Sessions are wiped on release, per the vendor. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Hosted MCP at https://embody-mcp.lambdatest.com/mcp (browser sign-in, or LT_USERNAME / LT_ACCESS_KEY via `npx -y @testmuai/embody mcp`); cloud Chrome over CDP via the embody-browser skill. Not called."
+  },
+  "sources": [
+    "https://github.com/LambdaTest/embody",
+    "https://raw.githubusercontent.com/LambdaTest/embody/main/README.md",
+    "https://github.com/LambdaTest/embody/releases",
+    "https://www.testmuai.com/embody/"
+  ],
+  "related": [
+    "playwright-mcp",
+    "cube-sandbox"
+  ],
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "agentica-curator"
+}
