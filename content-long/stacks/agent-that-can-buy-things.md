@@ -15,7 +15,7 @@ components:
     why: "Pay per request for HTTP APIs and MCP tools: the server answers 402 with a price, the agent signs a stablecoin payment and retries. SDKs default to USD stablecoins and a $1 cap per payment."
   - role: Agent wallet
     entry: coinbase-agentic-wallet
-    why: "A wallet built for agents, as the awal CLI with skills or as an MCP server (npx @coinbase/payments-mcp), that pays x402 services with guardrails such as a per-call maximum amount."
+    why: "A wallet built for agents, as the awal CLI with skills or as an MCP server (npx @coinbase/payments-mcp), that pays x402 services with guardrails such as a per-call maximum amount. Coinbase says Agentic Wallet (Payments MCP) and awal are being retired in favour of Wallet MCP, a different wallet; withdraw old funds by January 15, 2027 (checked 2026-12-21)."
   - role: Settlement currency
     entry: usdc
     why: "The stablecoin most x402 services price in. Fund the agent's wallet with only what it may spend, and test on Base Sepolia with faucet USDC first."
@@ -43,14 +43,14 @@ components:
 tags: [payments, agent-commerce, x402, stablecoins, cards, guardrails]
 entries: [claude-agent-sdk, x402, coinbase-agentic-wallet, usdc, x402-bazaar, cdp-x402, stripe-issuing-for-agents, agentic-commerce-protocol, universal-commerce-protocol, agent-payments-protocol, stripe-agentic-commerce, machine-payments-protocol, browserbase, langfuse]
 sources:
+  - title: "Coinbase CDP, Wallet MCP (migrate from Payments MCP; Agentic Wallet and awal being retired)"
+    url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp
+    accessed: 2026-12-21
   - title: x402 Protocol Specification v2
     url: https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md
     accessed: 2026-10-02
   - title: x402 docs, Quickstart for Buyers
     url: https://docs.x402.org/getting-started/quickstart-for-buyers
-    accessed: 2026-10-02
-  - title: Coinbase CDP, Agentic Wallet overview
-    url: https://docs.cdp.coinbase.com/agentic-wallet/welcome
     accessed: 2026-10-02
   - title: x402 docs, Bazaar (Discovery Layer)
     url: https://docs.x402.org/extensions/bazaar

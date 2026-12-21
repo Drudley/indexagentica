@@ -14,6 +14,9 @@ prerequisites:
 tags: [x402, payments, stablecoins, usdc, http-402, agent-commerce]
 entries: [x402, cdp-x402, x402-bazaar, usdc, coinbase-agentic-wallet, coinbase-agentic-wallet-skills, pay-sh, a2a-x402, model-context-protocol, machine-payments-protocol, l402]
 sources:
+  - title: "Coinbase CDP, Wallet MCP (migrate from Payments MCP; Agentic Wallet and awal being retired)"
+    url: https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp
+    accessed: 2026-12-21
   - title: x402 Protocol Specification v2 (x402-foundation/x402)
     url: https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md
     accessed: 2026-10-02
@@ -40,9 +43,6 @@ sources:
     accessed: 2026-10-02
   - title: Coinbase CDP, CDP Facilitator (networks, schemes, pricing)
     url: https://docs.cdp.coinbase.com/x402/seller/facilitator
-    accessed: 2026-10-02
-  - title: Coinbase CDP, Agentic Wallet overview
-    url: https://docs.cdp.coinbase.com/agentic-wallet/welcome
     accessed: 2026-10-02
   - title: coinbase/agentic-wallet-skills, x402-pay reference
     url: https://github.com/coinbase/agentic-wallet-skills/blob/main/skills/agentic-wallet/references/x402-pay.md
@@ -215,7 +215,7 @@ Setting `spendControls: false` removes every check, so don't do that in an auton
 
 ## Option B: let the agent pay without writing code
 
-- **[Coinbase Agentic Wallet](entry:coinbase-agentic-wallet)** has two modes. The MCP server (`npx @coinbase/payments-mcp`) works with MCP clients such as Claude, Codex and Gemini and can discover and pay for x402 services, but it cannot send or trade. The `awal` CLI plus [skills](entry:coinbase-agentic-wallet-skills) (`npx skills add coinbase/agentic-wallet-skills`) also sends and trades. Its pay command takes a ceiling in USDC atomic units:
+- **[Coinbase Agentic Wallet](entry:coinbase-agentic-wallet)** has two modes. The MCP server (`npx @coinbase/payments-mcp`) works with MCP clients such as Claude, Codex and Gemini and can discover and pay for x402 services, but it cannot send or trade. The `awal` CLI plus [skills](entry:coinbase-agentic-wallet-skills) (`npx skills add coinbase/agentic-wallet-skills`) also sends and trades. Its pay command takes a ceiling in USDC atomic units: **Retirement note (checked 2026-12-21):** Coinbase says Agentic Wallet (also called Payments MCP) and the awal CLI are being retired and replaced by [Wallet MCP](https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp); Wallet MCP is a different wallet, and the deadline to withdraw funds from the old one is January 15, 2027. Do not start new setups on awal or payments-mcp.
 
 ```bash
 npx awal@2.12.1 x402 pay https://example.com/api/data --max-amount 100000   # at most $0.10

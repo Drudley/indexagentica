@@ -204,7 +204,7 @@ A paid tool is still a remote tool. Its description, its price and its output co
 3. `onPaymentRequested` compares network, asset, payee and amount against values you wrote down, and refuses when more than one option is offered unless you chose one deliberately.
 4. Your own code tracks cumulative spend.
 5. You tested what happens on refusal (the thrown error), on a settlement failure and on a server that changes its price between calls, on the test network.
-6. For wallets and CLIs that already enforce limits for you, see [Coinbase Agentic Wallet](entry:coinbase-agentic-wallet) and [pay.sh](entry:pay-sh); for the broader landscape, [agent payment rails](comparison:agent-payment-rails).
+6. For wallets and CLIs that already enforce limits for you, see [pay.sh](entry:pay-sh) (Coinbase Agentic Wallet and awal are being retired in favour of Wallet MCP, per Coinbase docs checked 2026-12-21); for the broader landscape, [agent payment rails](comparison:agent-payment-rails).
 
 ## What this guide does not cover
 

@@ -38,7 +38,7 @@ rows:
     Latest release: "rust-v0.160.0 (2026-10-01)"
   gemini-cli:
     License: Apache-2.0
-    Models and access: "Gemini models; free tier with a personal Google account (60 requests/min, 1,000/day), API key or Vertex AI"
+    Models and access: "Gemini models via Gemini Code Assist Standard / Enterprise, legacy paid API or Vertex keys; per the README (2026-12-21 check) free and Google AI Pro / Ultra access moved to Antigravity CLI on June 18, 2026"
     Instruction files: "GEMINI.md by default; context file name configurable (e.g. AGENTS.md)"
     Sandbox and approvals: "Opt-in sandbox (-s or GEMINI_SANDBOX): macOS Seatbelt, Docker, Podman, gVisor (runsc) or LXC"
     Headless mode: gemini -p
@@ -90,7 +90,7 @@ rows:
     MCP: Not documented
     Agent Skills: Not documented
     Latest release: "v0.86.0 (2025-08-09)"
-verdict: "Pick by model access first: Claude Code for Claude, Codex CLI for a ChatGPT plan, Gemini CLI for a free tier, Copilot CLI if your org already pays for Copilot, and OpenCode, Cline or goose to bring your own provider. For unattended runs, Codex CLI has the strictest out-of-the-box sandbox; Claude Code's and Gemini CLI's are strong but opt-in, and Cline's CLI auto-approves by default. Aider is still useful for git-centric pair programming but has had no release since August 2025."
+verdict: "Pick by model access first: Claude Code for Claude, Codex CLI for a ChatGPT plan, Gemini CLI for Gemini Code Assist on Google Cloud (free personal access moved to Antigravity CLI), Copilot CLI if your org already pays for Copilot, and OpenCode, Cline or goose to bring your own provider. For unattended runs, Codex CLI has the strictest out-of-the-box sandbox; Claude Code's and Gemini CLI's are strong but opt-in, and Cline's CLI auto-approves by default. Aider is still useful for git-centric pair programming but has had no release since August 2025."
 sources:
   - title: Claude Code docs, Set up Claude Code
     url: https://code.claude.com/docs/en/setup

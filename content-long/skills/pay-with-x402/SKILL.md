@@ -60,6 +60,8 @@ Choose the first option that is available.
 
 ### A. The Coinbase awal CLI (wallet already set up)
 
+Note (2026-12-21): Coinbase is retiring awal and Agentic Wallet (Payments MCP) in favour of Wallet MCP, a different wallet; withdraw funds from the old wallet by January 15, 2027. Use this only for an existing setup.
+
 ```bash
 npx awal@2.12.1 status                      # must be signed in
 npx awal@2.12.1 x402 pay "$URL" --max-amount 100000 --json   # ceiling $0.10 in USDC atomic units

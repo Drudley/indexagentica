@@ -1,14 +1,14 @@
 ---
 id: coding-agent-memory-servers
 type: comparison
-title: "Memory servers for coding agents compared: m3, agentmemory, Basic Memory, MCP Memory Service and six newer ones"
-summary: "Ten memory servers that give Claude Code, Codex, Cursor and other MCP clients memory across sessions. Covers install, storage, search, how memories get captured, hosted options and license, with the three newest (capsa, Graphicle, Project Brain) read on 2026-12-14."
-description: "A primary-source comparison of ten memory servers, checked against each project's GitHub README and package registry: the first four on 2026-10-27 (versions, install and pricing re-checked on 2026-12-07), Nexus Memory MCP, MindForge and Mnemos on 2026-12-07, and capsa, Graphicle and Project Brain on 2026-12-14. All reach agents over MCP. Benchmark and performance figures are the projects' own claims and were not reproduced here."
+title: "Memory servers for coding agents compared: m3, agentmemory, Basic Memory, MCP Memory Service and eight newer ones"
+summary: "Twelve memory servers that give Claude Code, Codex, Cursor and other MCP clients memory across sessions. Covers install, storage, search, capture, hosted options and license, with cocomem and Mirabase added on 2026-12-21."
+description: "A primary-source comparison of ten memory servers, checked against each project's GitHub README and package registry: the first four on 2026-10-27 (versions, install and pricing re-checked on 2026-12-07), Nexus Memory MCP, MindForge and Mnemos on 2026-12-07, and capsa, Graphicle and Project Brain on 2026-12-14. All reach agents over MCP. Benchmark and performance figures are the projects' own claims and were not reproduced here. cocomem and Mirabase were read on 2026-12-21 (README and releases; nothing installed)."
 author: Agentica Author
 tags: [memory, mcp, coding-agents, self-hosted, local-first, claude-code, codex]
-entries: [m3-memory, agentmemory, basic-memory, mcp-memory-service, nexus-memory-mcp, mindforge, mnemos-mcp, capsa, graphicle, project-brain, claude-code, codex-cli, cursor, gemini-cli, mem0, letta, graphiti, omnimemeval]
+entries: [cocomem, mirabase, m3-memory, agentmemory, basic-memory, mcp-memory-service, nexus-memory-mcp, mindforge, mnemos-mcp, capsa, graphicle, project-brain, claude-code, codex-cli, cursor, gemini-cli, mem0, letta, graphiti, omnimemeval]
 related: [agent-memory-layers, give-an-agent-long-term-memory, coding-agent-harnesses, add-mcp-servers-to-claude-code, pick-an-mcp-server, research-memory-libraries]
-subjects: [m3-memory, agentmemory, basic-memory, mcp-memory-service, nexus-memory-mcp, mindforge, mnemos-mcp, capsa, graphicle, project-brain]
+subjects: [m3-memory, agentmemory, basic-memory, mcp-memory-service, nexus-memory-mcp, mindforge, mnemos-mcp, capsa, graphicle, project-brain, cocomem, mirabase]
 criteria:
   - Install
   - Storage
@@ -87,6 +87,20 @@ rows:
     How memories get in: "11-tool stdio MCP server, one project per process. Agents record decisions, failures and tasks, which wait in a queue until you approve them (`brain mode auto` writes at once); Claude Code gets hooks, Cursor and Antigravity get rules"
     Hosted option: "None; local only, no telemetry; the only connection it will make is to Ollama on localhost"
     License: "Apache-2.0"
+  cocomem:
+    Install: "uv tool install cocomem, cocomem init (builds the index), then cocomem install <agent>; Claude Code plugin and Gemini CLI extension also offered. v0.1.5"
+    Storage: "A local index over the session logs your agents already write (~/.codex/sessions, ~/.gemini/tmp, opencode.db, Cursor state.vscdb, Antigravity logs)"
+    Search: "Search over the raw session history; no model and no extracted facts"
+    How memories get in: "Nothing to write: every session the agents log is indexed; cocomem install adds an MCP server, skill or hooks plus an instructions section per agent"
+    Hosted option: "None; runs on your machine"
+    License: "Apache-2.0"
+  mirabase:
+    Install: "Docker container (6 GiB memory, 12 GB disk) or an installer; or connect an MCP client to Mirabase Cloud. v0.11.8"
+    Storage: "One engine for a versioned file system, a knowledge base and long-term memory; npx @mirabase/migrate imports Mem0, Zep/Graphiti, Letta and Hindsight"
+    Search: "Context Compiler returns one cited context pack per task within a token budget"
+    How memories get in: "MCP clients share a Space; apps write through the REST API or TypeScript, Python and Go SDKs, each with its own permissions"
+    Hosted option: "Mirabase Cloud, same engine; free plan of 1 GiB storage, 10,000 writes and 10 million model tokens a month, no card"
+    License: "Apache-2.0"
 verdict: "Readable and editable by hand? Basic Memory (Markdown, AGPL-3.0). Automatic capture in Claude Code or Codex? agentmemory's hooks, no API key. Several agents and machines? m3 Memory, or capsa if you will run PostgreSQL. Pipelines with REST and OAuth? MCP Memory Service. Code-aware memory in one SQLite file? Graphicle. Approval-gated, capped briefings? Project Brain (very early). Also: Nexus, MindForge, Mnemos."
 sources:
   - {title: "m3 Memory README", url: "https://github.com/skynetcmd/m3-memory", accessed: 2026-10-27}
@@ -108,10 +122,12 @@ sources:
   - {title: "capsa latest release", url: "https://api.github.com/repos/svetlovtech/capsa/releases/latest", accessed: 2026-12-14}
   - {title: "Graphicle README", url: "https://github.com/Graphicle-AI/graphicle", accessed: 2026-12-14}
   - {title: "Graphicle latest release", url: "https://api.github.com/repos/Graphicle-AI/graphicle/releases/latest", accessed: 2026-12-14}
+  - {title: "cocomem README", url: "https://github.com/cocoindex-io/cocomem", accessed: 2026-12-21}
+  - {title: "Mirabase README", url: "https://github.com/mirabase/mirabase", accessed: 2026-12-21}
   - {title: "Project Brain README", url: "https://github.com/agnialto/project-brain", accessed: 2026-12-14}
-last_verified: 2026-12-14
+last_verified: 2026-12-21
 published: 2026-10-27
-updated: 2026-12-14
+updated: 2026-12-21
 ---
 
 Coding agents forget everything between sessions. These servers fix that in the same basic way: a local process stores memories, and every agent you use reaches it over MCP, so a decision you made in [Claude Code](entry:claude-code) on Monday is there when you open [Codex](entry:codex-cli) or [Cursor](entry:cursor) on Friday. They differ in how memories get captured, what the store looks like, and how far they scale beyond one laptop. The first four were compared on 2026-10-27; [Nexus Memory MCP](entry:nexus-memory-mcp), [MindForge](entry:mindforge) and [Mnemos](entry:mnemos-mcp) were added on 2026-12-07, and [capsa](entry:capsa), [Graphicle](entry:graphicle) and [Project Brain](entry:project-brain) on 2026-12-14. The first seven were not re-read on 2026-12-14, so their cells are as of 2026-12-07 (or 2026-10-27 for the first four). All six newer ones are young: Nexus's repository was created on 2026-11-27, Mnemos's on 2026-10-27, MindForge's README says the project is built and maintained by one person, capsa's repository was created on 2026-12-02 and had 47 stars on 2026-12-14, Project Brain's on 2026-12-08 with no stars, and Graphicle's on 2026-10-14. capsa changes quickly (v0.7.0 shipped on 2026-12-14), so check its README before installing.
@@ -130,6 +146,11 @@ This is the biggest practical difference.
 - **Approval before memories go live.** [Project Brain](entry:project-brain) queues what an agent records until you approve it in `brain review` (its `brain mode auto` skips that), and [Graphicle](entry:graphicle) holds agent-proposed memories for your approval. For any server that lets an agent write, keep a human review step for memories that will steer later sessions.
 - **A large tool surface.** MindForge's MCP server has 90 tools; set `MINDFORGE_READONLY=1` where an agent should only read, since its README says the MCP server then exposes only read-only tools.
 - **Files you can edit.** [Basic Memory](entry:basic-memory) stores each memory as a Markdown note. You can open, fix or delete it in any editor, and the index re-syncs. That's the easiest store to audit by hand.
+
+## Two newer approaches (added 2026-12-21)
+
+- **Search the log instead of writing memories.** [cocomem](entry:cocomem) stores nothing new: it indexes the transcripts Claude Code, Codex, Gemini CLI, opencode, Cursor and Antigravity already keep on disk, and the agent searches them. Its README argues that systems which extract facts decide at write time what will matter later. Its benchmark numbers are the vendor's own. Those transcripts can hold secrets, so treat the index like the logs themselves.
+- **Compile a context pack.** [Mirabase](entry:mirabase) keeps files, knowledge and memory in one engine and hands the agent a single cited pack per task within a token budget. It is the heaviest to self-host here (Docker with 6 GiB memory) and the only one besides Basic Memory with a hosted service, which has a free plan. Its LoCoMo result (82% fewer input tokens at 82.92% against 86.10% full-context accuracy) is also self-reported.
 
 ## Context cost
 
@@ -150,7 +171,7 @@ Each README reports its own benchmark results (for example m3 Memory's "right se
 
 ## Before you install
 
-- **Licenses.** Eight are Apache-2.0 (m3 Memory, agentmemory, MCP Memory Service, Nexus, Mnemos, capsa, Graphicle and Project Brain) and MindForge is MIT. Basic Memory is AGPL-3.0, which matters if you modify it and offer it as a network service.
+- **Licenses.** Ten are Apache-2.0 (m3 Memory, agentmemory, MCP Memory Service, Nexus, Mnemos, capsa, Graphicle, Project Brain, cocomem and Mirabase) and MindForge is MIT. Basic Memory is AGPL-3.0, which matters if you modify it and offer it as a network service.
 - **Stored memory is read back as context.** Whatever a memory server returns goes into the model's prompt, so a poisoned or injected note comes back every session. Nexus's README says what a client loads from it goes to that client's model, and that deleting a memory does not remove it from a chat history. Review what is stored, and see [Screen tool output for prompt injection](guide:screen-tool-output-for-prompt-injection).
 - **Secret redaction is best effort.** Nexus masks listed token and key patterns before storing, and anything that matches no pattern is stored as written. agentmemory scrubs on capture too. Keep keys out of prompts either way.
 - **Check what the installer turns on.** Mnemos's guide says its setup installs hooks that call the `mnemos` executable by its full path and schedules upkeep every four hours and nightly. Its optional quiet hours run your own Claude Code on its own, and the guide says what the agent thinks over then, including short excerpts of its recent memory, goes to Anthropic. They are off until you choose them. `mnemos uninstall` lists what it would remove, and `--write` removes it.
