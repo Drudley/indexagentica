@@ -1,0 +1,41 @@
+{
+  "id": "uno-mcp",
+  "name": "Uno MCP",
+  "category": "mcp-servers",
+  "summary": "Official Remote MCP server (Streamable HTTP + OAuth 2.1) for deploying free static sites, free Spark serverless functions, Instant Linux sandboxes, persistent microVMs, and Uno Drive.",
+  "url": "https://uno.place/how-it-works/api-and-mcp/",
+  "repo": "https://github.com/bladerz01/uno-mcp",
+  "docs": "https://console.uno.place/docs",
+  "tags": [
+    "mcp",
+    "cloud-computer",
+    "sandbox",
+    "hosting",
+    "serverless",
+    "oauth2"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://uno.place/llms.txt",
+    "openapi": "https://console.uno.place/api/v1/openapi.yaml",
+    "mcp_endpoint": "https://console.uno.place/api/v1/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 PKCE S256. Live in the official Anthropic Claude Connectors Directory (https://claude.ai/directory). GitHub repo holds configs, Claude Code plugin, and SECURITY.md; server runtime is hosted."
+  },
+  "related": [
+    "uno",
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://uno.place/how-it-works/api-and-mcp/",
+    "https://github.com/bladerz01/uno-mcp",
+    "https://claude.ai/directory"
+  ],
+  "added": "2026-12-25",
+  "updated": "2026-12-25",
+  "last_verified": "2026-12-25",
+  "submitted_by": "bladerz01",
+  "maintainer": "Uno4 Labs LLC"
+}

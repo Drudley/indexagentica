@@ -1,0 +1,44 @@
+{
+  "id": "uno",
+  "name": "Uno",
+  "category": "infrastructure",
+  "summary": "Persistent Firecracker microVMs and Instant VMs for AI agents under Compute 2.0 Cloud Hours Pool, with idle sleep preserving RAM at 0 cloud hours and 1-curl no-signup sandboxes.",
+  "url": "https://uno.place/sandboxes/",
+  "repo": "https://github.com/bladerz01/uno-agent-templates",
+  "docs": "https://console.uno.place/docs",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "firecracker",
+    "cloud-computer",
+    "ai-agents",
+    "persistent"
+  ],
+  "license": "Proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://uno.place/llms.txt",
+    "openapi": "https://console.uno.place/api/v1/openapi.yaml",
+    "mcp_endpoint": "https://console.uno.place/api/v1/mcp",
+    "auth": "oauth",
+    "notes": "Compute 2.0 (+ VAT): Free 50 cloud hours/mo (Instant VMs only, plus 1-curl no-signup sandbox POST /api/v1/sandboxes); Small 750 h ($5 NL / $10 Americas), Plus 3,000 h ($20/$30), Pro 12,000 h ($70/$90), Max 36,000 h ($200); opt-in over-pool $0.012/hr. Americas plans run on a server in the Netherlands with a clean US exit IP. ComputeSDK Dax (Dec 18, 2026): #11/51, 49.96 s median, $0.0011/workload (lowest cost among priced providers)."
+  },
+  "related": [
+    "e2b",
+    "daytona",
+    "modal",
+    "uno-mcp"
+  ],
+  "sources": [
+    "https://uno.place/pricing",
+    "https://uno.place/how-it-works/sleep-and-wake/",
+    "https://console.uno.place/api/v1/box-plans",
+    "https://www.computesdk.com/benchmarks/sandboxes/dax/uno"
+  ],
+  "added": "2026-12-25",
+  "updated": "2026-12-25",
+  "last_verified": "2026-12-25",
+  "submitted_by": "bladerz01",
+  "maintainer": "Uno4 Labs LLC"
+}
