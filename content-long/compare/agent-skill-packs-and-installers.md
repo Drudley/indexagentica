@@ -92,8 +92,11 @@ sources:
   - {title: beginwithu/agent-skills README, url: "https://github.com/beginwithu/agent-skills", accessed: 2026-12-08}
   - {title: beginwithu/agent-skills SECURITY.md, url: "https://github.com/beginwithu/agent-skills/blob/main/SECURITY.md", accessed: 2026-12-08}
   - {title: beginwithu/agent-skills releases, url: "https://api.github.com/repos/beginwithu/agent-skills/releases", accessed: 2026-12-08}
-last_verified: 2026-12-09
+  - {title: "JFrog Security Research, LeaderboardCoup on skills.sh (2026-12-21, updated 2026-12-24)", url: "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/", accessed: 2026-12-25}
+  - {title: "Snyk, LeaderboardCoup on skills.sh (2026-12-22)", url: "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/", accessed: 2026-12-25}
+last_verified: 2026-12-25
 published: 2026-10-14
+updated: 2026-12-25
 ---
 
 ## The format
@@ -111,6 +114,10 @@ The [Agent Skills spec](entry:agent-skills-spec) defines a skill as a folder wit
 | GitHub Copilot ([CLI](entry:github-copilot-cli)) | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | `~/.copilot/skills/`, `~/.agents/skills/` | `gh skill` in GitHub CLI to discover and install from GitHub repos; the community collection github/awesome-copilot |
 
 So `.agents/skills/` is the closest thing to a portable path: Codex, Gemini CLI, Cursor and Copilot read it. Claude Code documents only `.claude/skills/`, which Cursor and Copilot also read. A repo that wants to serve every harness can keep its skills in one place and symlink the other path, which is what the [skills CLI](entry:skills-cli) does for you.
+
+## Security warning: LeaderboardCoup on skills.sh (December 2026)
+
+**Security warning (2026-12-25).** On 2026-12-21 [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) reported, and [Snyk](https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/) followed on 2026-12-22, the LeaderboardCoup campaign: attackers pushed thousands of malicious skills onto the skills.sh "Hot" list to deliver a Windows infostealer (password and credential stealer). Some campaign skills showed passing audit badges or a Safe rating. JFrog's 2026-12-24 update says the campaign appears over for now, but machines that installed these skills may still be infected. Hot rank, install counts and audit badges do not guarantee that a skill is safe: review a skill's contents before installing or running it with [skills CLI](entry:skills-cli) or any other installer.
 
 ## Installers and registries
 

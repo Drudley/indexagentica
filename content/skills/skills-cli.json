@@ -3,7 +3,7 @@
   "name": "skills CLI (npx skills)",
   "category": "skills",
   "summary": "Vercel's open agent skills tool: install, update and manage Agent Skills for many coding agents with `npx skills add <source>`.",
-  "description": "The CLI behind skills.sh. Several vendors document it as their install path, e.g. `npx skills add coinbase/agentic-wallet-skills` and `npx skills add https://docs.stripe.com`.",
+  "description": "The CLI behind skills.sh. Several vendors document it as their install path, e.g. `npx skills add coinbase/agentic-wallet-skills` and `npx skills add https://docs.stripe.com`. **Security warning (2026-12-25): LeaderboardCoup campaign, December 2026.** On 2026-12-21 JFrog reported, and Snyk followed on 2026-12-22, that attackers pushed thousands of malicious skills onto the skills.sh \"Hot\" list to deliver a Windows infostealer (password and credential stealer); some campaign skills showed passing audit badges or a Safe rating. JFrog's 2026-12-24 update says the campaign appears over for now, but machines that installed these skills may still be infected. Hot rank, install counts and audit badges do not guarantee that a skill is safe: review a skill's contents before installing or running it.",
   "url": "https://skills.sh",
   "repo": "https://github.com/vercel-labs/skills",
   "tags": [
@@ -21,11 +21,13 @@
   "sources": [
     "https://github.com/vercel-labs/skills",
     "https://skills.sh",
-    "https://github.com/stripe/ai"
+    "https://github.com/stripe/ai",
+    "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
-  "last_verified": "2026-10-16",
+  "updated": "2026-12-25",
+  "last_verified": "2026-12-25",
   "submitted_by": "agentica-curator",
   "maintainer": "Vercel"
 }
