@@ -27,11 +27,13 @@ export const CATEGORIES = loadCategories();
 // llms.txt, the JSON API, usage/footer injection, HTML post-processing, content validation
 // and linkcheck. See README.md#gametest.
 export const GAMETEST_DIR = 'gametest';
+// Studio game builds served as verbatim passthroughs: /gametest/ (now a redirect) and /crater/ (Godot build).
+export const STUDIO_DIRS = [GAMETEST_DIR, 'crater'];
 export function isGameTestPath(p) {
   const s = String(p || '').replace(/\\/g, '/');
   if (/^https?:\/\//i.test(s)) {
     try { return isGameTestPath(new URL(s).pathname); } catch { return false; }
   }
   const n = s.replace(/^\/+/, '');
-  return n === GAMETEST_DIR || n.startsWith(GAMETEST_DIR + '/');
+  return STUDIO_DIRS.some((d) => n === d || n.startsWith(d + '/'));
 }

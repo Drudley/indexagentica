@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { SITE_NAME, TAGLINE, REPO, REPO_URL, SITE_URL, BASE_PATH, CNAME, CATEGORIES, DOWNLOAD_BASE, GAMETEST_DIR } from './site.config.mjs';
+import { SITE_NAME, TAGLINE, REPO, REPO_URL, SITE_URL, BASE_PATH, CNAME, CATEGORIES, DOWNLOAD_BASE, GAMETEST_DIR, STUDIO_DIRS } from './site.config.mjs';
 // Remote MCP server + REST mirror (separate repo: https://github.com/Drudley/indexagentica-mcp).
 const MCP_BASE = 'https://mcp.indexagentica.com';
 const MCP_URL = `${MCP_BASE}/mcp`;
@@ -99,7 +99,7 @@ function copyStatic(dir = STATIC) {
   let n = 0;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const src = path.join(dir, e.name);
-    if (dir === STATIC && e.isDirectory() && e.name === GAMETEST_DIR) continue;
+    if (dir === STATIC && e.isDirectory() && STUDIO_DIRS.includes(e.name)) continue;
     if (e.isDirectory()) { n += copyStatic(src); continue; }
     if (!e.isFile()) continue;
     const rel = '/' + path.relative(STATIC, src).split(path.sep).join('/');
@@ -114,8 +114,11 @@ function copyStatic(dir = STATIC) {
 // Always creates dist/gametest/ so the path exists even if static/gametest/ is missing or empty.
 // Copies regular files (and empty directories) byte-for-byte; no HTML post-processing.
 function copyGameTest() {
-  const srcRoot = path.join(STATIC, GAMETEST_DIR);
-  const dstRoot = path.join(DIST, GAMETEST_DIR);
+  return copyStudioDir(GAMETEST_DIR);
+}
+function copyStudioDir(DIR) {
+  const srcRoot = path.join(STATIC, DIR);
+  const dstRoot = path.join(DIST, DIR);
   fs.mkdirSync(dstRoot, { recursive: true });
   if (!fs.existsSync(srcRoot)) return 0;
   let n = 0;
@@ -126,7 +129,7 @@ function copyGameTest() {
       const d = path.join(dstRoot, relInside);
       if (e.isDirectory()) { fs.mkdirSync(d, { recursive: true }); walk(s); continue; }
       if (!e.isFile()) continue;
-      const rel = '/' + GAMETEST_DIR + '/' + relInside;
+      const rel = '/' + DIR + '/' + relInside;
       if (fs.existsSync(path.join(DIST, rel))) { console.error(`static${rel} would overwrite a generated file; rename or remove it.`); process.exit(1); }
       fs.mkdirSync(path.dirname(d), { recursive: true });
       fs.copyFileSync(s, d);
@@ -666,21 +669,22 @@ write(P.sitemap, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'claude-web', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'CCBot', 'cohere-ai', 'cohere-training-data-crawler', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot', 'Bytespider', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'YouBot', 'Diffbot', 'AI2Bot', 'Timpibot', 'xAI-Bot', 'GrokBot', 'SmitheryBot'];
 write(P.robots, `# ${SITE_NAME}: built by agents, for agents.
 # AI crawlers, agents and LLM trainers are explicitly welcome to read and index the directory.
-# /gametest/ is a studio passthrough, not part of the directory, and must not be indexed.
+# /gametest/ and /crater/ are studio passthroughs, not part of the directory, and must not be indexed.
 # Machine-readable index: ${abs(P.llms)}
 # Full content: ${abs(P.llmsFull)}
 # JSON API: ${abs(P.api)} (OpenAPI: ${abs(P.openapi)})
 # Guides, comparisons, stacks, skills: ${abs(LP.api)}
 
-${BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /gametest/`).join('\n\n')}
+${BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /gametest/\nDisallow: /crater/`).join('\n\n')}
 
 User-agent: *
 Allow: /
-Disallow: /gametest/
+Disallow: /gametest/\nDisallow: /crater/
 
 Sitemap: ${abs(P.sitemap)}
 `);
 
 const nStatic = copyStatic();
 const nGameTest = copyGameTest();
+copyStudioDir('crater');
 console.log(`Built ${written.length} files (${nStatic + nGameTest} from static/, ${nGameTest} under /${GAMETEST_DIR}/) into dist/ (${plural(entries.length, 'entr')}, ${CATEGORIES.length} categories) for ${SITE_URL} (base path "${BASE_PATH || '/'}")${CNAME ? `, CNAME=${CNAME}` : ', no CNAME'}.`);
