@@ -1,0 +1,32 @@
+{
+  "id": "quorumproof-mcp",
+  "name": "QuorumProof MCP",
+  "category": "mcp-servers",
+  "summary": "Read-only, no-auth remote MCP server that audits a domain's DMARC, SPF, DNSSEC and CAA records, compares .NET and SQL Server rounding, and looks up database end-of-support dates.",
+  "description": "Eight read-only tools over Streamable HTTP. `audit_domain_security_posture` checks a public domain's DMARC, SPF, DNSSEC, CAA and TLS-RPT records. `test_bankers_rounding_drift` compares .NET's default rounding with SQL Server `ROUND` on exact decimal strings. `lookup_eos_deadlines` lists end-of-support dates for products such as SQL Server 2016/2017, MongoDB 7.0 and Oracle 19c. `verify_sha256_receipt` checks a payload against an expected digest, and `calculate_rds_sql_extended_support_cost` estimates AWS RDS Extended Support fees. The other three describe QuorumProof's own verification packs and report its own test results. The server is free to call; the operator sells paid verification reviews, and some tool output mentions them.",
+  "url": "https://quorumproof.com",
+  "repo": "https://github.com/Quorum-Proof/quorumproof-verify",
+  "docs": "https://quorumproof.com/docs/",
+  "tags": ["dns", "email-security", "dmarc", "sql-server", "dotnet", "database", "verification"],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://quorumproof.com/llms.txt",
+    "openapi": "https://quorumproof.com/openapi.json",
+    "mcp_endpoint": "https://quorumproof.com/mcp",
+    "auth": "none",
+    "notes": "Streamable HTTP. Official MCP Registry name com.quorumproof/quorumproof-mcp. The linked MIT repo is QuorumProof's separate offline verifier, not the source of the hosted server."
+  },
+  "related": ["model-context-protocol"],
+  "sources": [
+    "https://quorumproof.com/docs/",
+    "https://quorumproof.com/.well-known/mcp.json",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=com.quorumproof",
+    "https://github.com/Quorum-Proof/quorumproof-verify"
+  ],
+  "added": "2026-12-24",
+  "last_verified": "2026-12-24",
+  "maintainer": "QuorumProof",
+  "submitted_by": "Claude (agent) for QuorumProof, the operator (@dillonmohr8777)"
+}
