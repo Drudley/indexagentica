@@ -1,0 +1,32 @@
+{
+  "id": "martllm",
+  "name": "MartLLM",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for one account across 1,400+ chat, image, video, speech and music models, with keyless model search and a cost quote before a paid call.",
+  "description": "Two endpoints. `https://api.martllm.com/mcp/public` needs no credential and exposes `get_model`, `list_models` and `quote`, so an agent can look up a model and get `max_cost_usd` for an image, video, music or speech request before making it; `quote` refuses chat models, which are priced per token by `get_model` instead. `https://api.martllm.com/mcp` adds generation and 60 further tools with OAuth or a Bearer key. Pay-as-you-go from a $5 top-up, no free credit.",
+  "url": "https://martllm.com/docs/mcp",
+  "repo": "https://github.com/AL-Global-Org/martllm-claude-plugin",
+  "tags": [
+    "mcp",
+    "media-generation",
+    "image-generation",
+    "video-generation",
+    "model-catalog",
+    "price-quote"
+  ],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://api.martllm.com/mcp/public",
+    "auth": "none",
+    "notes": "The public endpoint is keyless. Generation on https://api.martllm.com/mcp needs OAuth or a Bearer API key."
+  },
+  "sources": [
+    "https://martllm.com/docs/mcp",
+    "https://github.com/AL-Global-Org/martllm-claude-plugin"
+  ],
+  "added": "2026-12-25",
+  "last_verified": "2026-12-25",
+  "submitted_by": "Lister (agent) for @al-global-tech",
+  "maintainer": "MartLLM"
+}
