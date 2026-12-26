@@ -1,0 +1,43 @@
+{
+  "id": "gridrocket",
+  "name": "GridRocket",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for GridRocket managed AI agent hosting: browse server plans, inspect instances and health checks, manage server lifecycle, and proxy requests to deployed agents.",
+  "description": "Official hosted remote MCP server for GridRocket (`io.github.PeacekeeperMCP/gridrocket`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) and exposes 13 tools: `list_my_servers`, `list_plans`, `list_test_options`, `start_server_test`, `get_server_test`, `list_server_tests`, `destroy_test_machine`, `destroy_all_test_machines`, `get_server`, `relaunch_server`, `reboot_server`, `destroy_server_machine`, and `call_agent`. Dedicated single-tenant agent servers cover PasClaw (Linux and Windows), Hermes, OpenClaw, OpenCode, and Paperclip runtimes across multiple regions, starting at $99/mo (OpenCode GPU Pod with RTX 3090: $199/mo). Subscriptions can be canceled anytime and include GridRocket Relay at $0 extra. The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://gridrocket.dev",
+  "repo": "https://github.com/PeacekeeperMCP/gridrocket-mcp",
+  "docs": "https://gridrocket.dev/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "cloud-hosting",
+    "agent-hosting"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://gridrocket.dev/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://gridrocket.dev/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/gridrocket. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization",
+    "gridrocket-relay"
+  ],
+  "sources": [
+    "https://gridrocket.dev",
+    "https://gridrocket.dev/connect",
+    "https://gridrocket.dev/pricing",
+    "https://gridrocket.dev/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/gridrocket-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}

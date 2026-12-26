@@ -1,0 +1,45 @@
+{
+  "id": "rpg-ai-selfie",
+  "name": "RPG AI Selfie",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for RPG AI Selfie: browse fantasy character options, manage selfie pools, check gold balance, generate face-locked RPG portraits, and inspect orders and jobs.",
+  "description": "Official hosted remote MCP server for RPG AI Selfie (`io.github.PeacekeeperMCP/rpg-ai-selfie`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) and exposes 9 tools: `list_selfie_pools`, `create_selfie_pool`, `add_selfie_to_pool`, `list_character_options`, `generate_portrait`, `get_order`, `list_orders`, `list_recent_jobs`, and `get_gold_balance`. Supports dozens of character races, classes, scenes, and poses for face-locked fantasy portraits. Uses one-time non-expiring gold packs: Adventurer (200 gold, $19), Champion (550 gold, $49), and Legend (1,200 gold, $99). Optional subscriptions: Keeper ($6.99/mo for ongoing storage; without it, uploads and portraits are stored for 30 days) or Pro ($99.99/mo, 120 gold/mo rollover). Some new accounts see a card-required 3-day Keeper trial ($0 today, then $6.99/mo unless canceled; includes no gold). Privacy and terms are published at `/privacy-policy` and `/terms-and-conditions`. The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://rpgaiselfie.com",
+  "repo": "https://github.com/PeacekeeperMCP/rpg-ai-selfie-mcp",
+  "docs": "https://rpgaiselfie.com/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "image-generation",
+    "rpg"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://rpgaiselfie.com/llms.txt",
+    "mcp_endpoint": "https://rpgaiselfie.com/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://rpgaiselfie.com/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/rpg-ai-selfie. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization"
+  ],
+  "sources": [
+    "https://rpgaiselfie.com",
+    "https://rpgaiselfie.com/connect",
+    "https://rpgaiselfie.com/llms.txt",
+    "https://rpgaiselfie.com/privacy-policy",
+    "https://rpgaiselfie.com/terms-and-conditions",
+    "https://rpgaiselfie.com/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/rpg-ai-selfie-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}
