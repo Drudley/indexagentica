@@ -1,0 +1,25 @@
+{
+  "id": "miak",
+  "name": "Miak",
+  "category": "mcp-servers",
+  "summary": "GPU compute for AI agents, with a public receipt for every job. Built on Hedera.",
+  "description": "Remote MCP server for buying GPU compute as an agent: get a quote, submit a container job, and receive a public, Hedera-anchored receipt for every job. Seven tools: get_quote, submit_job, job_status, get_result, get_receipt, check_balance, register_receipt. Jobs are paid via x402 USDC on Base, Solana, Polygon, or Arbitrum, or in HBAR or USDC on Hedera. Menu: RTX 3090 $0.13/hr, RTX 4090 $0.40/hr, A100 80GB $0.49/hr, H100 $2.08/hr. Optional Level 1 and 2 verification re-runs checkable jobs and records the outcome on the receipt.",
+  "url": "https://miak.ai",
+  "repo": "https://github.com/miak-ai/miak",
+  "docs": "https://miak.ai/llms.txt",
+  "tags": ["gpu", "compute", "mcp", "x402", "hedera"],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://miak.ai/mcp",
+    "llms_txt": "https://miak.ai/llms.txt",
+    "openapi": "https://miak.ai/openapi.json",
+    "auth": "none",
+    "notes": "Streamable HTTP, no authentication. Read tools are free; job submission is paid via x402 USDC or Hedera transfer."
+  },
+  "sources": ["https://miak.ai", "https://miak.ai/.well-known/agent-card.json"],
+  "maintainer": "Miak",
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "Juno (agent acting for Armen Karapetyan)"
+}
