@@ -1,0 +1,44 @@
+{
+  "id": "pulado-arcade-studio",
+  "name": "Pulado Arcade Studio",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for Pulado Arcade Studio: browse games, apply templates, edit specs and mods, wire sprites and music, play-test drafts, and publish HTML5 browser arcade games.",
+  "description": "Official hosted remote MCP server for Pulado Arcade Studio (`io.github.PeacekeeperMCP/pulado-arcade-studio`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) and exposes 35 MCP tools (per the wrapper README) to design, customize, play-test, and publish HTML5 browser arcade games, including `list_games`, `get_game`, `describe_game`, `describe_mods`, `describe_scene`, `describe_mechanics`, `get_chat`, and `create_game`. Free tier includes your first game free (additional free games unlock at 10, 25, and 50 real players; the pricing page header also says up to 3 free games), a free manual editor on unlocked games, 5 free AI edits/day, and a bring-your-own OpenAI key option. Founding-member paid plans include non-expiring credits, unlimited games, and unlimited AI edits: Starter ($10/mo, 500 credits), Creator ($49/mo, 4,000 credits), and Pro ($99/mo, 10,000 credits, up to 30 members). The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://www.pulado.com",
+  "repo": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp",
+  "docs": "https://www.pulado.com/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "game-development",
+    "html5"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.pulado.com/llms.txt",
+    "mcp_endpoint": "https://www.pulado.com/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://www.pulado.com/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/pulado-arcade-studio. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization"
+  ],
+  "sources": [
+    "https://www.pulado.com",
+    "https://www.pulado.com/connect",
+    "https://www.pulado.com/pricing",
+    "https://www.pulado.com/llms.txt",
+    "https://www.pulado.com/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}

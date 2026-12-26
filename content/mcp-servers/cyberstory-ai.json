@@ -1,0 +1,44 @@
+{
+  "id": "cyberstory-ai",
+  "name": "CyberStory AI",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for CyberStory AI interactive fiction: search published stories, manage reading adventures, draft and revise stories, pick art styles, and submit stories for review.",
+  "description": "Official hosted remote MCP server for CyberStory AI (`io.github.PeacekeeperMCP/cyberstory-ai`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) and exposes 8 tools: `search_stories`, `list_my_stories`, `list_my_adventures`, `create_story_draft`, `get_story_draft`, `revise_story_draft`, `set_story_image_style`, and `submit_story_for_review`. Free accounts can browse published stories and create daily-limited drafts on free-tier models. Paid membership plans include Explorer (1,000 credits/mo), Adventurer ($49.99/mo founding, 5,000 credits/mo), and CyberStory Pro ($99.99/mo founding, 10,000 credits/mo); one-time top-ups run from $2.99 (300 credits) to $99.99 (10,000 credits). The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://cyberstory.ai",
+  "repo": "https://github.com/PeacekeeperMCP/cyberstory-ai-mcp",
+  "docs": "https://cyberstory.ai/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "interactive-fiction",
+    "creative-writing"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://cyberstory.ai/llms.txt",
+    "mcp_endpoint": "https://cyberstory.ai/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://cyberstory.ai/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/cyberstory-ai. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization"
+  ],
+  "sources": [
+    "https://cyberstory.ai",
+    "https://cyberstory.ai/connect",
+    "https://cyberstory.ai/pricing",
+    "https://cyberstory.ai/llms.txt",
+    "https://cyberstory.ai/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/cyberstory-ai-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}
