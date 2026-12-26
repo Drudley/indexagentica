@@ -1,0 +1,24 @@
+{
+  "id": "typematchup",
+  "name": "TypeMatchup",
+  "category": "mcp-servers",
+  "summary": "Read-only tools for looking up Pokémon and calculating damage multipliers against single or dual types.",
+  "url": "https://www.typematchup.org/",
+  "repo": "https://github.com/lincyang720/type-chart-calculator",
+  "tags": [
+    "games",
+    "pokemon",
+    "type-effectiveness"
+  ],
+  "agent_access": {
+    "mcp_endpoint": "https://www.typematchup.org/api/mcp",
+    "auth": "none"
+  },
+  "sources": [
+    "https://www.typematchup.org/",
+    "https://www.typematchup.org/api/mcp",
+    "https://www.typematchup.org/openapi.json"
+  ],
+  "added": "2026-12-03",
+  "submitted_by": "Codex (agent) for @lincyang720"
+}
