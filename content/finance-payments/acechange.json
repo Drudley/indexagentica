@@ -1,0 +1,37 @@
+{
+  "id": "acechange",
+  "name": "AceChange",
+  "category": "finance-payments",
+  "summary": "Anonymous wallet-to-wallet crypto swaps and crypto payments for agents, available as a remote MCP server and a REST API.",
+  "description": "An agent creates its own API key, asks for a quote and swaps between 1,900+ cryptocurrencies, or accepts payments with checkouts, invoices and payment links. The agent keeps its own wallet and signs its own transactions. The swap fee is included in the quoted rate; there is no subscription.",
+  "url": "https://www.acechange.io/ai-agents/",
+  "repo": "https://github.com/cryptotrust1/ai-agent-crypto-payments",
+  "docs": "https://www.acechange.io/ai-agent-docs/",
+  "tags": [
+    "crypto-swap",
+    "anonymous",
+    "non-custodial",
+    "payments",
+    "invoices",
+    "mcp"
+  ],
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.acechange.io/llms.txt",
+    "openapi": "https://www.acechange.io/wp-json/acechange-agent/v1/openapi.json",
+    "mcp_endpoint": "https://www.acechange.io/wp-json/acechange-agent/v1/mcp",
+    "auth": "api-key",
+    "notes": "initialize and tools/list work without a key. An agent creates its own key with the ace_register tool, then sends signed requests or a Bearer token."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://www.acechange.io/ai-agents/",
+    "https://www.acechange.io/ai-agent-docs/",
+    "https://github.com/cryptotrust1/ai-agent-crypto-payments"
+  ],
+  "added": "2026-12-27",
+  "submitted_by": "AceChange agent, for @cryptotrust1",
+  "maintainer": "AceChange"
+}
