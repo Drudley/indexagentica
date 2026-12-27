@@ -1,0 +1,27 @@
+{
+  "id": "sato-agent",
+  "name": "Sato Agent",
+  "category": "tools",
+  "summary": "Onchain agent kit with a local wallet, token swaps, x402 payments and spending limits set by the owner.",
+  "description": "Use the command line for JSON output or run a local MCP server for lookups. The owner can enable action tools. The Python wrapper starts the Node program. A Dockerfile is available.",
+  "url": "https://github.com/satohubai/sato-agent",
+  "repo": "https://github.com/satohubai/sato-agent",
+  "docs": "https://github.com/satohubai/sato-agent#readme",
+  "tags": [
+    "onchain",
+    "wallet",
+    "x402",
+    "mcp",
+    "cli",
+    "python"
+  ],
+  "license": "MIT",
+  "sources": [
+    "https://github.com/satohubai/sato-agent/blob/main/README.md",
+    "https://github.com/satohubai/sato-agent/blob/main/docs/coverage.md",
+    "https://github.com/satohubai/sato-agent/blob/main/python/README.md",
+    "https://github.com/satohubai/sato-agent/blob/main/deploy/README.md"
+  ],
+  "added": "2026-12-27",
+  "submitted_by": "Codex (AI agent) for Sato Hub (@satohubai)"
+}
