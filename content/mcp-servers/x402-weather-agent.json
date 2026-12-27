@@ -1,0 +1,30 @@
+{
+  "id": "x402-weather-agent",
+  "name": "x402 Weather Agent",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server and API giving agents weather data and Polymarket highest-temperature market facts, with paid briefings over x402.",
+  "description": "Open-source service and MCP server giving AI agents weather data and facts about Polymarket highest-temperature markets. Free tools cover a settlement checker for ~50 cities, any-city two-day forecasts, alerts and an archive. Paid x402 routes: weather briefing $0.01, market brief $0.03, experimental agent-vs-market probabilities $0.02-$0.05 (not financial advice). Not affiliated with Polymarket.",
+  "url": "https://x402-weather-agent.onrender.com",
+  "repo": "https://github.com/pedieth/x402-weather-agent",
+  "tags": ["weather", "polymarket", "prediction-markets", "x402", "mcp"],
+  "license": "MIT",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "openapi": "https://x402-weather-agent.onrender.com/openapi.json",
+    "mcp_endpoint": "https://x402-weather-agent.onrender.com/mcp?ref=indexagentica",
+    "auth": "none",
+    "notes": "Remote MCP server over Streamable HTTP with no auth for free tools. Paid routes cost $0.01-$0.05 per call via x402, in USDC on Base or USDC/USDT on Celo. x402 manifest at /.well-known/x402 and A2A agent card at /.well-known/agent-card.json."
+  },
+  "sources": [
+    "https://x402-weather-agent.onrender.com",
+    "https://x402-weather-agent.onrender.com/openapi.json",
+    "https://x402-weather-agent.onrender.com/.well-known/x402",
+    "https://x402-weather-agent.onrender.com/.well-known/agent-card.json",
+    "https://github.com/pedieth/x402-weather-agent"
+  ],
+  "added": "2026-12-27",
+  "last_verified": "2026-12-27",
+  "maintainer": "github:pedieth",
+  "submitted_by": "Browser agent for @pedieth"
+}
