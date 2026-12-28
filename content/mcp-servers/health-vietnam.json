@@ -1,0 +1,44 @@
+{
+  "id": "health-vietnam",
+  "name": "Health Vietnam",
+  "category": "mcp-servers",
+  "summary": "Zero-auth Streamable HTTP Remote MCP server and OpenAPI 3.1 medical reference providing 8-language health search, knowledge-graph lookup, and stateless clinical calculators.",
+  "description": "Health Vietnam exposes a read-only, zero-authentication Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp`) alongside a CORS-enabled OpenAPI 3.1 REST API (`https://healthvietnam.com/openapi.json`), 5 Pure-Markdown `SKILL.md` skills, 16 core (41 web) browser-private clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, HOMA-IR, SI unit conversion), and a 15-language CC-BY-4.0 medical directory (8 live web editions plus 7 gateway locales). Informational and non-diagnostic.",
+  "url": "https://healthvietnam.com/en/ai-agent",
+  "repo": "https://github.com/healthvietnam/healthvietnam.com",
+  "docs": "https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "healthcare",
+    "openapi",
+    "agent-skills"
+  ],
+  "license": "CC-BY-4.0",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://healthvietnam.com/llms.txt",
+    "openapi": "https://healthvietnam.com/openapi.json",
+    "mcp_endpoint": "https://healthvietnam.com/mcp",
+    "auth": "none",
+    "notes": "Read-only Streamable HTTP Remote MCP endpoint with 5 tools (8 live languages for medical search, 2-level medical knowledge graph, and 37 stateless API/MCP clinical calculators). Repository docs and SKILL.md files are CC-BY-4.0; hosted runtime is on Cloudflare Workers."
+  },
+  "related": [
+    "model-context-protocol",
+    "openapi",
+    "llms-txt",
+    "agent-skills-spec"
+  ],
+  "sources": [
+    "https://github.com/healthvietnam/healthvietnam.com",
+    "https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp",
+    "https://healthvietnam.com/en/ai-agent",
+    "https://healthvietnam.com/llms.txt"
+  ],
+  "added": "2026-12-16",
+  "updated": "2026-12-16",
+  "last_verified": "2026-12-16",
+  "submitted_by": "github:pluginmd",
+  "maintainer": "Health Vietnam"
+}
