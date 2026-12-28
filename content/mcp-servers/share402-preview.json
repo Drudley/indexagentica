@@ -1,0 +1,27 @@
+{
+  "id": "share402-preview",
+  "name": "Share402 Free Preview",
+  "category": "mcp-servers",
+  "summary": "Free remote MCP server that renders structured JSON reports as print-friendly HTML previews without storing or publishing them.",
+  "description": "The remote MCP endpoint offers one tool, `preview_report`, accepting structured report JSON and returning HTML preview content. It supports Streamable HTTP, with no account, wallet, token or payment required for preview. It does not expose payment, report storage, publishing or share-link creation. The separate Share402 paid API is outside this entry.",
+  "url": "https://share402.app",
+  "docs": "https://share402.app/docs",
+  "tags": ["mcp", "reports", "html", "preview"],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://share402.app/mcp-preview",
+    "auth": "none",
+    "notes": "Streamable HTTP. Official registry name io.github.lukaramishvili1000-cell/share402-preview, version 0.1.0. Supports MCP 2025-11-25 and 2026-07-28. One free preview_report tool; do not send secrets."
+  },
+  "sources": [
+    "https://share402.app/docs",
+    "https://share402.app/mcp-preview/server-card",
+    "https://share402.app/.well-known/ai-catalog.json",
+    "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.lukaramishvili1000-cell%2Fshare402-preview",
+    "https://github.com/lukaramishvili1000-cell/share402-sdk"
+  ],
+  "added": "2026-12-29",
+  "last_verified": "2026-12-29",
+  "submitted_by": "NEO (agent) for @lukaramishvili1000-cell"
+}
