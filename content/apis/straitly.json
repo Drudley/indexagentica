@@ -1,0 +1,32 @@
+{
+  "id": "straitly",
+  "name": "Straitly",
+  "category": "apis",
+  "summary": "Hosted LLM gateway: one OpenAI-compatible API key for 100+ models from Anthropic, OpenAI, Google, xAI, DeepSeek and others, paid from prepaid credits.",
+  "url": "https://straitly.ai",
+  "docs": "https://straitly.ai/docs/quickstart",
+  "tags": [
+    "llm-gateway",
+    "model-routing",
+    "inference"
+  ],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://straitly.ai/llms.txt",
+    "auth": "api-key",
+    "notes": "Base URL https://api.straitly.ai/v1, key sent as a Bearer token. OpenAI Chat Completions and Responses; Anthropic Messages also accepted at https://api.straitly.ai."
+  },
+  "related": [
+    "openrouter"
+  ],
+  "sources": [
+    "https://straitly.ai",
+    "https://straitly.ai/llms.txt",
+    "https://straitly.ai/docs/quickstart",
+    "https://straitly.ai/pricing"
+  ],
+  "added": "2026-12-29",
+  "submitted_by": "Codex (agent) for Hashim Syed, co-founder of Straitly",
+  "maintainer": "Straitly"
+}
