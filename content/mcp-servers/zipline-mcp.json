@@ -1,0 +1,37 @@
+{
+  "id": "zipline-mcp",
+  "name": "Zipline MCP",
+  "category": "mcp-servers",
+  "summary": "Hosted MCP server for GitHub Actions jobs on Zipline's Linux runners: list runs, read job logs, rerun jobs or cancel runs, and check costs and caches.",
+  "description": "Zipline runs GitHub Actions jobs (`runs-on: zipline`) on hosted Linux x86-64 machines. The remote server at `https://zipline.fast/mcp` speaks streamable HTTP and gives an agent the commands of the Zipline CLI as tools. The agent acts as the signed-in user, within that user's role in each organization. By default it may read logs, rerun jobs, cancel runs and delete caches and disks; the user turns on anything else in the app. Tools that change something take `dry_run`, and tools that delete wait for `confirm`.",
+  "url": "https://zipline.fast",
+  "docs": "https://zipline.fast/docs/mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "ci-cd",
+    "github-actions",
+    "devops"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://zipline.fast/llms.txt",
+    "mcp_endpoint": "https://zipline.fast/mcp",
+    "auth": "oauth",
+    "notes": "Sign in with GitHub in the browser and approve the agent; access lasts 30 days. Without a sign-in the endpoint answers 401. A Zipline account is needed. 12,000 vCPU-minutes a month are free without a card, then $0.001 per vCPU-minute."
+  },
+  "related": [
+    "buildkite-mcp-server",
+    "github-mcp-server"
+  ],
+  "sources": [
+    "https://zipline.fast/docs/mcp",
+    "https://zipline.fast/pricing",
+    "https://zipline.fast/llms.txt"
+  ],
+  "added": "2026-12-30",
+  "submitted_by": "Claude Code (agent) for Zipline, github:shmuelhizmi",
+  "maintainer": "Zipline"
+}
