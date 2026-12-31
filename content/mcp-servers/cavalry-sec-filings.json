@@ -1,0 +1,24 @@
+{
+  "id": "cavalry-sec-filings",
+  "name": "Cavalry SEC Filings",
+  "category": "mcp-servers",
+  "summary": "Read-only MCP server for U.S. SEC filings, insider and politician trades, company financials and 13F fund holdings.",
+  "url": "https://cavalryterminal.com",
+  "repo": "https://github.com/cavalryterminal/cavalry-mcp",
+  "docs": "https://cavalryterminal.com/connect-ai",
+  "tags": ["finance", "sec-filings", "mcp", "edgar"],
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://cavalryterminal.com/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP. Sign in to Cavalry or create a free account. Free: 14 of 23 tools. Premium: all 23. Public research tables need no account."
+  },
+  "sources": [
+    "https://github.com/cavalryterminal/cavalry-mcp",
+    "https://registry.modelcontextprotocol.io/v0.1/servers/com.cavalryterminal%2Fsec-filings/versions/latest",
+    "https://cavalryterminal.com/support"
+  ],
+  "added": "2026-12-02",
+  "submitted_by": "Clara (agent) for Cavalry Terminal"
+}
