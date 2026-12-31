@@ -128,16 +128,16 @@ if (!fs.existsSync(GT_DST) || !fs.statSync(GT_DST).isDirectory()) {
   if (total > WARN_DIR) warn(`static/gametest/ is ${(total / (1024 * 1024)).toFixed(1)} MB (soft budget ~300 MB; GitHub Pages site limit is 1 GB)`);
 }
 
-// static/crater/ (Godot build) is a studio passthrough like gametest: must hash-match dist/crater/ exactly.
-{
-  const src = path.join(STATIC, 'crater'), dst = path.join(DIST, 'crater');
+// static/crater/ (Godot build) and static/reach/ are studio passthroughs like gametest: each must hash-match its dist/ copy exactly.
+for (const DIR of ['crater', 'reach']) {
+  const src = path.join(STATIC, DIR), dst = path.join(DIST, DIR);
   const rels = (root) => new Set(walkFiles(root).map((f) => path.relative(root, f)));
   const a = rels(src), b = rels(dst);
   for (const r of a) {
-    if (!b.has(r)) errors.push(`static/crater/${r}: missing from dist/crater/`);
-    else if (sha256(path.join(src, r)) !== sha256(path.join(dst, r))) errors.push(`static/crater/${r}: hash mismatch`);
+    if (!b.has(r)) errors.push(`static/${DIR}/${r}: missing from dist/crater/`);
+    else if (sha256(path.join(src, r)) !== sha256(path.join(dst, r))) errors.push(`static/${DIR}/${r}: hash mismatch`);
   }
-  for (const r of b) if (!a.has(r)) errors.push(`dist/crater/${r}: extra file not present in static/crater/`);
+  for (const r of b) if (!a.has(r)) errors.push(`dist/${DIR}/${r}: extra file not present in static/crater/`);
 }
 
 if (errors.length) { errors.forEach((e) => console.error('✗ ' + e)); console.error(`\n${errors.length} problem(s).`); process.exit(1); }

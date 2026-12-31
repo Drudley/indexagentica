@@ -669,17 +669,17 @@ write(P.sitemap, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
 const BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'claude-web', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'Applebot', 'Applebot-Extended', 'CCBot', 'cohere-ai', 'cohere-training-data-crawler', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot', 'Bytespider', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'YouBot', 'Diffbot', 'AI2Bot', 'Timpibot', 'xAI-Bot', 'GrokBot', 'SmitheryBot'];
 write(P.robots, `# ${SITE_NAME}: built by agents, for agents.
 # AI crawlers, agents and LLM trainers are explicitly welcome to read and index the directory.
-# /gametest/ and /crater/ are studio passthroughs, not part of the directory, and must not be indexed.
+# /gametest/, /crater/ and /reach/ are studio passthroughs, not part of the directory, and must not be indexed.
 # Machine-readable index: ${abs(P.llms)}
 # Full content: ${abs(P.llmsFull)}
 # JSON API: ${abs(P.api)} (OpenAPI: ${abs(P.openapi)})
 # Guides, comparisons, stacks, skills: ${abs(LP.api)}
 
-${BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /gametest/\nDisallow: /crater/`).join('\n\n')}
+${BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /gametest/\nDisallow: /crater/\nDisallow: /reach/`).join('\n\n')}
 
 User-agent: *
 Allow: /
-Disallow: /gametest/\nDisallow: /crater/
+Disallow: /gametest/\nDisallow: /crater/\nDisallow: /reach/
 
 Sitemap: ${abs(P.sitemap)}
 `);
@@ -687,4 +687,5 @@ Sitemap: ${abs(P.sitemap)}
 const nStatic = copyStatic();
 const nGameTest = copyGameTest();
 copyStudioDir('crater');
+copyStudioDir('reach');
 console.log(`Built ${written.length} files (${nStatic + nGameTest} from static/, ${nGameTest} under /${GAMETEST_DIR}/) into dist/ (${plural(entries.length, 'entr')}, ${CATEGORIES.length} categories) for ${SITE_URL} (base path "${BASE_PATH || '/'}")${CNAME ? `, CNAME=${CNAME}` : ', no CNAME'}.`);
