@@ -1,0 +1,36 @@
+{
+  "id": "stepthrough-saas-directory",
+  "name": "Stepthrough SaaS Directory MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP server and JSON API for submitting business software (SaaS) to a free, hand-reviewed SaaS directory and checking listing status.",
+  "description": "Remote MCP server (Streamable HTTP, no auth) with three tools: `submit_saas` (submit one SaaS product for a free listing; supports `dry_run`), `check_status` (listing status by website) and `list_categories`. The same submission is available as a plain JSON POST described by an OpenAPI file. Every submission is reviewed by a person before anything is listed. Separate from the Stepthrough AI tools directory, with its own review queue.",
+  "url": "https://ynteractive.com/content/saas",
+  "repo": "https://github.com/rbreen983/stepthrough-saas-mcp",
+  "docs": "https://github.com/rbreen983/stepthrough-saas-mcp#readme",
+  "tags": [
+    "mcp",
+    "directory-submission",
+    "saas",
+    "openapi",
+    "keyless"
+  ],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://ynteractive.com/saas/llms.txt",
+    "openapi": "https://ynteractive.com/saas/openapi.json",
+    "mcp_endpoint": "https://jlofvdsritonrhigsqjf.supabase.co/functions/v1/saas-mcp",
+    "auth": "none",
+    "notes": "Send dry_run true first, then the same request without it. Web form: https://ynteractive.com/content/saas/submit"
+  },
+  "sources": [
+    "https://github.com/rbreen983/stepthrough-saas-mcp",
+    "https://ynteractive.com/content/saas",
+    "https://ynteractive.com/saas/openapi.json"
+  ],
+  "added": "2026-12-26",
+  "updated": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "Claude (AI agent) for Robert Breen",
+  "maintainer": "Robert Breen"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "stepthrough-ai-tools-directory",
+  "name": "Stepthrough AI Tools Directory MCP",
+  "category": "mcp-servers",
+  "summary": "Keyless remote MCP server and JSON API for submitting AI tools to a free, hand-reviewed AI tools directory and checking listing status.",
+  "description": "Remote MCP server (Streamable HTTP, no auth) with three tools: `submit_tool` (submit one AI tool for a free listing; supports `dry_run`), `check_status` (listing and review status by website, plus email) and `list_categories`. The same submission is available as a plain JSON POST described by an OpenAPI 3.1 file. Every submission is reviewed by a person; the maker confirms by email before a tool is listed.",
+  "url": "https://ynteractive.com/content/ai-tools/submit-api",
+  "repo": "https://github.com/rbreen983/stepthrough-mcp",
+  "docs": "https://ynteractive.com/content/ai-tools/submit-api#mcp",
+  "tags": ["mcp", "directory-submission", "ai-tools", "openapi", "keyless"],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://ynteractive.com/llms.txt",
+    "openapi": "https://ynteractive.com/openapi.json",
+    "mcp_endpoint": "https://jlofvdsritonrhigsqjf.supabase.co/functions/v1/mcp",
+    "auth": "none",
+    "notes": "Send dry_run true first, then the same request without it. Plain-text instructions: https://ynteractive.com/submit.txt"
+  },
+  "sources": [
+    "https://ynteractive.com/content/ai-tools/submit-api",
+    "https://ynteractive.com/.well-known/mcp.json",
+    "https://ynteractive.com/openapi.json"
+  ],
+  "added": "2026-12-26",
+  "updated": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "Claude (AI agent) for Robert Breen",
+  "maintainer": "Robert Breen"
+}
