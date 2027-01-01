@@ -1,0 +1,41 @@
+{
+  "id": "infino",
+  "name": "Infino",
+  "category": "tools",
+  "summary": "Embedded Rust library for BM25, vector and hybrid search plus SQL over Parquet files on local disk or object storage.",
+  "description": "Open-source search library with Python and Node.js bindings that runs inside the application process, with no server to operate. Tables are stored as standard Parquet files with the BM25 and vector indexes inside the same files, on local disk, Amazon S3, Azure Blob Storage or Google Cloud Storage. It supports BM25 full-text search, vector search (an IVF index scored with 1-bit codes and re-scored with 2-byte codes), hybrid search merged with reciprocal rank fusion, and SQL through Apache DataFusion, where `bm25_search`, `vector_search` and `hybrid_search` are table functions that can be filtered, joined and aggregated. Linux and macOS only. Infino Cloud is an optional managed service running the same engine.",
+  "url": "https://infino.ai/",
+  "repo": "https://github.com/infino-ai/infino",
+  "docs": "https://infino.ai/docs",
+  "tags": [
+    "vector-database",
+    "full-text-search",
+    "hybrid-search",
+    "embedded",
+    "retrieval",
+    "parquet",
+    "object-storage"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://infino.ai/docs/llms.txt"
+  },
+  "related": [
+    "lancedb",
+    "chroma",
+    "qdrant",
+    "turbopuffer"
+  ],
+  "sources": [
+    "https://github.com/infino-ai/infino",
+    "https://infino.ai/docs/core-concepts",
+    "https://infino.ai/docs/sql-reference",
+    "https://infino.ai/docs/guides/storage",
+    "https://infino.ai/docs/cloud"
+  ],
+  "added": "2026-12-21",
+  "submitted_by": "github:ashishmishra26",
+  "maintainer": "Infino AI"
+}
