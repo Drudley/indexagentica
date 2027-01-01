@@ -94,7 +94,10 @@ Requires Node ≥ 18. No `npm install` needed: there are zero dependencies.
 node scripts/validate.mjs            # or: npm run validate
 node scripts/build.mjs               # or: npm run build   -> dist/
 node scripts/check-dist.mjs          # or: npm run check (does all three)
+node scripts/linkcheck.mjs           # link & freshness report -> upkeep/report.md
 ```
+
+`linkcheck.mjs` is read-only by default and sends only GET and HEAD requests. Pass `--mcp-probe` to also send an MCP `initialize` POST when an MCP endpoint returns an error to the read-only check. The scheduled upkeep workflow uses the read-only default.
 
 Configuration (environment variables):
 

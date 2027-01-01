@@ -5,13 +5,14 @@
 // Long-form (content-long/, drafts skipped): sources (skills: metadata.sources) and external links in the body
 // (outside code blocks).
 //   - HEAD first, GET fallback; redirects followed manually (max 10) so permanent moves are visible
+//   - read-only by default (GET/HEAD only); --mcp-probe opts in to an MCP initialize POST when an MCP endpoint returns an error
 //   - timeout per request, one retry for timeouts / network errors / 5xx / 429
 //   - global + per-host concurrency limits, browser-like User-Agent (honestly suffixed)
 //   - 401/403/429/999 and bot challenges => "unverified" (not counted as broken)
 //   - npmjs.com package pages (403 to bots) are confirmed via registry.npmjs.org: 200 => ok, 404 => broken
 //   - entries whose last_verified (else updated, else added) is older than STALE_DAYS => "stale";
 //     long-form items: last_verified, else updated, else published
-// Usage: node scripts/linkcheck.mjs [--out dir] [--only id,id] [--limit N] [--no-longform]
+// Usage: node scripts/linkcheck.mjs [--out dir] [--only id,id] [--limit N] [--no-longform] [--mcp-probe]
 // Writes <out>/report.md and <out>/result.json; sets GITHUB_OUTPUT problems=<n>.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +25,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? proce
 const OUT = path.resolve(arg('--out', 'upkeep'));
 const ONLY = arg('--only', '') ? new Set(arg('--only').split(',')) : null;
 const LIMIT = +arg('--limit', 0);
+const MCP_PROBE = process.argv.includes('--mcp-probe');
 const STALE_DAYS = +(process.env.STALE_DAYS || 90);
 const TIMEOUT = +(process.env.LINK_TIMEOUT_MS || 20000);
 const CONCURRENCY = 8, PER_HOST = 2, MAX_HOPS = 10;
@@ -106,6 +108,7 @@ async function attempt(url, method) {
 
 // MCP initialize POST; returns a result only if the server answers with a status that shows it speaks MCP.
 async function mcpPost(url) {
+  if (!MCP_PROBE) return null;
   try {
     const res = await fetch(url, { method: 'POST', redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT),
       headers: headersFor(url, { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }),
@@ -125,7 +128,7 @@ async function check(url, isMcp) {
   let r = await attempt(url, 'HEAD');
   if (r.error || r.status >= 400) r = await attempt(url, 'GET'); // many servers mishandle HEAD
   if (transient(r)) { await sleep(3000); r = await attempt(url, 'GET'); }
-  if (isMcp && !r.error && r.status >= 400) { const p = await mcpPost(url); if (p) r = p; } // Streamable HTTP servers may 404 a plain GET
+  if (MCP_PROBE && isMcp && !r.error && r.status >= 400) { const p = await mcpPost(url); if (p) r = p; } // Streamable HTTP servers may 404 a plain GET
   if (!r.error && r.status === 403) { const n = await npmRegistryCheck(url); if (n) return n; }
   return classify(url, r, isMcp);
 }

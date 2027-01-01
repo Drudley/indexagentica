@@ -87,7 +87,8 @@ node scripts/validate.mjs     # content validation (+ checks generated files are
 node scripts/sync.mjs         # after editing schema/categories.json or scripts/lib/forms.mjs
 node scripts/build.mjs        # writes dist/ (INCLUDE_DRAFTS=1 to preview long-form drafts locally)
 node scripts/check-dist.mjs   # JSON + internal link checks on dist/
-node scripts/linkcheck.mjs    # link & freshness report -> upkeep/report.md
+node scripts/linkcheck.mjs    # link & freshness report -> upkeep/report.md (GET/HEAD only)
+node scripts/linkcheck.mjs --mcp-probe  # also POST MCP initialize if an MCP endpoint errors
 python3 -m http.server -d dist 8080   # preview at http://localhost:8080/
 ```
 
