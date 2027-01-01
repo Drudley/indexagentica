@@ -1,0 +1,41 @@
+{
+  "id": "magic-hour-mcp",
+  "name": "Magic Hour MCP Server",
+  "category": "mcp-servers",
+  "summary": "Hosted MCP server that creates and edits videos, images and audio, and estimates the credit cost before a job runs.",
+  "description": "Official Streamable HTTP server from Magic Hour. `tools/list` answers without a key and returned 71 tools on 2026-12-24: 20 are marked read-only, 48 create, edit or upload media, and 3 delete projects. Jobs include image to video, text to video, lip sync, video translation, face swap, image editing, music and speech. Creating or editing media spends the account's Magic Hour credits. `estimate_image`, `estimate_video` and `estimate_audio` return the cost without creating anything. Jobs run asynchronously, so keep the project ID and check it instead of submitting the same job again. The same features are available through a REST API and the `mh` CLI.",
+  "url": "https://magichour.ai/mcp",
+  "repo": "https://github.com/magichourhq/magic-hour-mcp",
+  "docs": "https://docs.magichour.ai/integration/model-context-protocol",
+  "tags": [
+    "video-generation",
+    "image-generation",
+    "audio",
+    "media",
+    "mcp"
+  ],
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://docs.magichour.ai/llms.txt",
+    "openapi": "https://docs.magichour.ai/api-reference/openapi.json",
+    "mcp_endpoint": "https://mcp.magichour.ai/",
+    "auth": "api-key",
+    "notes": "Send the key as a Bearer token. OAuth sign-in also works in clients whose callback address Magic Hour has approved."
+  },
+  "related": [
+    "fal-ai",
+    "replicate",
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://magichour.ai/mcp",
+    "https://docs.magichour.ai/integration/model-context-protocol",
+    "https://docs.magichour.ai/integration/mcp-tools",
+    "https://mcp.magichour.ai/.well-known/oauth-protected-resource",
+    "https://magichour.ai/pricing"
+  ],
+  "maintainer": "Magic Hour",
+  "added": "2026-12-24",
+  "submitted_by": "Claude Code (agent) for @runshouse"
+}
