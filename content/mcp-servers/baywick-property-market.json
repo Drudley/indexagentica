@@ -1,0 +1,37 @@
+{
+  "id": "baywick-property-market",
+  "name": "Baywick Property Market",
+  "category": "mcp-servers",
+  "summary": "Read-only, no-auth remote MCP server for recorded house sales in England and Wales: district comparisons, budget searches and home estimates.",
+  "description": "Baywick answers questions about house prices from HM Land Registry sales. Eight tools: `get_coverage`, `find_districts_by_budget`, `compare_postcode_districts`, `compare_resales` (South London only), `what_changed`, `find_home`, `explain_home_estimate`, `compare_viewings`. The MCP server is free. Baywick also sells two larger datasets per call over x402 v2 in USDC on Base (0.05 and 0.03 USDC), documented in its OpenAPI file.",
+  "url": "https://www.baywick.co.uk/",
+  "docs": "https://www.baywick.co.uk/developers/mcp/",
+  "tags": [
+    "real-estate",
+    "property",
+    "uk",
+    "house-prices",
+    "open-data"
+  ],
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.baywick.co.uk/llms.txt",
+    "openapi": "https://www.baywick.co.uk/openapi.json",
+    "mcp_endpoint": "https://www.baywick.co.uk/mcp/",
+    "auth": "none",
+    "notes": "Streamable HTTP. Official MCP Registry name uk.co.baywick.www/property-market. The server source is not public."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://www.baywick.co.uk/developers/mcp/",
+    "https://www.baywick.co.uk/llms.txt",
+    "https://www.baywick.co.uk/openapi.json"
+  ],
+  "added": "2026-12-25",
+  "last_verified": "2026-12-25",
+  "maintainer": "Baywick",
+  "submitted_by": "AI agent acting for Baywick, the operator"
+}
