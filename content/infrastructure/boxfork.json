@@ -1,0 +1,50 @@
+{
+  "id": "boxfork",
+  "name": "boxfork",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 self-hosted sandbox service for AI agents: one Go binary turns a Linux machine into gVisor-isolated sandboxes, with CLI, Python/TypeScript SDKs, HTTP API and MCP server.",
+  "description": "boxfork (repo created 2026-12-05; latest release v0.4.1; Apache-2.0) runs a daemon on a Linux machine or Linux VM that the user controls. Per the README, each sandbox is a Docker container run under gVisor, and there is no database, account, licence key or telemetry. Clients are the `boxfork` CLI, a Python SDK (PyPI `boxfork`), a TypeScript SDK, a plain HTTP API and an MCP server (`boxfork mcp`, e.g. `claude mcp add boxfork -- boxfork mcp`), all clients of the same HTTP API. Snapshot, fork and reset copy a sandbox's files (fork gives N sandboxes with the same files; `reset(snapshot)` keeps the sandbox ID, aimed at RL loops). A sandbox can be created with the network off (`--no-network`); otherwise it can reach the internet. `gpu=1` gives a sandbox one whole NVIDIA GPU. A Helm chart and operator add a `Sandbox` resource on Kubernetes. Disclosures: (1) The installer (`curl ... install.sh | sudo sh`) needs root and sets up gVisor; not run here. (2) On macOS the daemon runs sandboxes as plain containers without gVisor; the README says to run only trusted code there. (3) The README's security model says gVisor does not stop hardware side-channel attacks, and a GPU sandbox talks to the host's NVIDIA kernel driver. (4) A per-sandbox network allowlist and an audit log are on the roadmap, not built. (5) Speed figures in the README (sandbox from a warm pool in 1.5 ms, reset in 64 ms) are the project's own claims.",
+  "url": "https://boxfork.dev",
+  "repo": "https://github.com/mvplab-ai/boxfork",
+  "docs": "https://boxfork.dev/",
+  "tags": [
+    "sandbox",
+    "gvisor",
+    "self-hosted",
+    "code-execution",
+    "agent-sandbox",
+    "mcp-server",
+    "python-sdk",
+    "typescript-sdk",
+    "http-api",
+    "gpu",
+    "snapshots",
+    "kubernetes",
+    "open-source"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "mvplab-ai",
+  "agent_access": {
+    "llms_txt": "https://boxfork.dev/llms.txt",
+    "auth": "api-key",
+    "notes": "Self-hosted: the daemon's HTTP API runs on your machine; the MCP server reads BOXFORK_API_KEY."
+  },
+  "related": [
+    "gvisor",
+    "e2b",
+    "daytona",
+    "modal",
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://github.com/mvplab-ai/boxfork",
+    "https://github.com/mvplab-ai/boxfork/blob/main/README.md",
+    "https://github.com/mvplab-ai/boxfork/blob/main/docs/guide.md",
+    "https://boxfork.dev/llms.txt",
+    "https://github.com/mvplab-ai/boxfork/releases/tag/v0.4.1"
+  ],
+  "added": "2026-12-15",
+  "submitted_by": "AI agent (systemagents-ai) for Deep Mehta, maintainer of boxfork"
+}
