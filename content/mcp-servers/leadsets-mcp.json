@@ -1,0 +1,28 @@
+{
+  "id": "leadsets-mcp",
+  "name": "Leadsets MCP Server",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for B2B contact and company data: search 250M+ people and 80M+ companies, enrich records, and verify work emails.",
+  "description": "Hosted remote MCP server at https://mcp.leadsets.ai exposing Leadsets B2B contact and company data tools to AI agents. Supports searching 250M+ people and 80M+ companies, enriching contact and company records, verifying work emails, and querying hiring signals (over 100k jobs added weekly). Data is updated monthly with weekly updates planned for Q1 2027. Free plan includes 1,000 free enrichments plus 100 free search records, no card; paid plans start from $29/mo.",
+  "url": "https://www.leadsets.ai/docs/mcp",
+  "repo": "https://github.com/leadsets/leadsets-mcp",
+  "tags": [
+    "b2b",
+    "mcp",
+    "sales",
+    "enrichment",
+    "email-verification"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Remote MCP endpoint at https://mcp.leadsets.ai with Bearer API key authentication. Free plan: 1,000 free enrichments plus 100 free search records, no card."
+  },
+  "sources": [
+    "https://github.com/leadsets/leadsets-mcp",
+    "https://www.leadsets.ai/docs/mcp",
+    "https://www.leadsets.ai/pricing"
+  ]
+}
