@@ -1,0 +1,43 @@
+{
+  "id": "tunesizzle",
+  "name": "TuneSizzle",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for TuneSizzle AI music creation: generate songs and music videos, search the public catalog, read lyrics, manage your library, and fetch release packages.",
+  "description": "Official hosted remote MCP server for TuneSizzle (`io.github.PeacekeeperMCP/tunesizzle`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) and exposes 9 tools: `generate_song`, `check_generation`, `list_my_songs`, `get_song`, `search_public_songs`, `set_song_visibility`, `generate_music_video`, `check_music_video`, and `get_release_package`. New accounts receive 100 free credits on signup with no card required (1 Create run produces 2 versions with cover art and a vertical reel). Credits are priced at 50 credits ($1) per song ($2 per Create run) via non-expiring packs, with optional monthly plans for lower per-credit pricing and premium models; failed generations are automatically refunded. The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://tunesizzle.com",
+  "repo": "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
+  "docs": "https://tunesizzle.com/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "music",
+    "audio-generation",
+    "video-generation"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://tunesizzle.com/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://tunesizzle.com/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/tunesizzle. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization"
+  ],
+  "sources": [
+    "https://tunesizzle.com",
+    "https://tunesizzle.com/connect",
+    "https://tunesizzle.com/pricing",
+    "https://tunesizzle.com/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}

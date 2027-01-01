@@ -1,0 +1,44 @@
+{
+  "id": "gridrocket-relay",
+  "name": "GridRocket Relay",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for GridRocket Relay: connect AI coding assistants to a paired local Windows Delphi or Free Pascal compiler to upload sources, run builds, and fetch artifacts.",
+  "description": "Official hosted remote MCP server for GridRocket Relay (`io.github.PeacekeeperMCP/gridrocket-relay`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) or a static Bearer tool token to relay compile jobs over outbound HTTPS to a paired local Windows Delphi or Free Pascal compiler. Tools documented on `/relay` include `compiler_info`, `create_upload`, `compile`, `get_job`, and `cancel_job` (no arbitrary shell or file browsing; source and build archives are deleted after 7 days). Pricing is $9.99/mo standalone (1 Windows relay, 1,000 compiles/mo, 25 GB zip transfer/mo, up to 20 compiles/hr) or included at $0 extra with any paid GridRocket server (no monthly compile or transfer limit, up to 60 compiles/hr per relay). Requires your own Delphi or Free Pascal license and the local `GridRocketRelay` connector. The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://gridrocket.dev/relay",
+  "repo": "https://github.com/PeacekeeperMCP/gridrocket-relay-mcp",
+  "docs": "https://gridrocket.dev/relay",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "compiler",
+    "delphi",
+    "free-pascal"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://gridrocket.dev/mcp/relay",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE) or static Bearer tool token (Authorization: Bearer <tool token>). Protected resource metadata at https://gridrocket.dev/.well-known/oauth-protected-resource/mcp/relay. Requires a paired local GridRocketRelay connector and your own Delphi/FPC license. Official MCP Registry ID: io.github.PeacekeeperMCP/gridrocket-relay. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization",
+    "gridrocket"
+  ],
+  "sources": [
+    "https://gridrocket.dev/relay",
+    "https://gridrocket.dev/pricing",
+    "https://gridrocket.dev/docs/relay-connector",
+    "https://gridrocket.dev/.well-known/oauth-protected-resource/mcp/relay",
+    "https://github.com/PeacekeeperMCP/gridrocket-relay-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}

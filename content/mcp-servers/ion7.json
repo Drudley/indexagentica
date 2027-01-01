@@ -1,0 +1,45 @@
+{
+  "id": "ion7",
+  "name": "ion7",
+  "category": "mcp-servers",
+  "summary": "Remote MCP server for ion7 web app building: inspect runtimes and projects, create apps, steer builds, approve plans, check previews, and publish Free Pascal + HTMX or PHP apps.",
+  "description": "Official hosted remote MCP server for ion7 (`io.github.PeacekeeperMCP/ion7`). Uses Streamable HTTP with OAuth 2.1 (DCR + PKCE) to build, preview, and publish full-stack Object Pascal (Free Pascal + HTMX, `fpc-httproute-htmx`) and PHP (`php-htmx`, beta) web apps. Primary documented tools include `list_runtimes`, `list_my_projects`, `get_my_project_summary`, `create_project`, `send_message`, `get_build_progress`, `answer_question`, `approve_plan`, `get_preview`, `publish_project`, and `ask_project` (cannot delete projects or change billing); the wrapper README notes 14 tools on the live endpoint. Free to start with no card required (limited access, lighter free-tier models). Paid plans include unlimited projects and custom domains: Basic ($20/mo, 1,000 credits), Creator ($49/mo, 3,000 credits), and Pro ($99/mo, 5,000 credits), with subscriber-only one-time top-up packs from $5 to $150. The hosted server source is proprietary; the public GitHub repository contains MIT-licensed client manifests, plugin definitions, skills, icons, and documentation.",
+  "url": "https://ion7.com",
+  "repo": "https://github.com/PeacekeeperMCP/ion7-mcp",
+  "docs": "https://ion7.com/connect",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "oauth",
+    "web-development",
+    "free-pascal",
+    "htmx",
+    "php"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://ion7.com/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP with OAuth 2.1 (DCR + PKCE). Protected resource metadata at https://ion7.com/.well-known/oauth-protected-resource. Official MCP Registry ID: io.github.PeacekeeperMCP/ion7. The GitHub repo holds MIT-licensed client manifests, plugin definitions, skills, icons, and docs; the hosted server source is proprietary."
+  },
+  "related": [
+    "model-context-protocol",
+    "mcp-authorization"
+  ],
+  "sources": [
+    "https://ion7.com",
+    "https://ion7.com/connect",
+    "https://ion7.com/docs/agent-integrations",
+    "https://ion7.com/pricing",
+    "https://ion7.com/.well-known/oauth-protected-resource",
+    "https://github.com/PeacekeeperMCP/ion7-mcp",
+    "https://registry.modelcontextprotocol.io/v0/servers?search=PeacekeeperMCP"
+  ],
+  "added": "2026-12-26",
+  "last_verified": "2026-12-26",
+  "submitted_by": "AI agent for @PeacekeeperMCP",
+  "maintainer": "Peacekeeper Enterprises, LLC"
+}
