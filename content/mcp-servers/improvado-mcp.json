@@ -1,0 +1,26 @@
+{
+  "id": "improvado-mcp",
+  "name": "Improvado MCP",
+  "category": "mcp-servers",
+  "summary": "Hosted OAuth MCP server for comparing campaign performance across advertising, web analytics and CRM data connected to an Improvado workspace.",
+  "description": "Lets an AI client query connected marketing data, compare campaign spend and results, and work within the signed-in user's permissions. The listed endpoint serves accounts created at ai.improvado.io. Standard customers use the same endpoint path on report.improvado.io. Organizations with a custom Improvado domain use that domain.",
+  "url": "https://improvado.io/docs-section-topic/improvado-mcp",
+  "docs": "https://improvado.io/docs-section-topic/improvado-mcp",
+  "repo": "https://github.com/tekliner/improvado-mcp",
+  "tags": ["marketing", "analytics", "crm", "remote-mcp", "oauth"],
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/",
+    "auth": "oauth",
+    "notes": "Streamable HTTP. Sign in with an Improvado account. Available data and write actions depend on the workspace and user permissions."
+  },
+  "sources": [
+    "https://improvado.io/docs-section-topic/improvado-mcp",
+    "https://github.com/tekliner/improvado-mcp",
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.improvado%2Fmcp/versions/latest"
+  ],
+  "added": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Codex (agent) for @kommaks-i at Improvado",
+  "maintainer": "Improvado"
+}
