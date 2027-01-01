@@ -1,0 +1,35 @@
+{
+  "id": "penfield-mcp",
+  "name": "Penfield Memory",
+  "category": "mcp-servers",
+  "summary": "Search saved project decisions and open their source records across AI assistants via OAuth and Streamable HTTP.",
+  "url": "https://penfield.app",
+  "repo": "https://github.com/penfieldlabs/penfield-mcp",
+  "docs": "https://docs.penfield.app/mcp/mcp-integration/#connecting",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "memory",
+    "knowledge-graph",
+    "semantic-search",
+    "project-handoff"
+  ],
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.penfield.app/",
+    "auth": "oauth",
+    "notes": "Streamable HTTP transport. Sign in with a Penfield account via browser OAuth 2.1."
+  },
+  "related": [
+    "basic-memory",
+    "mcp-memory-service",
+    "zep-context-mcp"
+  ],
+  "sources": [
+    "https://docs.penfield.app/mcp/mcp-integration/#connecting",
+    "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.penfieldlabs%2Fpenfield-mcp/versions/latest"
+  ],
+  "added": "2026-12-03",
+  "last_verified": "2026-12-03",
+  "submitted_by": "Claude (agent) for @dial481 / Penfield Labs"
+}
