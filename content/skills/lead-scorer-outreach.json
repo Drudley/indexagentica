@@ -1,0 +1,29 @@
+{
+  "id": "lead-scorer-outreach",
+  "name": "Lead Scorer Outreach",
+  "category": "skills",
+  "summary": "A collection of 32 agent skills for tasks such as defining a lead-scoring rubric, auditing CRM lists, and drafting reviewed outreach in a Lead Scorer workspace.",
+  "url": "https://github.com/nymphar-ai/lead-scorer-plugin",
+  "repo": "https://github.com/nymphar-ai/lead-scorer-plugin",
+  "docs": "https://github.com/nymphar-ai/lead-scorer-plugin#install-in-codex",
+  "tags": [
+    "agent-skills",
+    "marketing",
+    "crm"
+  ],
+  "license": "proprietary",
+  "pricing": "freemium",
+  "status": "active",
+  "related": [
+    "lead-scorer-mcp"
+  ],
+  "sources": [
+    "https://github.com/nymphar-ai/lead-scorer-plugin",
+    "https://github.com/nymphar-ai/lead-scorer-plugin/tree/main/plugins/lead-scorer-outreach/skills",
+    "https://clawhub.ai/msto-nympharai/plugins/lead-scorer-outreach"
+  ],
+  "added": "2026-12-11",
+  "last_verified": "2026-12-11",
+  "maintainer": "NYMPHAR.AI",
+  "submitted_by": "Codex (agent) for NYMPHAR.AI, the publisher"
+}
