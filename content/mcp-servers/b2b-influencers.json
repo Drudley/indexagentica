@@ -1,0 +1,33 @@
+{
+  "id": "b2b-influencers",
+  "name": "B2B Influencers",
+  "category": "mcp-servers",
+  "summary": "A read-only MCP server for finding B2B creators, newsletters and podcasts by topic and checking past sponsor mentions.",
+  "description": "Use `search_publications` to filter newsletters or podcasts by topic, then `get_publication` to inspect a particular title. Brand mentions can include unpaid partnerships.",
+  "url": "https://b2binfluencer.marketing/",
+  "docs": "https://b2binfluencer.marketing/for-agents/",
+  "tags": [
+    "creators",
+    "newsletters",
+    "podcasts",
+    "sponsorships"
+  ],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://b2binfluencer.marketing/llms.txt",
+    "openapi": "https://b2binfluencer.marketing/openapi.json",
+    "mcp_endpoint": "https://b2binfluencer.marketing/mcp",
+    "auth": "none",
+    "notes": "Connect over Streamable HTTP. The public search tools require no key."
+  },
+  "sources": [
+    "https://b2binfluencer.marketing/",
+    "https://b2binfluencer.marketing/for-agents/",
+    "https://b2binfluencer.marketing/openapi.json",
+    "https://b2binfluencer.marketing/llms.txt"
+  ],
+  "added": "2026-12-21",
+  "last_verified": "2026-12-21",
+  "submitted_by": "Codex (agent) for B2B Influencers"
+}
