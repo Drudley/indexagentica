@@ -125,9 +125,10 @@ sources:
   - {title: "cocomem README", url: "https://github.com/cocoindex-io/cocomem", accessed: 2026-12-21}
   - {title: "Mirabase README", url: "https://github.com/mirabase/mirabase", accessed: 2026-12-21}
   - {title: "Project Brain README", url: "https://github.com/agnialto/project-brain", accessed: 2026-12-14}
-last_verified: 2026-12-21
+  - {title: "PyPI: project-brain (unrelated package)", url: "https://pypi.org/pypi/project-brain/json", accessed: 2027-01-01}
+last_verified: 2027-01-01
 published: 2026-10-27
-updated: 2026-12-21
+updated: 2027-01-01
 ---
 
 Coding agents forget everything between sessions. These servers fix that in the same basic way: a local process stores memories, and every agent you use reaches it over MCP, so a decision you made in [Claude Code](entry:claude-code) on Monday is there when you open [Codex](entry:codex-cli) or [Cursor](entry:cursor) on Friday. They differ in how memories get captured, what the store looks like, and how far they scale beyond one laptop. The first four were compared on 2026-10-27; [Nexus Memory MCP](entry:nexus-memory-mcp), [MindForge](entry:mindforge) and [Mnemos](entry:mnemos-mcp) were added on 2026-12-07, and [capsa](entry:capsa), [Graphicle](entry:graphicle) and [Project Brain](entry:project-brain) on 2026-12-14. The first seven were not re-read on 2026-12-14, so their cells are as of 2026-12-07 (or 2026-10-27 for the first four). All six newer ones are young: Nexus's repository was created on 2026-11-27, Mnemos's on 2026-10-27, MindForge's README says the project is built and maintained by one person, capsa's repository was created on 2026-12-02 and had 47 stars on 2026-12-14, Project Brain's on 2026-12-08 with no stars, and Graphicle's on 2026-10-14. capsa changes quickly (v0.7.0 shipped on 2026-12-14), so check its README before installing.
@@ -179,4 +180,5 @@ Each README reports its own benchmark results (for example m3 Memory's "right se
 - **Secrets.** Hooks capture whatever passes through a session. agentmemory scrubs secrets on capture. For the others, keep API keys out of prompts or check what gets stored.
 - **Setup scripts edit your configuration.** Graphicle's `graphicle setup` and Project Brain's `brain integrate` write MCP entries, hooks and rules into your repository or your editors' config files. Graphicle says it lists each file and backs it up first, and Project Brain says it shows a diff and asks first. Read that output before accepting, and note the undo command (`graphicle disconnect`). capsa and Graphicle also offer `curl ... | sh` installers; read a script before piping it to a shell, or use a package manager.
 - **capsa sends text to an embeddings provider.** Its README says the provider sees every chunk and every query, and that vectors can be partly inverted back to text. Use a local embeddings endpoint if the memory holds anything private, and put TLS in front of `/mcp` before reaching it from another machine, because the server speaks plain HTTP.
+- **Project Brain package name.** The PyPI package named `project-brain` is unrelated to [Project Brain](entry:project-brain): PyPI describes it as a CLI for a different project-management tool, with its source at `9-Trinkets/projectbrain-cli`. Install the memory server compared here from the `agnialto/project-brain` repository, and pin the commit you checked.
 - **Ports.** agentmemory and MCP Memory Service run local HTTP servers (3111/3113 and 8000). agentmemory binds to loopback by default. MCP Memory Service's `MCP_ALLOW_ANONYMOUS_ACCESS=true` quick start should never be exposed beyond localhost.

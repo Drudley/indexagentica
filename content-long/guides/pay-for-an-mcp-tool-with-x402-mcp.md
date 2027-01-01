@@ -18,14 +18,14 @@ sources:
   - {title: "@x402/mcp README (x402-foundation/x402)", url: "https://github.com/x402-foundation/x402/tree/main/typescript/packages/mcp", accessed: 2026-12-09}
   - {title: "@x402/mcp package metadata (npm registry, 2.34.0)", url: "https://registry.npmjs.org/@x402/mcp/2.34.0", accessed: 2026-12-14}
   - {title: "@x402/mcp README, raw", url: "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/mcp/README.md", accessed: 2026-12-09}
-  - {title: "@x402/mcp client source (x402MCPClient.ts): the refusal error and defaults", url: "https://github.com/x402-foundation/x402/blob/main/typescript/packages/mcp/src/client/x402MCPClient.ts", accessed: 2026-12-14}
+  - {title: "@x402/mcp client source (x402MCPClient.ts): the refusal error and defaults", url: "https://github.com/x402-foundation/x402/blob/e1442c9fd3e91a65f3e131cb55e9b6779301ac4d/typescript/packages/mcp/src/client/x402MCPClient.ts", accessed: 2027-01-01}
   - {title: "Circle: USDC contract addresses (Base Sepolia)", url: "https://developers.circle.com/stablecoins/usdc-contract-addresses", accessed: 2026-12-14}
   - {title: "x402 MCP transport v2 specification", url: "https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md", accessed: 2026-12-09}
   - {title: "x402 client source: SpendControls and the $1 default", url: "https://raw.githubusercontent.com/x402-foundation/x402/main/typescript/packages/core/src/client/x402Client.ts", accessed: 2026-12-09}
   - {title: "x402 repository (x402-foundation/x402)", url: "https://github.com/x402-foundation/x402", accessed: 2026-12-09}
-last_verified: 2026-12-14
+last_verified: 2027-01-01
 published: 2026-12-09
-updated: 2026-12-14
+updated: 2027-01-01
 ---
 
 [`@x402/mcp`](entry:x402-mcp) lets an MCP server charge for individual tool calls and lets an MCP client pay for them without a human in the loop. It is the MCP counterpart of the HTTP flow in [Pay for an API as an agent with x402](guide:pay-for-an-api-with-x402), which also explains the protocol, the 402 payload and how to get test tokens. Read that first if x402 is new to you.
@@ -133,7 +133,7 @@ Notes on this sample:
 
 - Replace the `0xYourExpectedPayee` placeholder with the payee address you expect. Write it into code, or load it from configuration you control, not from the server's own response. A hook that trusts whatever the server says verifies nothing.
 - `spentAtomic` is never incremented in this sample, because the sample stops at one tool call. Update it from the `onAfterPayment` hook (which receives the settlement) and persist it if the process restarts.
-- A refused payment is an exception, not a normal result. Per the client source, when `onPaymentRequested` returns `false` the call rejects with `Error("Payment request denied")`, which is what the `catch` block handles. The same check runs again before any corrective payment. Handle it so the agent sees a clear "payment refused by policy" message instead of a crash, and so a retry loop does not keep asking.
+- A refused payment is an exception, not a normal result. Per the client source, when `onPaymentRequested` returns `false` the call rejects with `Error("Payment request denied")`, which is what the `catch` block handles. The same check runs again before any corrective payment. In the pinned commit (`e1442c9`, 2026-12-17), a corrective retry signs the offer that was already approved. Handle it so the agent sees a clear "payment refused by policy" message instead of a crash, and so a retry loop does not keep asking.
 - To see a price without paying, make the hook log `paymentRequired.accepts` and return `false`; the call then rejects as above. With `autoPayment: false` the client throws `Error("Payment required")` instead, with the `PaymentRequired` data on the error object.
 - The `asset` check matters because the server chooses the token. The cap in `spendControls` applies to assets the SDK recognizes by default (`$1` default); pinning the asset address in your hook means a server cannot swap in a different token under the same price. The address in the sample is Circle's listed USDC for Base Sepolia; use the correct address for any other network from the issuer's own list.
 - Do not hand the raw wallet or this client to an agent as a tool. Let your own code decide which tool to call and with what arguments, or put human approval in front of every payment.

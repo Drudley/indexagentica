@@ -19,13 +19,13 @@ criteria:
   - Enterprise and privacy
 rows:
   cursor:
-    Where it runs: "Local agent in the Cursor editor and CLI; Cloud Agents in isolated Cursor VMs; or Self-Hosted Machines that run the tools on your own workers while Cursor runs the agent loop"
-    Background and async work: "Run many Cloud Agents in parallel without your machine online. Start them from desktop, web, iOS, Slack, GitHub or Bitbucket comments, Linear or the API; Automations"
+    Where it runs: "Now documented as Grok Build. Local agent in the editor and TUI; Cloud Agents in isolated vendor VMs; or Self-Hosted Machines that run the tools on your own workers while Grok Build runs the agent loop"
+    Background and async work: "Run many Cloud Agents in parallel without your machine online. Start from desktop, web, iOS or Android, Slack, GitHub or Bitbucket comments, Linear or the API; Automations. Cloud Agents need Premium or higher, Teams or Enterprise"
     PR workflow: "Cloud agents clone from GitHub, GitLab, Azure DevOps or Bitbucket, work on a branch and open pull requests, including multi-repo; Bugbot reviews PRs"
-    Model choice: "Cursor models (Composer, Grok) plus OpenAI, Anthropic and Google models; Cloud Agents use a curated subset"
+    Model choice: "Included models: Grok 4.7, 4.6, 4.5 and Composer 2.5. OpenAI, Anthropic and Google models on Premium and above, Teams and Enterprise; Cloud Agents use a curated subset"
     MCP and skills: "MCP over HTTP and stdio with OAuth, locally and in Cloud Agents; Agent Skills from .agents/.cursor/.claude/.codex skills folders"
-    Pricing: "Free; Plus $8/mo; Premium $30; Super $100; Ultra $200; Teams $30–$200 per seat; Enterprise custom. Third-party models billed at API list price"
-    Enterprise and privacy: "Privacy Mode (no training by Cursor or providers, on by default for Enterprise), team enforcement, allowed team IDs, network allowlists, private connectivity, enterprise hooks"
+    Pricing: "X Subscription (2027-01-01). Free; Plus $8/mo; Premium $30; Super $100; Ultra $200; Teams $30–$200 per seat. Paid plans: weekly usage pool shared with Grok. Third-party models bill separately at API list price"
+    Enterprise and privacy: "Privacy Mode (no training by Grok Build or providers, on by default for Enterprise; does not cover your own API keys), team enforcement, allowed team IDs, network allowlists, private connectivity, enterprise hooks"
   vscode-agents:
     Where it runs: "In the editor (Local or Copilot harness), in worktrees, or the Cloud target on provider-managed infrastructure; Claude and Codex harnesses also available"
     Background and async work: "Agents window manages multiple sessions; Copilot CLI and the Codex harness support background work; cloud sessions keep running remotely"
@@ -60,11 +60,13 @@ rows:
     Enterprise and privacy: "Enterprise governance for models, MCP, permissions and sign-in, IdP integration, customer-managed KMS keys; individual content may be used for service improvement unless you opt out"
 verdict: "For the most ways to run in the cloud, from managed VMs to your own machines, use Cursor. To stay inside your editor and Copilot plan, use VS Code agent mode; it can also run Claude and Codex. Antigravity is local-first, with a free tier and strong artifact review, but no documented PR flow. Devin is the most fully asynchronous cloud teammate, with deep ticket-to-PR integrations. Kiro bundles cloud sessions into its credit plans. All five support MCP and Agent Skills."
 sources:
-  - {title: "Grok Build docs, Cloud Agents (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent", accessed: 2026-10-16}
-  - {title: "Grok Build docs, Self-hosted machines (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted", accessed: 2026-10-16}
-  - {title: "Grok Build docs, Models and pricing (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/models-and-pricing", accessed: 2026-10-16}
-  - {title: "Grok Build docs, Privacy and data governance (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance", accessed: 2026-10-16}
-  - {title: "Grok Build docs, MCP (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/mcp", accessed: 2026-10-16}
+  - {title: "Grok Build docs, Cloud Agents (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent", accessed: 2027-01-01}
+  - {title: "Grok Build docs, Self-hosted machines (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted", accessed: 2027-01-01}
+  - {title: "Grok Build docs, Models and pricing (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/models-and-pricing", accessed: 2027-01-01}
+  - {title: "Grok Build docs, Privacy and data governance (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance", accessed: 2027-01-01}
+  - {title: "Grok Build docs, MCP (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/mcp", accessed: 2027-01-01}
+  - {title: "Grok Build docs, The X Subscription pricing", url: "https://docs.grok.com/x-subscription/pricing", accessed: 2027-01-01}
+  - {title: "Grok Build docs, Skills (formerly Cursor docs)", url: "https://docs.grok.com/build/agents-window/skills", accessed: 2027-01-01}
   - {title: "VS Code, Build with AI", url: "https://code.visualstudio.com/docs/agents/overview", accessed: 2026-10-16}
   - {title: VS Code agent harnesses, url: "https://code.visualstudio.com/docs/agents/run/agent-harnesses", accessed: 2026-10-16}
   - {title: VS Code Agent Skills, url: "https://code.visualstudio.com/docs/agent-customization/agent-skills", accessed: 2026-10-16}
@@ -85,8 +87,9 @@ sources:
   - {title: Kiro skills, url: "https://kiro.dev/docs/skills", accessed: 2026-10-16}
   - {title: Kiro pricing, url: "https://kiro.dev/pricing/", accessed: 2026-10-16}
   - {title: Kiro data protection, url: "https://kiro.dev/docs/privacy-and-security/data-protection", accessed: 2026-10-16}
-last_verified: 2026-10-16
+last_verified: 2027-01-01
 published: 2026-10-16
+updated: 2027-01-01
 ---
 
 ## The axis this covers
@@ -106,5 +109,11 @@ The [terminal coding agents comparison](comparison:coding-agent-harnesses) is ab
 ## Notes
 
 - **Skills are portable.** Every product here reads `SKILL.md` skills (see [Agent Skills](entry:agent-skills-spec)). Cursor, VS Code and Devin all read `.agents/skills/`; Kiro uses `.kiro/skills/`. Installers and packs are covered in [Agent skill packs, skills CLIs and registries](comparison:agent-skill-packs-and-installers).
-- **Privacy defaults differ.** Cursor turns Privacy Mode on by default only for Enterprise. Devin and Kiro may use individual users' content unless you opt out (Devin: paid plans can opt out).
+- **Privacy defaults differ.** Cursor turns Privacy Mode on by default only for Enterprise. Grok Build's docs add that Privacy Mode does not cover requests sent with your own API keys. Devin and Kiro may use individual users' content unless you opt out (Devin: paid plans can opt out).
 - **Not covered:** GitHub Copilot coding agent, Windsurf and Jules have no entries in the index yet. VS Code's Cloud target is the documented way to reach a GitHub cloud agent from the editor.
+
+## Cursor is now documented as Grok Build
+
+On 2027-01-01 we rechecked only the Cursor row, against the current docs, which call the product Grok Build. The other four rows were not re-read and remain as of 2026-10-16. The rest of this page keeps the name Cursor to mean the same product.
+
+Grok Build is sold as part of The X Subscription. Each paid plan includes one weekly pool of usage for the included models, shared across the editor, the TUI, Cloud Agents and the Grok apps. Free has no third-party models, and Plus ($8 a month, or $80 a year) has no Cloud Agents, Automations, Bugbot, third-party models or bring-your-own API keys. Premium ($30 a month, or $300 a year) adds those features; third-party models are paid at API list price from prepaid credit. Teams and Enterprise also pay a Grok Build Token Rate on eligible third-party models. The prices exclude tax. Teams are billed monthly per seat. Existing customers on the older Pro, Pro+, Ultra, Start and Teams plans keep those legacy plans, with monthly usage pools. Customer managed encryption keys are available to Enterprise customers.

@@ -51,14 +51,14 @@ rows:
     Pricing (2026-10-25): "Core features (analytics, caching, rate limiting) free. Logs: Workers Logs pricing for accounts whose first gateway dates from 2026-09-24 on, else Legacy Logs limits. Unified Billing: 5% fee on credits, tokens without markup. Guardrails billed as Workers AI inference"
     License: "Proprietary"
   portkey-ai-gateway:
-    What it is: "Open-source gateway (npx @portkey-ai/gateway) plus a hosted platform with logs, guardrails and prompt management. Palo Alto Networks completed its acquisition of Portkey and is integrating it as Prisma AIRS AI Gateway"
+    What it is: "Open-source gateway (npx @portkey-ai/gateway) plus a hosted platform with logs, guardrails and prompt management. Palo Alto Networks acquired Portkey; portkey.ai now says Portkey is Prisma AIRS AI Gateway, generally available"
     Run it where: "Self-host (Node; local on :8787 with a console), Portkey-hosted SaaS, or enterprise private-cloud/VPC deployments"
     API: "OpenAI-compatible client; provider chosen per request or through configs"
     Routing and fallback: "Configs: retries, fallbacks, load balancing, conditional routing, timeouts (all in the open-source gateway)"
-    Caching: "Simple caching on the hosted Developer plan; simple and semantic caching on Production"
-    Spend and access controls: "Virtual keys with budgeting; RBAC and service-account keys on Production; granular budgets, rate limits and SSO on Enterprise; guardrails"
-    MCP tools: "Yes: Portkey MCP Gateway for central auth, per-server/per-tool access, identity forwarding and tool-call logs"
-    Pricing (2026-10-25): "Open source free. Developer free (10k recorded logs/month, 3-day log retention). Production $49/month (100k logs, +$9 per extra 100k up to 3M). Enterprise custom"
+    Caching: "Simple caching on all plans. Portkey docs disagree on semantic caching: the feature table lists it for Pro and Enterprise, the cache reference only for select Enterprise plans"
+    Spend and access controls: "Budget, token and rate limits at several levels, including per API key and per workspace; Model Catalog replaced Virtual Keys; RBAC and SSO; guardrails"
+    MCP tools: "Yes: Portkey MCP Gateway for central auth, per-server/per-tool access, upstream credential injection and tool-call logs"
+    Pricing (2026-10-25): "Rechecked 2027-01-01. Open source free. Portkey docs: Dev free (10k requests/month); Pro $49/month (100k, then $9 per 100k up to 3M); Enterprise custom. Prisma AIRS: separately metered in Software NGFW credits"
     License: "MIT (open-source gateway)"
   litellm-mcp-gateway:
     What it is: "LiteLLM AI Gateway (the LiteLLM Proxy): self-hosted server with one OpenAI-compatible endpoint for 100+ providers, MCP tools and A2A agents. Listed here as LiteLLM MCP Gateway"
@@ -81,17 +81,23 @@ sources:
   - {title: "Cloudflare AI Gateway pricing", url: "https://developers.cloudflare.com/ai-gateway/reference/pricing/", accessed: 2026-10-25}
   - {title: "Cloudflare AI Gateway: Unified API (OpenAI compat)", url: "https://developers.cloudflare.com/ai-gateway/usage/chat-completion/", accessed: 2026-10-25}
   - {title: "Cloudflare AI Gateway: Request retry and fallback (dynamic routing)", url: "https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/", accessed: 2026-10-25}
-  - {title: "Portkey AI Gateway README", url: "https://github.com/Portkey-AI/gateway", accessed: 2026-10-25}
-  - {title: Portkey pricing, url: "https://portkey.ai/pricing", accessed: 2026-10-25}
-  - {title: "Portkey docs: MCP Gateway", url: "https://portkey.ai/docs/product/mcp-gateway", accessed: 2026-10-25}
+  - {title: "Portkey AI Gateway README", url: "https://github.com/Portkey-AI/gateway", accessed: 2027-01-01}
+  - {title: "Portkey docs: Feature Comparison", url: "https://portkey.ai/docs/product/product-feature-comparison", accessed: 2027-01-01}
+  - {title: "Palo Alto Networks docs: License for AI Gateway", url: "https://docs.paloaltonetworks.com/prisma-airs/activation-and-onboarding/license-ai-gateway", accessed: 2027-01-01}
+  - {title: "Portkey docs: Cache (Simple & Semantic)", url: "https://portkey.ai/docs/product/ai-gateway/cache-simple-and-semantic", accessed: 2027-01-01}
+  - {title: "Portkey docs: Enforcing Budget, Token & Rate Limits", url: "https://portkey.ai/docs/guides/use-cases/enforcing-limits-and-budgets", accessed: 2027-01-01}
+  - {title: "Portkey docs: Virtual Keys migrated to Model Catalog", url: "https://portkey.ai/docs/product/ai-gateway/virtual-keys", accessed: 2027-01-01}
+  - {title: Portkey home page, url: "https://portkey.ai/", accessed: 2027-01-01}
+  - {title: "Portkey docs: MCP Gateway", url: "https://portkey.ai/docs/product/mcp-gateway", accessed: 2027-01-01}
   - {title: "Palo Alto Networks: Completes Acquisition of Portkey (blog, 2026-05-29)", url: "https://www.paloaltonetworks.com/blog/ai-security/securing-and-governing-ai-agents-at-scale-through-a-unified-ai-gateway/", accessed: 2026-10-25}
   - {title: "LiteLLM docs: LiteLLM AI Gateway", url: "https://docs.litellm.ai/docs/simple_proxy", accessed: 2026-10-25}
   - {title: "LiteLLM docs: Caching", url: "https://docs.litellm.ai/docs/proxy/caching", accessed: 2026-10-25}
   - {title: "LiteLLM docs: MCP Gateway", url: "https://docs.litellm.ai/docs/mcp", accessed: 2026-10-25}
   - {title: "LiteLLM LICENSE", url: "https://raw.githubusercontent.com/BerriAI/litellm/main/LICENSE", accessed: 2026-10-25}
   - {title: "LiteLLM releases", url: "https://github.com/BerriAI/litellm/releases", accessed: 2026-10-25}
-last_verified: 2026-10-25
+last_verified: 2027-01-01
 published: 2026-10-25
+updated: 2027-01-01
 ---
 
 An LLM gateway sits between your agents and the model providers. Your code talks to one endpoint, and the gateway handles keys, routing, retries, caching, logging and spend limits. For agents that loop dozens of times per task, it is where you stop runaway costs and survive a provider outage without code changes.
@@ -118,9 +124,9 @@ flowchart LR
 
 **Fallback that doesn't bill you twice.** Agent loops hit rate limits. OpenRouter retries other models from a `models` array and says failed attempts aren't charged. Vercel records every routing attempt in its request logs. Cloudflare, Portkey and LiteLLM all have configurable retries and fallbacks.
 
-**Hard spend caps.** Budgets come in different shapes. Vercel budgets apply per team, project, API key or member, but only to spend on Vercel's own credentials: BYOK spend doesn't count, and a failed BYOK request can fall back to system credentials. LiteLLM and Portkey budgets attach to virtual keys, so you can give each agent or user its own capped key. OpenRouter allows a credit cap per API key. Cloudflare's documented control is rate limiting rather than budgets.
+**Hard spend caps.** Budgets come in different shapes. Vercel budgets apply per team, project, API key or member, but only to spend on Vercel's own credentials: BYOK spend doesn't count, and a failed BYOK request can fall back to system credentials. LiteLLM budgets attach to virtual keys, and Portkey can set budgets on individual API keys and workspaces, so you can give each agent or user its own capped key. Portkey has moved its Virtual Keys feature to Model Catalog. OpenRouter allows a credit cap per API key. Cloudflare's documented control is rate limiting rather than budgets.
 
-**Caching.** Cloudflare, Portkey and LiteLLM can return cached responses for identical requests, and Portkey (Production) and LiteLLM also offer semantic caching. Be careful with caching for agents: a cached tool-planning step can replay a stale decision. Scope caches to read-only, deterministic calls.
+**Caching.** Cloudflare, Portkey and LiteLLM can return cached responses for identical requests, and Portkey and LiteLLM also offer semantic caching (Portkey's own docs disagree on which plans include it, see below). Be careful with caching for agents: a cached tool-planning step can replay a stale decision. Scope caches to read-only, deterministic calls.
 
 **One key layer for models and tools.** LiteLLM's MCP gateway and Portkey's MCP Gateway put tool calls behind the same keys, logs and access rules as model calls. Want that without adopting either? [Kong AI Gateway](entry:kong-ai-gateway) has an AI MCP Proxy plugin, which needs Kong's AI license. Or bridge stdio servers yourself (see [Bridge stdio and remote MCP servers](guide:bridge-stdio-and-remote-mcp-servers)).
 
@@ -128,7 +134,9 @@ flowchart LR
 
 ## Ownership and licensing notes
 
-- **Portkey** was acquired by Palo Alto Networks. The deal closed per a Palo Alto Networks blog post dated 2026-05-29, and Portkey's AI Gateway is being integrated into Prisma AIRS. The open-source gateway repo is still MIT, and its README announces a Gateway 2.0 pre-release that merges Portkey's enterprise gateway into the open-source project.
+- **Portkey** was acquired by Palo Alto Networks. The deal closed per a Palo Alto Networks blog post dated 2026-05-29, and portkey.ai now says Portkey is Prisma AIRS AI Gateway and generally available. The open-source gateway repo is still MIT, and its README announces a Gateway 2.0 pre-release that merges Portkey's enterprise gateway into the open-source project.
+  - On 2027-01-01 we rechecked only the Portkey row. The former pricing page, `portkey.ai/pricing`, returned 404 when we requested it. Portkey's [feature comparison](https://portkey.ai/docs/product/product-feature-comparison) still lists a free Dev plan (10K requests a month, 3-day retention), a Pro plan at $49 a month (100K requests, 30-day retention) and custom Enterprise pricing. Palo Alto Networks documents a separate [Prisma AIRS AI Gateway license](https://docs.paloaltonetworks.com/prisma-airs/activation-and-onboarding/license-ai-gateway): all AI traffic, including MCP tool calls, is metered in tokens and paid with Software NGFW credits, quoted through an account team. Confirm which of the two applies before you buy.
+  - Portkey's feature table lists semantic caching for Pro and Enterprise, while its [cache reference](https://portkey.ai/docs/product/ai-gateway/cache-simple-and-semantic) says semantic caching is only on select Enterprise plans. Plan limits of the other four gateways are as of 2026-10-25.
 - **LiteLLM** is MIT except for the `enterprise/` directory. Check which features you rely on before assuming they are free. The latest release on 2026-10-25 was v1.106.3 (published 2026-10-24).
 - **OpenRouter, Vercel and Cloudflare** are proprietary hosted services. Their pricing pages are the source of truth and change often.
 
