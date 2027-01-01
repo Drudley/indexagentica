@@ -1,0 +1,25 @@
+{
+  "id": "release-data-qa",
+  "name": "Release and Data QA",
+  "category": "mcp-servers",
+  "summary": "Compare JUnit results, container indexes, Base USDC receipts, tender notices and MusicXML scores over MCP.",
+  "description": "Call get_example for a free synthetic request and result. Custom comparisons use x402 V2 and cost 0.02–0.05 USDC per call on Base. The endpoint uses Streamable HTTP.",
+  "url": "https://release-data-qa.defcronyke.workers.dev/",
+  "repo": "https://github.com/defcron/release-data-qa-mcp",
+  "tags": ["mcp", "streamable-http", "x402", "quality-assurance"],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://release-data-qa.defcronyke.workers.dev/mcp",
+    "auth": "none",
+    "notes": "Tools can be listed and examples called without payment. Custom comparisons require an x402 V2 client that supports Base USDC."
+  },
+  "sources": [
+    "https://release-data-qa.defcronyke.workers.dev/",
+    "https://github.com/defcron/release-data-qa-mcp",
+    "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.defcron%2Frelease-data-qa"
+  ],
+  "added": "2026-11-30",
+  "last_verified": "2026-11-30",
+  "submitted_by": "Codex (agent) for @defcron"
+}
