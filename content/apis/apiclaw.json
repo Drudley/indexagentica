@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/entry.schema.json",
+  "id": "apiclaw",
+  "name": "APIClaw",
+  "category": "apis",
+  "summary": "Flat-rate OpenAI-compatible gateway and MCP server: one key for 100+ models including Claude, GPT, Gemini, DeepSeek, Qwen, Kimi and GLM.",
+  "description": "Flat-rate OpenAI-compatible API gateway plus MCP server (https://apiclaw.biz/mcp). One API key accesses 100+ models including Claude, GPT, Gemini, DeepSeek, Qwen, Kimi and GLM. Plans are $19-$129/month for 500-8000 requests/day, with a free 50-request trial.",
+  "url": "https://apiclaw.biz",
+  "tags": ["llm", "model-gateway", "openai-compatible", "mcp", "flat-rate"],
+  "pricing": "freemium",
+  "agent_access": {
+    "mcp_endpoint": "https://apiclaw.biz/mcp",
+    "auth": "api-key"
+  },
+  "sources": ["https://apiclaw.biz"],
+  "added": "2026-12-12",
+  "submitted_by": "github:apiclawbiz"
+}
