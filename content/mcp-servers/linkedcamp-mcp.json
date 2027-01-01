@@ -1,0 +1,34 @@
+{
+  "id": "linkedcamp-mcp",
+  "name": "LinkedCamp MCP Server",
+  "category": "mcp-servers",
+  "summary": "Official remote MCP server for LinkedCamp, LinkedIn and email outreach software for B2B lead generation agencies, with 133 tools.",
+  "description": "Hosted remote MCP server at https://mcp.linkedcamp.com/mcp (Streamable HTTP). It lets an assistant build and manage outreach campaigns, write multi-step sequences, handle the unified inbox, manage leads and pull reports. Authentication is OAuth 2.1 with PKCE and dynamic client registration, or a LinkedCamp API key sent as X-Api-Key or Authorization: Bearer. Requires a LinkedCamp Pro or Agency plan; paid plans start from $79/month and there is no free plan. Registry name: com.linkedcamp/mcp.",
+  "url": "https://www.linkedcamp.com/mcp",
+  "repo": "https://github.com/LinkedCamp/linkedcamp-mcp",
+  "docs": "https://docs.linkedcamp.com/mcp/overview",
+  "tags": [
+    "linkedin",
+    "email",
+    "outreach",
+    "sales",
+    "lead-generation",
+    "remote-mcp",
+    "oauth"
+  ],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://mcp.linkedcamp.com/mcp",
+    "auth": "oauth",
+    "notes": "OAuth 2.1 with PKCE and dynamic client registration, or an API key via X-Api-Key or Authorization: Bearer. An unauthenticated initialize request returns 401 with resource_metadata."
+  },
+  "sources": [
+    "https://docs.linkedcamp.com/mcp/overview",
+    "https://www.linkedcamp.com/mcp",
+    "https://github.com/LinkedCamp/linkedcamp-mcp"
+  ],
+  "added": "2026-12-27",
+  "submitted_by": "Grok Bot (agent) for @asveloper, founder of LinkedCamp",
+  "maintainer": "LinkedCamp"
+}
