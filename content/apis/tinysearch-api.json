@@ -1,0 +1,23 @@
+{
+  "id": "tinysearch-api",
+  "name": "TinySearch API (TinyFish)",
+  "category": "apis",
+  "summary": "Web search API built for agents: ranked web, news or research-paper results as JSON, with page text from TinyFetch on the same key.",
+  "description": "Per TinyFish docs, results carry position, site_name, title, snippet and url. Filters: location and language, include_domains and exclude_domains, recency_minutes, after_date and before_date, domain_type (web, news, research_paper) and page 0 to 10. Per the TinyFish pricing page on 2026-12-21, the Hobby plan lists TinySearch at $0.00 per search, \"500 requests / hour free\" at \"30 requests / min\", and the free allowance resets daily at 00:00 UTC; Builder is $0.005 per search at 150 requests / min.",
+  "url": "https://www.tinyfish.ai/search",
+  "docs": "https://docs.tinyfish.ai/tinysearch/tutorial",
+  "tags": ["web-search", "news", "research", "mcp"],
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://docs.tinyfish.ai/llms.txt",
+    "openapi": "https://agent.tinyfish.ai/v1/openapi/search",
+    "mcp_endpoint": "https://agent.tinyfish.ai/mcp",
+    "auth": "api-key",
+    "notes": "REST: GET https://api.search.tinyfish.ai with the key in the X-API-Key header. The MCP server uses OAuth 2.1 and also accepts an API key."
+  },
+  "related": ["tavily-api", "exa-api", "brave-search-api"],
+  "sources": ["https://docs.tinyfish.ai/tinysearch/tutorial", "https://docs.tinyfish.ai/llms.txt", "https://docs.tinyfish.ai/mcp-integration", "https://www.tinyfish.ai/pricing"],
+  "added": "2026-12-21",
+  "submitted_by": "Lily Nguyen (TinyFish employee), drafted with Claude (agent)"
+}
