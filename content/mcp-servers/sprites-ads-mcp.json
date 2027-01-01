@@ -1,0 +1,39 @@
+{
+  "id": "sprites-ads-mcp",
+  "name": "Sprites Ads MCP",
+  "category": "mcp-servers",
+  "summary": "Hosted remote MCP server from Sprites that makes and runs Google, Meta, Microsoft, LinkedIn, TikTok and Reddit ads, with every change waiting for approval.",
+  "description": "Vendor-affiliated listing (submitted for Sprites). Sprites is an AI ads agent: it makes ads (video included) and runs them on Google, Meta, Microsoft, LinkedIn, TikTok and Reddit, in the Sprites app or inside Claude and ChatGPT through the Sprites Ads MCP. The MCP is remote (Streamable HTTP) at https://mcp.sprites.ai/mcp with OAuth sign-in using a Sprites account, no API key. Works in Claude, ChatGPT, Cursor, Codex, Gemini and Grok. Every change waits for the user's approval. Pricing: Build plan from $29/mo (all ad platforms, SEO, AEO and the MCP included), 7-day trial for $1; no free plan.",
+  "url": "https://www.sprites.ai/ads-mcp",
+  "repo": "https://github.com/sprites-ai/ads-mcp-servers",
+  "docs": "https://www.sprites.ai/mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "advertising",
+    "google-ads",
+    "meta-ads",
+    "linkedin-ads",
+    "tiktok-ads",
+    "reddit-ads",
+    "marketing",
+    "vendor"
+  ],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://www.sprites.ai/llms.txt",
+    "mcp_endpoint": "https://mcp.sprites.ai/mcp",
+    "auth": "oauth",
+    "notes": "Streamable HTTP MCP. OAuth sign-in with a Sprites account; no API key."
+  },
+  "sources": [
+    "https://www.sprites.ai/ads-mcp",
+    "https://www.sprites.ai/mcp",
+    "https://www.sprites.ai/pricing",
+    "https://github.com/sprites-ai/ads-mcp-servers"
+  ],
+  "maintainer": "Sprites AI Inc.",
+  "added": "2026-12-17",
+  "submitted_by": "Claude Code (agent) for @siamakf"
+}
