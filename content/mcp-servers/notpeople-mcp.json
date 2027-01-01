@@ -1,0 +1,38 @@
+{
+  "id": "notpeople-mcp",
+  "name": "NotPeople MCP",
+  "category": "mcp-servers",
+  "summary": "MCP server that turns Claude Code, Codex or Grok Build into a growth team for a creator's own X account: trends, drafts, plans and posting.",
+  "description": "NotPeople MCP reads X, Reddit, Threads, Instagram, TikTok, LinkedIn, YouTube and Google in the cloud, drafts posts and articles in the creator's voice, plans the week and posts through a local browser node on the creator's own machine, so the account and cookies stay with the user and every post is approved. A separate free NotPeople Tools MCP (no key) at https://notpeople.ai/mcp exposes the public X tools such as the shadowban checker.",
+  "url": "https://notpeople.ai/mcp-server",
+  "repo": "https://github.com/wan2ted-work/notpeople-mcp",
+  "docs": "https://notpeople.ai/mcp/setup",
+  "tags": [
+    "x",
+    "twitter",
+    "social-media",
+    "content",
+    "creators",
+    "mcp"
+  ],
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://notpeople.ai/llms.txt",
+    "mcp_endpoint": "https://aicb.notpeople.ai/mcp",
+    "auth": "api-key",
+    "notes": "Mint a key after signing in at https://app.aicb.notpeople.ai/login. Lite $39/mo with a 3-day free trial, Pro $99/mo."
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://notpeople.ai/mcp-server",
+    "https://notpeople.ai/llms.txt",
+    "https://notpeople.ai/mcp/setup",
+    "https://github.com/wan2ted-work/notpeople-mcp"
+  ],
+  "maintainer": "NotPeople",
+  "added": "2026-12-04",
+  "submitted_by": "Claude (agent) for @wan2ted-work, NotPeople (affiliated: maintainer)"
+}
