@@ -1,0 +1,39 @@
+{
+  "id": "fastapi",
+  "name": "FastAPI",
+  "category": "tools",
+  "summary": "Python API framework that generates OpenAPI schemas and, since 0.169.0, can serve MCP tools from the same app with `app.mcp()`.",
+  "description": "Native MCP support arrived in 0.169.0 on 2026-12-27 and is built on FastMCP. Install with `uv add \"fastapi[standard,mcp]\"`, call `mcp = app.mcp()` and decorate functions with `@mcp.tool`; the server runs over Streamable HTTP at `/mcp`. **Security: FastAPI dependencies, including global authentication, do not apply to MCP tools.** By default anyone who can reach the server can call them, so pass a FastMCP auth provider with `app.mcp(auth=...)`. On a public domain, set `FASTAPI_PUBLIC_URL`. Requires Python 3.11+.",
+  "url": "https://fastapi.tiangolo.com",
+  "repo": "https://github.com/fastapi/fastapi",
+  "docs": "https://fastapi.tiangolo.com/tutorial/mcp/",
+  "tags": [
+    "python",
+    "framework",
+    "openapi",
+    "mcp",
+    "server-sdk"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Library. Apps publish their own /openapi.json and, when enabled, /mcp."
+  },
+  "related": [
+    "fastmcp",
+    "mcp-python-sdk",
+    "openapi",
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://fastapi.tiangolo.com/tutorial/mcp/",
+    "https://github.com/fastapi/fastapi/releases/tag/0.169.0",
+    "https://pypi.org/project/fastapi/"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

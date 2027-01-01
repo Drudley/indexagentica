@@ -1,0 +1,35 @@
+{
+  "id": "grok-api",
+  "name": "Grok API",
+  "category": "apis",
+  "summary": "API for Grok models with server-side web search, X search and code execution, function calling, voice, image and video; Grok 5 is in beta.",
+  "description": "Grok 5 beta (`grok-5-beta`) was announced 2026-12-31. List price is $2 per million input tokens and $6 output, with 50% off during the beta ($1 and $3). The docs give it a 576k-token context window and configurable reasoning effort. Beta access is by application. The docs' Python example uses the OpenAI client pointed at the Grok base URL.",
+  "url": "https://docs.grok.com/overview",
+  "docs": "https://docs.grok.com/overview",
+  "tags": [
+    "llm-api",
+    "inference",
+    "web-search",
+    "tool-calling",
+    "voice",
+    "code-execution"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Base URL https://api.grok.com/v1. Grok 5 beta access: apply at grok.com/grok-5-beta."
+  },
+  "related": [
+    "openrouter"
+  ],
+  "sources": [
+    "https://docs.grok.com/overview",
+    "https://spacexsi.com/news/grok-5"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

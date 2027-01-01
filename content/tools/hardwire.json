@@ -1,0 +1,31 @@
+{
+  "id": "hardwire",
+  "name": "Hardwire",
+  "category": "tools",
+  "summary": "Local workbench where an AI agent plans wiring in 3D, writes and flashes firmware, and debugs ESP32, Arduino, Pico and STM32 boards, real or virtual; usable over MCP.",
+  "description": "Repository created 2026-12-29; the project calls itself an alpha. Works with no hardware: virtual Arduino, Pico and ESP32 boards run the same firmware image as real ones. Reads KiCad and LTspice schematics and compares the finished breadboard with them net by net. `hardwire mcp` gives its tools to Claude Code, Codex, Cursor, Grok Build or VS Code. Its status table separates what was tested on real boards from simulator runs.",
+  "url": "https://github.com/Keven-Crick/hardwire",
+  "repo": "https://github.com/Keven-Crick/hardwire",
+  "tags": [
+    "hardware",
+    "electronics",
+    "firmware",
+    "embedded",
+    "mcp",
+    "simulation"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local MCP: claude mcp add hardwire -- hardwire mcp. HTTP with a token is documented in docs/MCP.md."
+  },
+  "sources": [
+    "https://github.com/Keven-Crick/hardwire"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

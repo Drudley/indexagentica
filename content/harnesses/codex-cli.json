@@ -3,7 +3,7 @@
   "name": "OpenAI Codex CLI",
   "category": "harnesses",
   "summary": "OpenAI's lightweight open-source coding agent that runs in your terminal.",
-  "description": "Docs moved from developers.openai.com/codex to learn.chatgpt.com. The `codex mcp-server` command and standalone `codex-mcp-server` binary were removed; integrations should migrate to the experimental Codex app server. `codex mcp` still manages external MCP servers.",
+  "description": "Docs moved from developers.openai.com/codex to learn.chatgpt.com. The `codex mcp-server` command and standalone `codex-mcp-server` binary were removed; integrations should migrate to the experimental Codex app server. `codex mcp` still manages external MCP servers. Since 0.180.0 (2026-12-23), eligible `workspace-write` sessions default to automatic approval review; explicit reviewer choices and managed policies still take precedence. `codex exec` and `codex review` accept `--effort`.",
   "url": "https://github.com/openai/codex",
   "repo": "https://github.com/openai/codex",
   "docs": "https://learn.chatgpt.com/docs/codex/cli",
@@ -26,11 +26,12 @@
   "sources": [
     "https://github.com/openai/codex",
     "https://learn.chatgpt.com/docs/codex/cli",
-    "https://learn.chatgpt.com/docs/mcp-server.md"
+    "https://learn.chatgpt.com/docs/mcp-server.md",
+    "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-12",
-  "last_verified": "2026-10-12",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
   "maintainer": "OpenAI"
 }

@@ -1,0 +1,36 @@
+{
+  "id": "alma",
+  "name": "Alma",
+  "category": "harnesses",
+  "summary": "Agent harness and desktop and mobile client that shows Claude Code, Codex and pi sessions as chats, plus its own agent with skills, MCP, a browser and local memory.",
+  "description": "Repository created 2026-12-24. Also the GUI client for herdr. Runs on macOS, Windows and Linux, with an Android APK and an iPhone beta on TestFlight, so you can answer a waiting agent from a phone; phones connect through an end-to-end encrypted relay. Its built-in agent works with the major model providers.",
+  "url": "https://alma.now",
+  "repo": "https://github.com/yetone/alma",
+  "tags": [
+    "coding-agent",
+    "desktop",
+    "mobile",
+    "multi-agent",
+    "mcp-client",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Installers at alma.now. Model provider credentials or existing agent CLIs are needed."
+  },
+  "related": [
+    "claude-code",
+    "codex-cli",
+    "pi-coding-agent"
+  ],
+  "sources": [
+    "https://github.com/yetone/alma"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

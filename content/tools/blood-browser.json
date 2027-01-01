@@ -1,0 +1,40 @@
+{
+  "id": "blood-browser",
+  "name": "Blood Browser",
+  "category": "tools",
+  "summary": "Headless browser in a single binary, built from scratch without Chromium: HTML, Markdown, screenshots and PDFs by CLI, with CDP, WebDriver, HTTP and a built-in MCP server.",
+  "description": "First published 2026-12-25; npm version 0.1.14 (2026-12-31). Run `npx -y @context-dot-dev/blood-browser@latest html example.com`, or install the binary for Linux, Apple silicon macOS or Windows x64 (AVX2). `blood-browser mcp` is a stdio MCP server; `serve --cdp` accepts Playwright and Puppeteer, and `serve --webdriver` accepts Selenium. The vendor's benchmark reports 29 MB of memory for a 933-page crawl against 1,011 MB for headless Chromium; this was not reproduced here. The project's security policy says it has had **no security audit**, that worker processes are not a sandbox, and that control ports should stay on 127.0.0.1 with a token set.",
+  "url": "https://github.com/context-dot-dev/blood-browser",
+  "repo": "https://github.com/context-dot-dev/blood-browser",
+  "tags": [
+    "browser",
+    "headless",
+    "web-scraping",
+    "mcp",
+    "cdp",
+    "cli"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP: claude mcp add blood-browser -- npx -y @context-dot-dev/blood-browser@latest mcp. Set BLOOD_BROWSER_TOKEN for served ports."
+  },
+  "related": [
+    "lightpanda",
+    "playwright",
+    "puppeteer",
+    "agent-browser"
+  ],
+  "sources": [
+    "https://github.com/context-dot-dev/blood-browser",
+    "https://raw.githubusercontent.com/context-dot-dev/blood-browser/main/SECURITY.md",
+    "https://registry.npmjs.org/@context-dot-dev/blood-browser"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Context.dev"
+}

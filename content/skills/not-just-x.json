@@ -1,0 +1,35 @@
+{
+  "id": "not-just-x",
+  "name": "not-just-x",
+  "category": "skills",
+  "summary": "Writing skill that finds and rewrites machine-sounding text while keeping the facts, in English, Indonesian and Mandarin; also a CLI, MCP server and GitHub Action.",
+  "description": "npm version 0.40.0 (2027-01-01), first published 2026-12-30. Covers prose, product pages, papers, code comments, UI strings and docs, and asks when a fact is missing instead of inventing it. Japanese, Korean and French are beta. Runs locally; only DOI lookup and the update check use the network. The author publishes test results and says it does not promise to pass AI detectors.",
+  "url": "https://github.com/farrashaykar/not-just-x",
+  "repo": "https://github.com/farrashaykar/not-just-x",
+  "tags": [
+    "writing",
+    "editing",
+    "humanizer",
+    "mcp",
+    "cli",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "npx not-just-x slop draft.md, or in Claude Code: claude plugin marketplace add farrashaykar/not-just-x. The MCP server has six tools over stdio."
+  },
+  "related": [
+    "agent-skills-spec"
+  ],
+  "sources": [
+    "https://github.com/farrashaykar/not-just-x",
+    "https://registry.npmjs.org/not-just-x"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

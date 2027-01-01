@@ -1,0 +1,35 @@
+{
+  "id": "ling-harness",
+  "name": "Ling-Harness",
+  "category": "harnesses",
+  "summary": "Terminal coding agent built on pi for jobs that run for hours, with deterministic output repair, task-preserving compaction and sub-agents.",
+  "description": "From inclusionAI (Ant Group's Ling team); repository created 2026-12-23. The `lingcode` binary runs interactively, headless, as an RPC server or as an SDK. Its additions to pi ship as built-in plugins that can be switched off one by one, and an opt-in verification loop reviews work in a separate read-only context. Releases cover macOS, Linux and Windows on x64 and arm64 with SHA256SUMS. There is no npm package, installer script or self-update. Some of the detailed docs are in Chinese.",
+  "url": "https://github.com/inclusionAI/Ling-Harness",
+  "repo": "https://github.com/inclusionAI/Ling-Harness",
+  "tags": [
+    "coding-agent",
+    "cli",
+    "long-running",
+    "sub-agents",
+    "compaction"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Download a release archive and run lingcode; sign in to a model provider with /login or set its API key variable."
+  },
+  "related": [
+    "pi-coding-agent",
+    "deepseek-harness"
+  ],
+  "sources": [
+    "https://github.com/inclusionAI/Ling-Harness"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "inclusionAI"
+}

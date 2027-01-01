@@ -1,0 +1,38 @@
+{
+  "id": "bloodwright",
+  "name": "Bloodwright",
+  "category": "tools",
+  "summary": "Browser automation for agents with accessibility snapshots, element refs, a CLI, Node.js and Python SDKs and an MCP server; runs a subset of Playwright Test.",
+  "description": "First published 2026-12-26; npm `bloodwright-core` 0.7.2 (2027-01-01). Drives Chrome or Chromium over CDP, or Blood Browser when installed. **Install `bloodwright-core` on npm: the npm package named `bloodwright` is unrelated.** On PyPI the package is `bloodwright`. By the project's own count it supports 966 of 1,010 Playwright APIs and behaviours checked, and at one commit it passed 512 of the 2,440 Playwright page tests that stock Playwright passes. Some gaps give no error, so read its coverage report before moving a suite.",
+  "url": "https://github.com/raihankhan-rk/bloodwright",
+  "repo": "https://github.com/raihankhan-rk/bloodwright",
+  "tags": [
+    "browser-automation",
+    "playwright",
+    "mcp",
+    "cli",
+    "python",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP: npx -y --package=bloodwright-core bloodwright mcp --engine chromium."
+  },
+  "related": [
+    "playwright",
+    "playwright-cli",
+    "playwright-mcp",
+    "blood-browser"
+  ],
+  "sources": [
+    "https://github.com/raihankhan-rk/bloodwright",
+    "https://registry.npmjs.org/bloodwright-core"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

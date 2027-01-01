@@ -1,0 +1,38 @@
+{
+  "id": "bedrock-managed-agents-openai",
+  "name": "Amazon Bedrock Managed Agents for OpenAI",
+  "category": "infrastructure",
+  "summary": "AWS-hosted agent loop for OpenAI models on Bedrock, with durable sessions, MCP tools, skills and subagents, signed with IAM instead of an OpenAI key.",
+  "description": "Preview announced 2026-12-28. Follows OpenAI's Agents API under `/openai/v1/`. Session state stays in Bedrock, while commands and local tools run on AgentCore Runtime or your own machine through `codex exec-server`, which only makes outbound connections. Remote MCP tools go through AgentCore gateway. Regions: us-east-1, us-east-2, us-west-2 and ap-south-1. There is no separate charge in preview; model inference and other AWS resources are billed at standard rates. Agents and sessions are never deleted automatically.",
+  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
+  "docs": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html",
+  "tags": [
+    "agent-runtime",
+    "aws",
+    "openai",
+    "managed-agents",
+    "mcp",
+    "enterprise"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "beta",
+  "agent_access": {
+    "auth": "other",
+    "notes": "SigV4 with an IAM role session; IAM users and the root user are refused. Base URL https://bedrock.<region>.amazonaws.com/openai/v1; SDK: pip install 'openai[bedrock]>=3.29.0'."
+  },
+  "related": [
+    "amazon-bedrock-agentcore",
+    "codex-cli",
+    "openai-agents-sdk"
+  ],
+  "sources": [
+    "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "AWS"
+}

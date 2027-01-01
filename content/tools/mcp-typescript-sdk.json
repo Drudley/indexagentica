@@ -3,7 +3,7 @@
   "name": "MCP TypeScript SDK",
   "category": "tools",
   "summary": "Official TypeScript SDK for building MCP servers and clients on Node.js, Bun and Deno; v2 ships as @modelcontextprotocol/server and @modelcontextprotocol/client.",
-  "description": "v2 (main branch, stable line) implements the 2026-07-28 MCP spec; @modelcontextprotocol/server 2.3.1 (Node >=20) is Apache-2.0 on npm. v1.x (@modelcontextprotocol/sdk, MIT, 1.32.1) lives on the v1.x branch and keeps receiving bug and security fixes. The repository LICENSE describes a transition from MIT to Apache-2.0 (new contributions Apache-2.0, docs CC-BY-4.0).",
+  "description": "v2 (main branch, stable line) implements the 2026-07-28 MCP spec; @modelcontextprotocol/server 2.6.0 (Node >=20) is Apache-2.0 on npm. v1.x (@modelcontextprotocol/sdk, MIT, 1.32.3) lives on the v1.x branch and keeps receiving bug and security fixes. The repository LICENSE describes a transition from MIT to Apache-2.0 (new contributions Apache-2.0, docs CC-BY-4.0). **Security:** CVE-2026-160880 (published 2026-12-28, high severity) lets unauthenticated clients exhaust memory on HTTP servers with oversized bodies or long JSON-RPC batches. Use @modelcontextprotocol/sdk 1.30.1 or later, server and node 2.1.0 or later, and hono 2.0.1 or later. Stdio-only servers are not affected.",
   "url": "https://github.com/modelcontextprotocol/typescript-sdk",
   "repo": "https://github.com/modelcontextprotocol/typescript-sdk",
   "docs": "https://ts.sdk.modelcontextprotocol.io/v2",
@@ -24,11 +24,13 @@
   ],
   "sources": [
     "https://github.com/modelcontextprotocol/typescript-sdk",
-    "https://registry.npmjs.org/@modelcontextprotocol/server"
+    "https://registry.npmjs.org/@modelcontextprotocol/server",
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-f897-62hf-6gxq",
+    "https://cve.threatint.com/CVE/CVE-2026-160880"
   ],
   "added": "2026-10-21",
-  "updated": "2026-10-21",
-  "last_verified": "2026-10-21",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
   "maintainer": "Model Context Protocol"
 }

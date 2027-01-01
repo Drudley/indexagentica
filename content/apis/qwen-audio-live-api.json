@@ -1,0 +1,36 @@
+{
+  "id": "qwen-audio-live-api",
+  "name": "Qwen-Audio Live API",
+  "category": "apis",
+  "summary": "Alibaba Cloud's full-duplex speech-to-speech API for voice agents, with function calling and delegation of longer tasks to a background model.",
+  "description": "`qwen-audio-4-live` was released at the end of December 2026. Sessions run over WebSocket, with WebRTC as an option for audio. The app can declare its own functions, and the service can hand longer work to a backend model and report when it finishes. Available in Singapore and Beijing through workspace-specific domains. Active time, standby time and backend tokens are billed separately. Migrate older integrations from `/api-ws/v1/realtime`, which will no longer be maintained, to `/api-ws/v1/live`.",
+  "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live",
+  "docs": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live",
+  "tags": [
+    "voice",
+    "realtime",
+    "speech-to-speech",
+    "websocket",
+    "webrtc",
+    "tool-calling"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "wss://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api-ws/v1/live?model=qwen-audio-4-live. 16 kHz input and 24 kHz output, 16-bit mono PCM."
+  },
+  "related": [
+    "openai-realtime-api",
+    "elevenagents"
+  ],
+  "sources": [
+    "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Alibaba Cloud"
+}

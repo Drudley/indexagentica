@@ -1,0 +1,41 @@
+{
+  "id": "spannercg",
+  "name": "SpannerCG (Spanner Code Graph)",
+  "category": "mcp-servers",
+  "summary": "Google's open-source code graph and MCP server: index repositories once into Spanner, then let every coding agent query source, call paths and impact.",
+  "description": "Announced by Google Cloud on 2026-12-19; npm version 0.1.19. A platform team runs `setup`, `census` and `index`, and engineers run `connect` or install the plugin for Antigravity, Claude Code or Codex. The main tool, `spannercg_explore`, returns relevant source, the call paths between symbols and what depends on them. Needs Node.js 22.16+ and a Spanner instance, or Spanner Omni locally. Google reports up to 50% fewer tokens and up to 65% fewer tool calls in its internal tests, and says results vary by codebase and agent. Derived from the MIT-licensed CodeGraph.",
+  "url": "https://github.com/cloudspannerecosystem/spannercg",
+  "repo": "https://github.com/cloudspannerecosystem/spannercg",
+  "docs": "https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents",
+  "tags": [
+    "code-graph",
+    "code-search",
+    "coding-agents",
+    "mcp",
+    "google-cloud",
+    "spanner"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Local stdio MCP through npx -y @google-cloud/spannercg connect --project <ID> --instance <ID>. Uses Google Cloud application default credentials; Spanner usage is billed separately."
+  },
+  "related": [
+    "serena",
+    "google-antigravity",
+    "claude-code",
+    "codex-cli"
+  ],
+  "sources": [
+    "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "https://github.com/cloudspannerecosystem/spannercg",
+    "https://registry.npmjs.org/@google-cloud/spannercg"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Google Cloud"
+}

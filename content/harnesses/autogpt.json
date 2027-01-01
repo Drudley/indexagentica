@@ -1,0 +1,40 @@
+{
+  "id": "autogpt",
+  "name": "AutoGPT",
+  "category": "harnesses",
+  "summary": "Platform for building and running teams of AI agents, hosted or self-hosted, with a visual workflow builder, scheduled routines, a REST API and an MCP server.",
+  "description": "The assistant Otto coordinates specialist agents, which use connected apps, skills and workflows. Self-host with the `significantgravitas/autogpt` Docker image and your own model keys, or use the paid hosted platform. Licensing is split: `autogpt_platform/` is under Polyform Shield (free for personal and internal business use, not for a competing hosted service), and the rest of the repository, including AutoGPT Classic, is MIT.",
+  "url": "https://agpt.co",
+  "repo": "https://github.com/Significant-Gravitas/AutoGPT",
+  "docs": "https://agpt.co/docs/platform/api-and-integrations/api-guide",
+  "tags": [
+    "multi-agent",
+    "workflow",
+    "self-hosted",
+    "automation",
+    "mcp",
+    "api"
+  ],
+  "license": "Polyform Shield (platform) / MIT (rest)",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://backend.agpt.co/api/v2/mcp",
+    "auth": "api-key",
+    "notes": "API base https://backend.agpt.co/api/v2 with an X-API-Key header or a Bearer token. Self-hosted installs use their own base URL. OAuth is available for products that serve other users."
+  },
+  "related": [
+    "n8n",
+    "dify"
+  ],
+  "sources": [
+    "https://github.com/Significant-Gravitas/AutoGPT",
+    "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/HEAD/LICENSE",
+    "https://agpt.co/docs/platform/api-and-integrations/api-guide"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Significant Gravitas"
+}

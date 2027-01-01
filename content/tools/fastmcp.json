@@ -3,7 +3,7 @@
   "name": "FastMCP",
   "category": "tools",
   "summary": "The fast, Pythonic framework for building MCP servers, clients and interactive applications.",
-  "description": "Repository moved from jlowin/fastmcp to PrefectHQ/fastmcp (GitHub redirects the old path).",
+  "description": "Repository moved from jlowin/fastmcp to PrefectHQ/fastmcp (GitHub redirects the old path). FastAPI 0.169.0 and later use FastMCP for their built-in `app.mcp()` server.",
   "url": "https://gofastmcp.com",
   "repo": "https://github.com/PrefectHQ/fastmcp",
   "tags": [
@@ -19,15 +19,17 @@
     "llms_txt": "https://gofastmcp.com/llms.txt"
   },
   "related": [
-    "model-context-protocol"
+    "model-context-protocol",
+    "fastapi"
   ],
   "sources": [
     "https://github.com/PrefectHQ/fastmcp",
-    "https://gofastmcp.com"
+    "https://gofastmcp.com",
+    "https://fastapi.tiangolo.com/tutorial/mcp/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
-  "last_verified": "2026-10-16",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
   "maintainer": "Prefect"
 }

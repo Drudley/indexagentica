@@ -1,0 +1,36 @@
+{
+  "id": "wet-pixels",
+  "name": "Wet Pixels",
+  "category": "skills",
+  "summary": "Agent skill and Python toolkit for pixel art: drawing, animation and sprite sheet export for any engine, with real-time 3D lighting and weather in Godot.",
+  "description": "Repository created 2026-12-30; labelled 0.3.0 alpha. Call it with `/pixel` in Claude Code or `$pixel` in Codex. Drawing, animation and sprite sheets need only Python and Pillow. The lighting and weather renderer uses Godot 4.8. Run `pixel doctor` to check the install.",
+  "url": "https://github.com/DeadInternetStudios/wet-pixels",
+  "repo": "https://github.com/DeadInternetStudios/wet-pixels",
+  "tags": [
+    "pixel-art",
+    "game-development",
+    "godot",
+    "sprites",
+    "python",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Skill at skills/pixel/SKILL.md; the same tools run from Python or the pixel command."
+  },
+  "related": [
+    "godot-engine",
+    "agent-skills-spec"
+  ],
+  "sources": [
+    "https://github.com/DeadInternetStudios/wet-pixels"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Dead Internet Studios"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "awesome-remote-mcp-servers",
+  "name": "Awesome Remote MCP Servers (NHTanvir)",
+  "category": "directories",
+  "summary": "Curated list of 138 hosted MCP servers with endpoint, transport and login type, probed weekly against the MCP spec and published as JSON.",
+  "description": "Repository created 2026-12-26. Agents can read `servers.json`, which has name, vendor, endpoint, transport, auth, docs, protocol generation and health for each server. On 2026-12-28, 105 endpoints answered as expected and 45 servers needed no login. The probe checks that an endpoint speaks MCP or asks for a login correctly; it does not sign in or call tools.",
+  "url": "https://github.com/NHTanvir/awesome-remote-mcp-servers",
+  "repo": "https://github.com/NHTanvir/awesome-remote-mcp-servers",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "awesome-list",
+    "json",
+    "health-checks"
+  ],
+  "license": "CC0-1.0",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Read servers.json in the repository."
+  },
+  "related": [
+    "awesome-mcp-servers",
+    "official-mcp-registry"
+  ],
+  "sources": [
+    "https://github.com/NHTanvir/awesome-remote-mcp-servers"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

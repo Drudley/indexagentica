@@ -1,0 +1,36 @@
+{
+  "id": "kelvin",
+  "name": "Kelvin",
+  "category": "tools",
+  "summary": "Desktop PCB editor that reads and writes KiCad files, with an agent mode that drafts and checks boards and a local MCP server for outside agents.",
+  "description": "Version 0.3.6 beta, for macOS, Windows and Linux. In Review mode you approve each change an agent proposes before it is applied. Agents can edit a project, run checks and render the result over MCP. The project advises opening a **copy** of your design, because Kelvin and KiCad can report different rule violations.",
+  "url": "https://trykelvin.app",
+  "repo": "https://github.com/hridaya423/kelvin",
+  "docs": "https://trykelvin.app/manual/ai/",
+  "tags": [
+    "hardware",
+    "electronics",
+    "pcb-design",
+    "kicad",
+    "mcp",
+    "desktop"
+  ],
+  "license": "GPL-3.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local MCP server from the bundled CLI; setup in docs/ax/mcp.md."
+  },
+  "related": [
+    "hardwire"
+  ],
+  "sources": [
+    "https://github.com/hridaya423/kelvin",
+    "https://trykelvin.app/manual/ai/"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley"
+}

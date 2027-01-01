@@ -15,11 +15,14 @@
   "status": "active",
   "sources": [
     "https://github.com/QwenLM/qwen-code",
-    "https://qwenlm.github.io/qwen-code-docs/en/users/overview"
+    "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+    "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+    "https://registry.npmjs.org/@qwen-code/qwen-code"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
-  "last_verified": "2026-10-16",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
-  "maintainer": "Qwen (Alibaba)"
+  "maintainer": "Qwen (Alibaba)",
+  "description": "npm version 0.36.0 (2027-01-01). Since 0.35.1 (2026-12-31), TypeScript and Python SDK sessions ask for permission by default unless a mode or setting overrides it, and work can be delegated across workspaces."
 }

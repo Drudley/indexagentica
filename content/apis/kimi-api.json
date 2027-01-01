@@ -1,0 +1,37 @@
+{
+  "id": "kimi-api",
+  "name": "Kimi API (Moonshot AI)",
+  "category": "apis",
+  "summary": "Moonshot AI's OpenAI-compatible chat API for Kimi models, including the 1M-context Kimi K3.2 Flash with tool calling and image input.",
+  "description": "Kimi K3.2 Flash (`kimi-k3.2-flash`) reached the API in late December 2026 at $0.30 per million input tokens, $0.006 cached input and $1.20 output, flat across the full context window. Supports function tools with `tool_choice`, dynamic tool loading, streaming and JSON Schema output. Thinking is always on, and `temperature` and `top_p` are fixed, so omit them. Images must be base64 or uploaded file references, not public URLs. The docs advise against the built-in web search tool in production for now.",
+  "url": "https://platform.kimi.ai",
+  "docs": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+  "tags": [
+    "llm-api",
+    "inference",
+    "openai-compatible",
+    "tool-calling",
+    "long-context",
+    "vision"
+  ],
+  "license": "proprietary",
+  "pricing": "paid",
+  "status": "active",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Base URL https://api.moonshot.ai/v1 with a Bearer key from platform.kimi.ai; works with the OpenAI SDK."
+  },
+  "related": [
+    "openrouter",
+    "fireworks-ai"
+  ],
+  "sources": [
+    "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+    "https://www.kimi.ai/ai-models/kimi-k3-2-flash"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Moonshot AI"
+}

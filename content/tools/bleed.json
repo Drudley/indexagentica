@@ -1,0 +1,39 @@
+{
+  "id": "bleed",
+  "name": "Bleed",
+  "category": "tools",
+  "summary": "Free browser design editor that people and agents edit together, with a hosted MCP endpoint and a local `bleed mcp` server for layout, photo, shader and code work.",
+  "description": "Repository created 2026-12-29. Opens .fig, .psd, .pdf, .ai, .svg and HTML, among others, and copies out CSS, HTML, Tailwind, React and SwiftUI. No account is needed: in the editor choose Agents > Connect agent and give the agent the `bdp_...` code, which grants read, comment or edit access for 15 minutes to 24 hours. Agents get 105 document tools and 7 project tools. With local `bleed mcp`, requests are end-to-end encrypted; with the hosted endpoint, the server can read them as they pass through. Desktop builds are alpha.",
+  "url": "https://bleed.build",
+  "repo": "https://github.com/anomalyco/bleed",
+  "tags": [
+    "design",
+    "mcp",
+    "graphics",
+    "design-tokens",
+    "collaboration",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://bleed.build/llms.txt",
+    "mcp_endpoint": "https://bleed.build/mcp",
+    "auth": "other",
+    "notes": "Join an open file with a bdp_ session code through project_connect, or start one with project_create."
+  },
+  "related": [
+    "figma-mcp",
+    "opencode"
+  ],
+  "sources": [
+    "https://github.com/anomalyco/bleed",
+    "https://bleed.build/llms.txt"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Anomaly"
+}

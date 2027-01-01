@@ -1,0 +1,37 @@
+{
+  "id": "openhawk",
+  "name": "OpenHawk",
+  "category": "tools",
+  "summary": "Self-hosted product analytics on your own Cloudflare account, compatible with PostHog SDKs, with MCP tools so agents can query events, errors and session replays.",
+  "description": "Repository created 2026-12-28. Existing PostHog SDK calls keep working after changing the token and host. Covers events, session replay, error tracking with source maps, AI events with costs, and SQL-style queries. The API uses PostHog's paths for the features it supports; differences are documented. Installs through EveryApp, or without it. Cloudflare usage is billed to you.",
+  "url": "https://github.com/every-app/openhawk",
+  "repo": "https://github.com/every-app/openhawk",
+  "docs": "https://github.com/every-app/openhawk/blob/HEAD/docs/ai-clients.md",
+  "tags": [
+    "analytics",
+    "session-replay",
+    "error-tracking",
+    "mcp",
+    "self-hosted",
+    "cloudflare"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "oauth",
+    "notes": "MCP is served at https://<your hostname>/mcp on your own deployment, with browser sign-in. Clients get the same access as the person who signs in; EveryApp installs can choose read-only."
+  },
+  "related": [
+    "posthog-skills"
+  ],
+  "sources": [
+    "https://github.com/every-app/openhawk",
+    "https://raw.githubusercontent.com/every-app/openhawk/HEAD/docs/ai-clients.md"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Every App"
+}

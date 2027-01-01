@@ -3,7 +3,7 @@
   "name": "DeepSeek Harness",
   "category": "harnesses",
   "summary": "DeepSeek's open-source, plugin-based agent harness (dsh) with a local Web UI, a Python SDK and support for DeepSeek and third-party models.",
-  "description": "Built on an \"everything is a plugin\" architecture using the Cordis framework. Run `npx @deepseek-ai/dsh web` to start the Web UI at http://127.0.0.1:3080, or build from source with pnpm. Models are configured in the UI: DeepSeek via an API key, plus shipped third-party providers (e.g. anthropic, openai, moonshotai, zai) or any custom model API. Includes a Python SDK (`pip install deepseek-harness-sdk`), an MCP client package with reference memory-MCP configs, and plugin markets; plugins are tagged `dsh-plugin` on GitHub. MIT licensed. It is a developer preview with breaking changes expected; the project's SAFETY.md says it has not been security-audited and should run with least privilege, ideally in a disposable VM or container. The npm package is at 0.2.1-rc.5 (Oct 2026).",
+  "description": "Built on an \"everything is a plugin\" architecture using the Cordis framework. Run `npx @deepseek-ai/dsh web` to start the Web UI at http://127.0.0.1:3080, or build from source with pnpm. Models are configured in the UI: DeepSeek via an API key, plus shipped third-party providers (e.g. anthropic, openai, moonshotai, zai) or any custom model API. Includes a Python SDK (`pip install deepseek-harness-sdk`), an MCP client package with reference memory-MCP configs, and plugin markets; plugins are tagged `dsh-plugin` on GitHub. MIT licensed. It is a developer preview with breaking changes expected; the project's SAFETY.md says it has not been security-audited and should run with least privilege, ideally in a disposable VM or container. The npm package is at 0.4.0-rc.2 (2026-12-29).",
   "url": "https://github.com/deepseek-ai/deepseek-harness",
   "repo": "https://github.com/deepseek-ai/deepseek-harness",
   "docs": "https://deepseek-harness.github.io/deepseek-harness/",
@@ -36,8 +36,8 @@
     "https://deepseek-harness.github.io/deepseek-harness/en/guide/python-sdk.md"
   ],
   "added": "2026-10-31",
-  "updated": "2026-10-31",
-  "last_verified": "2026-10-31",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
   "maintainer": "DeepSeek"
 }

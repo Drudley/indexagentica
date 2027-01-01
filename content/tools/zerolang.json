@@ -1,0 +1,33 @@
+{
+  "id": "zerolang",
+  "name": "zerolang",
+  "category": "tools",
+  "summary": "Vercel Labs toolchain for machine code written by agents: checks x86-64, AArch64 and WebAssembly bytes against a formal spec, with proofs, tests and a read-only MCP server.",
+  "description": "Developers review a plain-language `intent.md`; agents write the bytes, spec, proofs and tests from it, and `zero` verifies them without compiling or assembling. `zero mcp` exposes seven tools over stdio for verifying, proving, testing and linting. The project warns that it runs machine code written by an author: run untrusted candidates only in a disposable guest without network access.",
+  "url": "https://zerolang.ai",
+  "repo": "https://github.com/vercel-labs/zerolang",
+  "docs": "https://zerolang.ai/docs",
+  "tags": [
+    "formal-verification",
+    "machine-code",
+    "webassembly",
+    "mcp",
+    "coding-agents"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP: zero mcp."
+  },
+  "sources": [
+    "https://github.com/vercel-labs/zerolang",
+    "https://github.com/vercel-labs/zerolang/releases"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Vercel Labs"
+}
