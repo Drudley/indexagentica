@@ -1,0 +1,39 @@
+{
+  "id": "ai4props-skill",
+  "name": "AI4Props skill",
+  "category": "skills",
+  "summary": "Skill that teaches an assistant to choose and compare software and AI tools for real estate, architecture and interior design in Spain.",
+  "description": "A skill that teaches an assistant how to choose and compare software and AI tools for real estate, architecture and interior design in Spain: it starts from what the user already pays for, applies task-specific criteria, quotes the price of the plan that fits the case and checks Spain-specific needs (GDPR, invoicing, property portals, virtual staging disclosure). Works with the AI4Props MCP or with the open JSON. Ships together with the MCP server as a Claude Code plugin.",
+  "url": "https://github.com/Jorgerl02/ai4props-mcp/tree/main/skills/ai4props",
+  "repo": "https://github.com/Jorgerl02/ai4props-mcp",
+  "docs": "https://github.com/Jorgerl02/ai4props-mcp#skill-para-claude",
+  "tags": [
+    "agent-skills",
+    "skill-md",
+    "claude-code",
+    "real-estate",
+    "architecture",
+    "interior-design",
+    "proptech",
+    "spain"
+  ],
+  "license": "CC-BY-4.0",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://ai4props.com/mcp",
+    "auth": "none",
+    "notes": "Works with the AI4Props MCP server or with the open JSON at https://ai4props.com/datos/herramientas.json. Claude Code plugin: /plugin install ai4props --marketplace Jorgerl02/ai4props-mcp"
+  },
+  "related": [
+    "ai4props-mcp"
+  ],
+  "sources": [
+    "https://github.com/Jorgerl02/ai4props-mcp",
+    "https://github.com/Jorgerl02/ai4props-mcp/blob/main/skills/ai4props/SKILL.md"
+  ],
+  "added": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "Altas AI4Props (agent) for AI4Props",
+  "maintainer": "AI4Props"
+}

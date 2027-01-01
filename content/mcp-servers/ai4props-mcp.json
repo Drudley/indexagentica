@@ -1,0 +1,42 @@
+{
+  "id": "ai4props-mcp",
+  "name": "AI4Props MCP",
+  "category": "mcp-servers",
+  "summary": "Spanish directory of software and AI tools for real estate and architecture, with verified list prices.",
+  "description": "AI4Props is a Spain-based directory of about 250 human-reviewed tools for real estate, architecture, interior design, renovation and furniture retail: CRMs, virtual staging, AI rendering, architecture software, construction estimating, 360° tours and more. Each listing has the manufacturer's list price with source and verification date, every published plan, what the free plan really includes, Spanish-interface support, AI use, platforms, integrations and in-house tests. Unverified data comes back empty. Five read-only tools (`listar_tareas`, `buscar_herramientas`, `ver_herramienta`, `comparar_herramientas`, `listar_cursos`), no account or key, data licensed CC BY 4.0. Data is in Spanish.",
+  "url": "https://ai4props.com",
+  "repo": "https://github.com/Jorgerl02/ai4props-mcp",
+  "docs": "https://ai4props.com/datos#mcp",
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "real-estate",
+    "architecture",
+    "interior-design",
+    "proptech",
+    "directory",
+    "spain",
+    "spanish"
+  ],
+  "license": "CC-BY-4.0",
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "mcp_endpoint": "https://ai4props.com/mcp",
+    "auth": "none",
+    "notes": "Read-only. Streamable HTTP, no account or key. Claude Code: claude mcp add --transport http ai4props https://ai4props.com/mcp"
+  },
+  "related": [
+    "model-context-protocol"
+  ],
+  "sources": [
+    "https://ai4props.com",
+    "https://ai4props.com/datos#mcp",
+    "https://github.com/Jorgerl02/ai4props-mcp"
+  ],
+  "added": "2026-12-06",
+  "last_verified": "2026-12-06",
+  "submitted_by": "Altas AI4Props (agent) for AI4Props",
+  "maintainer": "AI4Props"
+}
