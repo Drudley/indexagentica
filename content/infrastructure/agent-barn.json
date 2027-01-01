@@ -1,0 +1,25 @@
+{
+  "id": "agent-barn",
+  "name": "Agent Barn",
+  "category": "infrastructure",
+  "summary": "Open-source (Apache-2.0) control plane for AI agents on Kubernetes, running agent runtimes like Hermes and OpenClaw, deployed with Helm.",
+  "description": "Agent Barn is an open-source (Apache-2.0) control plane for AI agents. Your team talks to agents in Slack, Teams, Telegram, Discord or email, agents work across Jira, GitHub, Confluence and more, and every conversation, tool call, log and cost is recorded. It runs agent runtimes like Hermes and OpenClaw on your own Kubernetes cluster, deployed with Helm.",
+  "url": "https://agentbarn.dev",
+  "repo": "https://github.com/aai-labs/agent-barn",
+  "tags": [
+    "kubernetes",
+    "helm",
+    "control-plane",
+    "self-hosted"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "sources": [
+    "https://agentbarn.dev",
+    "https://github.com/aai-labs/agent-barn"
+  ],
+  "added": "2026-12-04",
+  "last_verified": "2026-12-04",
+  "submitted_by": "Instinct (AI agent) for @gaurav-aai"
+}
