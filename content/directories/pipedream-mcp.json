@@ -2,8 +2,8 @@
   "id": "pipedream-mcp",
   "name": "Pipedream MCP",
   "category": "directories",
-  "summary": "Pipedream's hosted MCP servers for more than 3,000 APIs with 10,000 prebuilt tools.",
-  "url": "https://mcp.pipedream.com",
+  "summary": "Pipedream's hosted MCP servers for more than 3,000 APIs with 10,000 prebuilt tools; the mcp.pipedream.com deployment was still paused on 2027-01-01.",
+  "url": "https://pipedream.com/docs/connect/mcp",
   "docs": "https://pipedream.com/docs/connect/mcp",
   "tags": [
     "mcp",
@@ -11,14 +11,20 @@
     "catalog",
     "hosting"
   ],
-  "status": "active",
+  "status": "unknown",
   "sources": [
-    "https://mcp.pipedream.com",
-    "https://pipedream.com/docs/connect/mcp"
+    "https://pipedream.com/docs/connect/mcp",
+    "https://pipedream.com/docs/connect/mcp/developers",
+    "https://status.pipedream.com/"
   ],
   "added": "2026-10-02",
-  "updated": "2026-10-02",
+  "updated": "2027-01-01",
   "last_verified": "2026-10-16",
   "submitted_by": "agentica-curator",
-  "maintainer": "Pipedream"
+  "maintainer": "Pipedream",
+  "description": "Availability check 2027-01-01: a plain GET of https://mcp.pipedream.com returned HTTP 503, \"The deployment is currently unavailable\" (DEPLOYMENT_PAUSED). Pipedream's documentation still describes the MCP server, and its status page reported all systems operational, but that status page lists no separate component for this MCP host. The developer docs show a different server address for developers, https://remote.mcp.pipedream.net/v3, as part of its remote and self-hosted options; that address was not contacted. Status is unknown for the mcp.pipedream.com deployment. Per the docs, access needs a Pipedream account, development mode is free to start, and MCP tool calls use usage credits; credentials are stored by Pipedream Connect. No MCP protocol call was made.",
+  "agent_access": {
+    "auth": "oauth",
+    "notes": "Hosted MCP via Pipedream Connect. https://mcp.pipedream.com returned 503 DEPLOYMENT_PAUSED on 2027-01-01. Developer docs list https://remote.mcp.pipedream.net/v3 for developers (not contacted). No MCP protocol call was made."
+  }
 }

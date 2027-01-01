@@ -1,0 +1,39 @@
+{
+  "id": "duplexcua-bench",
+  "name": "DuplexCUA-Bench",
+  "category": "evals-observability",
+  "summary": "CyboPal benchmark of 1,116 items testing how full-duplex voice agents handle interruptions and corrections while using computers. Code Apache-2.0.",
+  "url": "https://github.com/cybopal/full-duplex-cua-bench",
+  "repo": "https://github.com/cybopal/full-duplex-cua-bench",
+  "docs": "https://github.com/cybopal/full-duplex-cua-bench/blob/main/README.md",
+  "tags": [
+    "benchmark",
+    "voice-agents",
+    "computer-use",
+    "dataset",
+    "huggingface",
+    "gated"
+  ],
+  "license": "Apache-2.0 (code); dataset evaluation-only license",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "cybopal",
+  "description": "DuplexCUA-Bench (github.com/cybopal/full-duplex-cua-bench; repo created 2026-12-22 13:55 CET; 16 stars when read 2027-01-01). DuplexCUA-Bench tests voice agents when a user changes their mind, asks the agent to stop, or talks to someone else during a computer task: 1,116 items, 29 apps and 14 interaction types. The Web suite has 15 apps with 421 items in English and in Mandarin Chinese; the macOS suite has 274 English items across 14 apps. Models connect as realtime speech interfaces, cascades or audio-input LLMs. Disclosures: the dataset is gated on Hugging Face (sign-in and accepted terms) under the CyboPal Benchmark Evaluation License 1.1: evaluation only, no training or redistribution. The Web suite needs Linux amd64, Docker and about 45 GB of free disk; macOS scoring needs a dedicated Mac. Runs call model APIs and may cost money; a run has no overall cost limit unless one is set. Some scores need a judge model. In release 1.1.1 the agent sees accessibility-tree text only, with no screenshot modes. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Python 3.12+ CLI via uv. Dataset requires a Hugging Face account and acceptance of terms. Bring model and judge endpoints and API keys."
+  },
+  "sources": [
+    "https://github.com/cybopal/full-duplex-cua-bench",
+    "https://raw.githubusercontent.com/cybopal/full-duplex-cua-bench/main/README.md",
+    "https://raw.githubusercontent.com/cybopal/full-duplex-cua-bench/main/LICENSE",
+    "https://huggingface.co/datasets/cybopal/full-duplex-cua-bench"
+  ],
+  "related": [
+    "osworld"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

@@ -2,9 +2,9 @@
   "id": "deepteam",
   "name": "DeepTeam",
   "category": "evals-observability",
-  "summary": "Open-source framework from Confident AI to red team LLMs and AI agents.",
-  "description": "Built by Confident AI (DeepEval). PyPI `deepteam` 1.0.10, Python >=3.9,<3.14. Collects telemetry by default; opt out with DEEPTEAM_TELEMETRY_OPT_OUT=YES.",
-  "url": "https://trydeepteam.com",
+  "summary": "DeepTeam, Confident AI's open-source LLM and agent red-teaming framework, has moved into DeepEval (deepeval.red_team); the deepteam package will be deprecated on 2027-01-30.",
+  "description": "Built by Confident AI (DeepEval). PyPI `deepteam` 1.0.10, Python >=3.9,<3.14. Collects telemetry by default; opt out with DEEPTEAM_TELEMETRY_OPT_OUT=YES. Deprecation (README read 2027-01-01): DeepTeam has moved into DeepEval. Everything in this package now lives in the `deepeval.red_team` module, available from `deepeval` 4.3.6, with the same API; only the install and import path change (`pip install -U deepeval`, `from deepeval.red_team import red_team`). The separate `deepteam` package will be deprecated on January 30, 2027, and the README asks users to migrate before then. Existing `DEEPTEAM_*` environment variables are still read. The former trydeepteam.com site and its data-privacy page now permanently redirect to deepeval.com.",
+  "url": "https://deepeval.com/docs/red-teaming-introduction",
   "repo": "https://github.com/confident-ai/deepteam",
   "tags": [
     "red-teaming",
@@ -13,7 +13,7 @@
   ],
   "license": "Apache-2.0",
   "pricing": "open-source",
-  "status": "active",
+  "status": "deprecated",
   "related": [
     "deepeval",
     "promptfoo",
@@ -23,12 +23,15 @@
   "sources": [
     "https://github.com/confident-ai/deepteam",
     "https://pypi.org/project/deepteam/",
-    "https://www.trydeepteam.com/docs/data-privacy",
-    "https://github.com/confident-ai/deepteam/blob/main/deepteam/telemetry.py"
+    "https://deepeval.com/docs/data-privacy",
+    "https://github.com/confident-ai/deepteam/blob/main/deepteam/telemetry.py",
+    "https://raw.githubusercontent.com/confident-ai/deepteam/main/README.md",
+    "https://deepeval.com/docs/red-teaming-introduction"
   ],
   "added": "2026-10-16",
-  "updated": "2026-10-21",
-  "last_verified": "2026-10-21",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
   "submitted_by": "agentica-curator",
-  "maintainer": "Confident AI"
+  "maintainer": "Confident AI",
+  "docs": "https://deepeval.com/docs/red-teaming-introduction"
 }

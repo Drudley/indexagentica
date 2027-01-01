@@ -1,0 +1,39 @@
+{
+  "id": "ariq",
+  "name": "ARIQ",
+  "category": "mcp-servers",
+  "summary": "Public-alpha MIT read-only research skill and local MCP server that searches public GitHub repositories and cites pinned code before you build.",
+  "url": "https://github.com/handsomepidian9527/ariq",
+  "repo": "https://github.com/handsomepidian9527/ariq",
+  "docs": "https://github.com/handsomepidian9527/ariq/blob/main/README.md",
+  "tags": [
+    "mcp",
+    "research",
+    "skills",
+    "github",
+    "read-only",
+    "coding-agents"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "handsomepidian9527",
+  "description": "ARIQ (github.com/handsomepidian9527/ariq; repo created 2026-12-22 17:59 CET; 52 stars when read 2027-01-01). ARIQ (Adaptive Research, Inquiry & Questioning, formerly Needle) is a manually invoked skill plus a local stdio MCP server with seven read-only tools for GitHub search, pinned-commit code reads, handoff checks and an in-memory notebook. It surfaces several approaches with sourced evidence and asks at most one branching question per turn. Node.js 20 or newer; no mandatory API key. Disclosures: it is a public alpha (v0.2.0-alpha.5, a security release on 2026-12-25), installed from a GitHub release tarball or source; npm publishing is deferred, so do not assume an npm package named ariq is this project. Its built-in retrieval sends search queries to api.github.com only, with a privacy filter. Manual-only invocation depends on the host respecting skill settings. The README says token savings and quality gains are not proven. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP server (seven read-only tools) plus the `ariq` skill. Optional GitHub token for searches. Install from GitHub releases."
+  },
+  "sources": [
+    "https://github.com/handsomepidian9527/ariq",
+    "https://raw.githubusercontent.com/handsomepidian9527/ariq/main/README.md",
+    "https://raw.githubusercontent.com/handsomepidian9527/ariq/main/LICENSE"
+  ],
+  "related": [
+    "pdd-kit",
+    "skills-cli"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

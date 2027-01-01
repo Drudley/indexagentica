@@ -2,7 +2,7 @@
   "id": "coinbase-agentic-wallet-skills",
   "name": "Coinbase Agentic Wallet Skills",
   "category": "skills",
-  "summary": "Pre-built agent skills for wallet operations (authenticate, fund, send USDC, trade, pay for x402 services) via Coinbase's awal CLI.",
+  "summary": "Pre-built agent skills for wallet operations via Coinbase's awal CLI; awal is being retired, and funds must be withdrawn by 2027-01-15.",
   "url": "https://github.com/coinbase/agentic-wallet-skills",
   "repo": "https://github.com/coinbase/agentic-wallet-skills",
   "docs": "https://github.com/coinbase/agentic-wallet-skills/blob/main/README.md",
@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "pricing": "open-source",
-  "status": "active",
+  "status": "deprecated",
   "agent_access": {
     "llms_txt": "https://docs.cdp.coinbase.com/llms.txt",
     "notes": "Install with `npx skills add coinbase/agentic-wallet-skills` (not run). Former CDP /agentic-wallet docs returned 404 on 2026-11-14. Real-money wallet/x402 side effects if used. Not Coinbase Wallet MCP."
@@ -29,12 +29,13 @@
     "https://github.com/coinbase/agentic-wallet-skills",
     "https://github.com/coinbase/agentic-wallet-skills/blob/main/README.md",
     "https://github.com/coinbase/agentic-wallet-skills/blob/main/LICENSE.md",
-    "https://docs.cdp.coinbase.com/llms.txt"
+    "https://docs.cdp.coinbase.com/llms.txt",
+    "https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp"
   ],
   "added": "2026-10-02",
-  "updated": "2026-11-14",
+  "updated": "2027-01-01",
   "last_verified": "2026-11-14",
   "submitted_by": "agentica-curator",
   "maintainer": "Coinbase",
-  "description": "MIT skill pack (repo coinbase/agentic-wallet-skills; not archived; last pushed 2026-08-04; LICENSE.md is MIT, Copyright 2026 Coinbase; a root file named LICENSE returns 404). Documented install is `npx skills add coinbase/agentic-wallet-skills` (not executed). Skills cover wallet operations used with the awal CLI (authenticate, fund, send USDC, trade, pay for x402 services). Real-money side effects if those skills are run; no wallet, key or spend was used here. As of 2026-11-14 the former docs URL https://docs.cdp.coinbase.com/agentic-wallet/cli/skills/overview and the welcome URL https://docs.cdp.coinbase.com/agentic-wallet/welcome return HTTP 404 and are absent from the current CDP llms.txt. This pack is not Coinbase Wallet MCP (`npx skills add coinbase/agents --skill wallet-mcp`). Official deprecation was not found; status remains active."
+  "description": "MIT skill pack (repo coinbase/agentic-wallet-skills; not archived; last pushed 2026-08-04; LICENSE.md is MIT, Copyright 2026 Coinbase; a root file named LICENSE returns 404). Documented install is `npx skills add coinbase/agentic-wallet-skills` (not executed). Skills cover wallet operations used with the awal CLI (authenticate, fund, send USDC, trade, pay for x402 services). Real-money side effects if those skills are run; no wallet, key or spend was used here. As of 2026-11-14 the former docs URL https://docs.cdp.coinbase.com/agentic-wallet/cli/skills/overview and the welcome URL https://docs.cdp.coinbase.com/agentic-wallet/welcome return HTTP 404 and are absent from the current CDP llms.txt. This pack is not Coinbase Wallet MCP (`npx skills add coinbase/agents --skill wallet-mcp`). Coinbase's Wallet MCP page, read 2027-01-01, says Agentic Wallet (also called Payments MCP) and the awal CLI are being retired and replaced by Wallet MCP; the deadline to withdraw funds is January 15, 2027. This pack is for the awal CLI, so its status is now deprecated."
 }

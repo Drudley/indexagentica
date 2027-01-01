@@ -1,0 +1,41 @@
+{
+  "id": "skybench",
+  "name": "SkyBench",
+  "category": "evals-observability",
+  "summary": "Small MIT benchmark for computer-use agents: fill a 15-field job application from a fictional CV, comparing accuracy, time and cost.",
+  "url": "https://github.com/0xtigerclaw/skybench",
+  "repo": "https://github.com/0xtigerclaw/skybench",
+  "docs": "https://github.com/0xtigerclaw/skybench/blob/main/README.md",
+  "tags": [
+    "benchmark",
+    "computer-use",
+    "browser-agents",
+    "dataset",
+    "huggingface",
+    "prompt-injection"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "0xtigerclaw",
+  "description": "SkyBench (github.com/0xtigerclaw/skybench; repo created 2026-12-26 22:30 CET; 30 stars when read 2027-01-01). SkyBench measures how computer-use agents turn a fictional CV into a saved draft job application, including recognizing unanswered questions and resisting a planted instruction in one CV; a second task books an appointment from customer messages. It includes fictional CVs, answer keys, scoring code and individual runs, also on Hugging Face. Run it with Python 3.9+ (standard library), a browser and any agent that accepts written instructions. Disclosures: the authors say five applications per Linux setup are too small a sample to establish a general ranking. Results are mainly self-published, with community pull requests. The README advises an isolated desktop account because an agent can interact with other desktop applications and a remote model may receive screenshots. Answer keys are public. The project is independent of the vendors it compares. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Python standard-library benchmark and an ungated Hugging Face dataset (0xtigerclaw/skybench, MIT). No key for the benchmark itself."
+  },
+  "sources": [
+    "https://github.com/0xtigerclaw/skybench",
+    "https://raw.githubusercontent.com/0xtigerclaw/skybench/main/README.md",
+    "https://raw.githubusercontent.com/0xtigerclaw/skybench/main/LICENSE",
+    "https://huggingface.co/datasets/0xtigerclaw/skybench"
+  ],
+  "related": [
+    "osworld",
+    "webarena",
+    "browser-use"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "etch-memory",
+  "name": "Etch",
+  "category": "mcp-servers",
+  "summary": "Pre-alpha MIT local memory for coding agents: records sessions through hooks, keeps decisions and fixes, and offers search through three MCP tools.",
+  "url": "https://github.com/francogalfre/etch",
+  "repo": "https://github.com/francogalfre/etch",
+  "docs": "https://github.com/francogalfre/etch/blob/main/README.md",
+  "tags": [
+    "memory",
+    "coding-agents",
+    "mcp",
+    "hooks",
+    "local-first"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "francogalfre",
+  "description": "Etch (github.com/francogalfre/etch; repo created 2026-12-27 02:29 CET; 49 stars when read 2027-01-01). Etch captures every session through hooks on each prompt, tool call and session end, as a single binary with no daemon. At session end, rules keep the goal and outcome, a failed command that later passed, and user corrections. The next session receives recent memories; Claude Code, Codex and Gemini CLI also get memories matching the first prompt. Agents search or save through three MCP tools. Search combines words and meaning in English and Spanish with a small local model. Install per README: `npx etch-memory init` or a curl-pipe-to-sh script; native Windows is not supported (use WSL). Disclosures: it is pre-alpha and written in Blood 0.0.23, also pre-alpha. It records every session, so stored data includes prompts and tool calls. The README says nothing leaves the machine unless an optional, default-off session review is enabled, which sends the redacted session to the user's Claude account. Its comparison is self-reported: on 36 questions, Etch found 32 memories, and claude-mem, agentmemory and mcp-memory-service found 34. npm etch-memory 0.2.0. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local binary and hooks; three local MCP tools. Install with `npx etch-memory init` (not run). macOS/Linux; Windows via WSL."
+  },
+  "sources": [
+    "https://github.com/francogalfre/etch",
+    "https://raw.githubusercontent.com/francogalfre/etch/main/README.md",
+    "https://raw.githubusercontent.com/francogalfre/etch/main/LICENSE",
+    "https://registry.npmjs.org/etch-memory"
+  ],
+  "related": [
+    "agentmemory",
+    "mcp-memory-service",
+    "capsa"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

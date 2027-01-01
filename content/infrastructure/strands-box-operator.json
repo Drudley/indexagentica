@@ -1,0 +1,39 @@
+{
+  "id": "strands-box-operator",
+  "name": "Strands Box Operator",
+  "category": "infrastructure",
+  "summary": "Apache-2.0 Kubernetes operator that runs AI agents in Strands Box sandboxes and changes their network, command and file policies without a restart.",
+  "url": "https://github.com/boxfleet/strands-box-operator",
+  "repo": "https://github.com/boxfleet/strands-box-operator",
+  "docs": "https://github.com/boxfleet/strands-box-operator/blob/main/README.md",
+  "tags": [
+    "sandbox",
+    "kubernetes",
+    "operator",
+    "strands",
+    "policy",
+    "helm"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "boxfleet",
+  "description": "Strands Box Operator (github.com/boxfleet/strands-box-operator; repo created 2026-12-27 13:27 CET; 30 stars when read 2027-01-01). Runs each agent in a Strands Box (catalogued separately) on Kubernetes. A Box custom resource runs one agent; BoxPolicy sets reachable sites and what the agent may run, read and write; namespace guards can only forbid; BoxReport records the policy digests the box loaded; BoxTest tries policy tests in a copy of one agent; BoxSet runs copies behind a Service. A web console uses the user's own Kubernetes token. Installed with a Helm chart or release manifests. Disclosures: requires Kubernetes 1.33 or newer with user namespaces, and agent namespaces need the Pod Security level `privileged`; one documented Ubuntu workaround disables an AppArmor restriction on user namespaces. Very new project; latest GitHub release v0.1.8 (2026-12-30). Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Kubernetes custom resources and Helm chart (GitHub Container Registry); no hosted API. Web console authenticates with the user's Kubernetes token."
+  },
+  "sources": [
+    "https://github.com/boxfleet/strands-box-operator",
+    "https://raw.githubusercontent.com/boxfleet/strands-box-operator/main/README.md",
+    "https://raw.githubusercontent.com/boxfleet/strands-box-operator/main/LICENSE"
+  ],
+  "related": [
+    "strands-box",
+    "sandbox-runtime"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

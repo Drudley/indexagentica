@@ -1,0 +1,41 @@
+{
+  "id": "bloodbox",
+  "name": "bloodbox",
+  "category": "infrastructure",
+  "summary": "Experimental MIT self-hosted Firecracker microVM sandboxes for AI agents, with an HTTP API, CLI, control panel and MCP. Needs Linux with KVM.",
+  "url": "https://github.com/tonychang04/bloodbox",
+  "repo": "https://github.com/tonychang04/bloodbox",
+  "docs": "https://github.com/tonychang04/bloodbox/blob/main/README.md",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "firecracker",
+    "self-hosted",
+    "mcp",
+    "rust",
+    "experimental"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "tonychang04",
+  "description": "bloodbox (github.com/tonychang04/bloodbox; repo created 2026-12-27 15:26 CET; 92 stars when read 2027-01-01). Each sandbox is a Linux microVM with its own kernel under Firecracker. Features include pause and resume, copy and snapshots, a browser terminal, allow-listed websites, secret injection, Dockerfile images, an HTTP API, a control panel, a command line and Python, TypeScript and MCP integrations. The HTTP API uses an API key. Disclosures: the README says it is an experiment, not to be used for anything that matters yet, and that no person has done a security review. The closed network, pausing and copying need Firecracker; the Docker backend for machines without KVM is only for trusted code. By default sandboxes reach the internet but not the server, each other or the private network. There are no GPUs, user accounts or multi-server support. The project exists in Rust and in the pre-alpha Blood language; the README recommends Rust for a real server. Performance figures are self-reported. Latest GitHub release v0.1.0 (2026-12-28). Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Self-hosted HTTP API with an API key, plus CLI and MCP (see the repo sdk folder). Build the Rust version from source; real microVMs need Linux with KVM."
+  },
+  "sources": [
+    "https://github.com/tonychang04/bloodbox",
+    "https://raw.githubusercontent.com/tonychang04/bloodbox/main/README.md",
+    "https://raw.githubusercontent.com/tonychang04/bloodbox/main/LICENSE"
+  ],
+  "related": [
+    "cube-sandbox",
+    "microsandbox",
+    "e2b"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

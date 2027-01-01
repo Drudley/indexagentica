@@ -2,8 +2,8 @@
   "id": "portkey-ai-gateway",
   "name": "Portkey AI Gateway",
   "category": "infrastructure",
-  "summary": "AI gateway that routes to many LLMs behind one API with guardrails. Its MCP Gateway centralizes auth, access control and logging for MCP servers.",
-  "description": "MCP Gateway: clients authenticate once to Portkey (API key or IdP token, with Okta/Auth0 supported), and the gateway checks per-server and per-tool access, injects upstream credentials (OAuth tokens, API keys or identity headers) and logs each request and response. The open-source gateway repo is MIT. Hosted pricing: Developer is free forever (10k recorded logs/month), Production is $49/month, and Enterprise is custom. On 2026-11-21, https://portkey.ai/features/ai-gateway 308-redirected to https://www.paloaltonetworks.com/ai-security/ai-gateway, and https://portkey.ai/pricing 308-redirected to a Palo Alto Networks contact form with campaign UTMs; those redirecting URLs and the UTM contact URL are not used as url/docs/sources. https://portkey.ai/ (HTTP 200), https://portkey.ai/docs/product/mcp-gateway (HTTP 200) and https://github.com/Portkey-AI/gateway (HTTP 200) remain cited. This entry does not treat the Palo Alto marketing page as a verified replacement pricing schedule.",
+  "summary": "AI gateway, now called Prisma AIRS AI Gateway, that routes to many LLMs behind one API with guardrails; its MCP Gateway centralizes auth, access control and logging for MCP servers.",
+  "description": "MCP Gateway: clients authenticate once to Portkey (API key or IdP token, with Okta/Auth0 supported), and the gateway checks per-server and per-tool access, injects upstream credentials (OAuth tokens, API keys or identity headers) and logs each request and response. The open-source gateway repo is MIT. Update 2027-01-01: portkey.ai says Portkey is now Prisma AIRS AI Gateway, generally available for all enterprises. Hosted pricing per Portkey's feature comparison docs, read 2027-01-01: Dev is free forever (10K requests/month, no overage allowed); Pro is $49/month (100K requests/month, then $9/month for every additional 100K, up to 3M requests); Enterprise is custom. The open-source gateway can be self-hosted. These replace the earlier Developer, Production and Enterprise plans recorded here. Palo Alto Networks separately documents a Prisma AIRS AI Gateway license that meters all AI traffic, including MCP tool calls, in tokens and uses Software NGFW credits quoted by an account team; confirm which pricing applies before buying. https://portkey.ai/pricing returned HTTP 404 on 2027-01-01 (on 2026-11-21 it had redirected to a Palo Alto Networks contact form) and is not cited.",
   "url": "https://portkey.ai/",
   "repo": "https://github.com/Portkey-AI/gateway",
   "docs": "https://portkey.ai/docs/product/mcp-gateway",
@@ -27,10 +27,13 @@
   ],
   "sources": [
     "https://github.com/Portkey-AI/gateway",
-    "https://portkey.ai/docs/product/mcp-gateway"
+    "https://portkey.ai/docs/product/mcp-gateway",
+    "https://portkey.ai/",
+    "https://portkey.ai/docs/product/product-feature-comparison",
+    "https://docs.paloaltonetworks.com/prisma-airs/activation-and-onboarding/license-ai-gateway"
   ],
   "added": "2026-10-24",
-  "updated": "2026-11-21",
+  "updated": "2027-01-01",
   "last_verified": "2026-11-21",
   "submitted_by": "agentica-curator"
 }

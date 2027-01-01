@@ -1,0 +1,42 @@
+{
+  "id": "lumind",
+  "name": "Lumind",
+  "category": "mcp-servers",
+  "summary": "Apache-2.0 local-first agent memory with an append-only ledger, policy-gated writes, budgeted context compilation and a 16-tool stdio MCP server.",
+  "url": "https://github.com/orbitnorth/lumind",
+  "repo": "https://github.com/orbitnorth/lumind",
+  "docs": "https://github.com/orbitnorth/lumind/blob/main/README.md",
+  "tags": [
+    "memory",
+    "mcp",
+    "typescript",
+    "sqlite",
+    "postgresql",
+    "local-first",
+    "ledger"
+  ],
+  "license": "Apache-2.0 (SDK, core, MCP); hosted service proprietary",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "orbitnorth",
+  "description": "Lumind (github.com/orbitnorth/lumind; repo created 2026-12-23 00:30 CET; 13 stars when read 2027-01-01). Lumind stores memory as an append-only ledger with provenance, policy-gated writes, duplicate and contradiction review, and a context compiler that packs items under a token budget and returns a manifest for every read. It runs on local SQLite, PostgreSQL with pgvector, or a hosted service with a Lumind API key. The npm package `lumind` includes the SDK and the `lumind-mcp` stdio server with 16 tools; there is also a local web inspector. Node 24 or newer. Disclosures: the hosted control plane and web app are proprietary; the README says there are no paid tiers today and team features may come later. Its test counts are self-reported. Very new project with few stars. npm lumind 1.1.1 (2027-01-01). Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "TypeScript SDK (`pnpm add lumind`) and local stdio MCP server `lumind-mcp` (16 tools). Local mode needs no key; hosted mode uses a Lumind API key."
+  },
+  "sources": [
+    "https://github.com/orbitnorth/lumind",
+    "https://raw.githubusercontent.com/orbitnorth/lumind/main/README.md",
+    "https://raw.githubusercontent.com/orbitnorth/lumind/main/LICENSE",
+    "https://registry.npmjs.org/lumind"
+  ],
+  "related": [
+    "mem0",
+    "capsa",
+    "basic-memory"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

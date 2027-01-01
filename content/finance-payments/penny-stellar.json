@@ -1,0 +1,40 @@
+{
+  "id": "penny-stellar",
+  "name": "Penny",
+  "category": "finance-payments",
+  "summary": "MIT Stellar testnet wallet giving AI agents their own keys with on-chain daily limits and approved sellers for x402 and MPP payments. Unaudited.",
+  "url": "https://github.com/PennyWallet/Penny",
+  "repo": "https://github.com/PennyWallet/Penny",
+  "docs": "https://github.com/PennyWallet/Penny/blob/main/README.md",
+  "tags": [
+    "payments",
+    "x402",
+    "mpp",
+    "stellar",
+    "testnet",
+    "wallet",
+    "spending-limits"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "PennyWallet",
+  "description": "Penny (github.com/PennyWallet/Penny; repo created 2026-12-21 12:43 CET; 2 stars when read 2027-01-01). Penny pays HTTP 402 requests (x402 or MPP charges) in testnet USDC on Stellar from a script or agent, a web app or a Chrome extension. The owner controls a smart account with a passkey; each device gets its own key with daily limits of 1 USDC for a terminal and 5 for the web app or extension, and a terminal can be limited to approved sellers. Disclosures: testnet only and unaudited; the README says it never talks to mainnet. It was built for a Stellar hackathon and has very few stars. OpenZeppelin-based and other interfaces have differing compatibility: some MPP shops cannot be paid yet. Payments took 9 to 15 seconds on testnet. The `stellar-pay` CLI installs from the project's release page; the npm package named `stellar-pay` is a different project. Outside macOS the CLI key is stored in an unencrypted file readable only by the user. Payments on Stellar are public. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "other",
+    "notes": "Local CLI `stellar-pay` from GitHub releases, web app and browser extension; Stellar testnet only. Self-host with Node 22.13+ and pnpm (not run)."
+  },
+  "sources": [
+    "https://github.com/PennyWallet/Penny",
+    "https://raw.githubusercontent.com/PennyWallet/Penny/main/README.md",
+    "https://raw.githubusercontent.com/PennyWallet/Penny/main/LICENSE"
+  ],
+  "related": [
+    "x402",
+    "x402-budget-conformance"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

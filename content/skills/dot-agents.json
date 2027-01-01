@@ -1,0 +1,41 @@
+{
+  "id": "dot-agents",
+  "name": "dot-agents",
+  "category": "skills",
+  "summary": "MIT TypeScript CLI and SDK that syncs rules, skills and MCP settings from one project source to 12 coding agents.",
+  "url": "https://github.com/hidsp/dot-agents",
+  "repo": "https://github.com/hidsp/dot-agents",
+  "docs": "https://github.com/hidsp/dot-agents/blob/main/README.md",
+  "tags": [
+    "agent-skills",
+    "rules",
+    "mcp",
+    "configuration",
+    "coding-agents",
+    "cli",
+    "typescript"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "hidsp",
+  "description": "dot-agents (github.com/hidsp/dot-agents; repo created 2026-12-21 17:29 CET; 129 stars when read 2027-01-01). Write project rules in `.agents/rules/` and run `dot-agents sync` to update CLAUDE.md, AGENTS.md, Cursor rules and other agent files. It also shares skills, manages and tests MCP servers, switches profiles and installs remote packs from GitHub. Install with `npm i -g dot-agents-cli` (Node.js 20+). Disclosures: sync writes and retires agent configuration files and skills; it has a dry run and backs up manual edits. Remote pack rules and skills can influence agent behavior, and the README says to review upstream content first. Adding an MCP preset writes a pinned `npx -y` invocation; three listed presets are archived packages. `mcp test` starts MCP processes with the current account's permissions and may download packages. npm dot-agents-cli 1.4.2. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local CLI and TypeScript SDK; Node.js 20+. No hosted account documented. Use `dot-agents sync --dry-run` to preview writes."
+  },
+  "sources": [
+    "https://github.com/hidsp/dot-agents",
+    "https://raw.githubusercontent.com/hidsp/dot-agents/main/README.md",
+    "https://raw.githubusercontent.com/hidsp/dot-agents/main/LICENSE",
+    "https://registry.npmjs.org/dot-agents-cli"
+  ],
+  "related": [
+    "skills-cli",
+    "pdd-kit"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

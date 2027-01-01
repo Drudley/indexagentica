@@ -1,0 +1,36 @@
+{
+  "id": "demiurge",
+  "name": "Demiurge",
+  "category": "mcp-servers",
+  "summary": "Experimental MIT inference engine and local MCP server letting an agent inspect and temporarily disable parts of a Qwen4 35B model on Linux CPUs.",
+  "url": "https://github.com/Aero-by-AI/demiurge",
+  "repo": "https://github.com/Aero-by-AI/demiurge",
+  "docs": "https://github.com/Aero-by-AI/demiurge/blob/main/README.md",
+  "tags": [
+    "mcp",
+    "interpretability",
+    "inference",
+    "local-models",
+    "experimental",
+    "c-plus-plus"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "beta",
+  "maintainer": "Aero-by-AI",
+  "description": "Demiurge (github.com/Aero-by-AI/demiurge; repo created 2026-12-29 07:37 CET; 109 stars when read 2027-01-01). Demiurge runs the Qwen4-35B-A3B model (GGUF, about 48 GB on disk) from SSD on AMD and Intel Linux machines and exposes four MCP tools: trace_read (likeliest next words), trace_word (which heads and experts pushed one word over another), trace_test (remove pieces and compare with random ones) and trace_status. The model file is only read. Setup means compiling the C++ engine and launching the Python MCP server with the model path. Disclosures: experimental, limited to one model, and the README says only one whole agent investigation is recorded, picked from twelve questions. A reading takes the whole processor for seconds to minutes. Speed and fidelity figures are self-reported. The model itself is a separate download with its own terms. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local MCP server: `python3 answer_trace/mcp/server.py <dq_serve> <MODEL.gguf>` after compiling the C++20 engine. Linux; no API key."
+  },
+  "sources": [
+    "https://github.com/Aero-by-AI/demiurge",
+    "https://raw.githubusercontent.com/Aero-by-AI/demiurge/main/README.md",
+    "https://raw.githubusercontent.com/Aero-by-AI/demiurge/main/LICENSE"
+  ],
+  "related": [],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

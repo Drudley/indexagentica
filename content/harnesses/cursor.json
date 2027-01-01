@@ -3,7 +3,7 @@
   "name": "Cursor",
   "category": "harnesses",
   "summary": "AI code editor and coding agent with Agent mode, Rules, Skills, MCP servers and a CLI.",
-  "description": "Agent Skills load from `.agents/skills/` and `.cursor/skills/` (project) and `~/.agents/skills/`, `~/.cursor/skills/` (user); for compatibility also `.claude/skills/`, `.codex/skills/` and their `~/` equivalents.",
+  "description": "Agent Skills load from `.agents/skills/` and `.cursor/skills/` (project) and `~/.agents/skills/`, `~/.cursor/skills/` (user); for compatibility also `.claude/skills/`, `.codex/skills/` and their `~/` equivalents. Pricing and privacy (read 2027-01-01): Cursor is now Grok Build, and cursor.com/pricing redirects to https://grok.com/pricing. That page lists personal plans covering Grok Chat, Grok Build and other Grok products: Free $0/month (limited Grok Build agent requests), Plus $8/month, Premium $30/month, Super $100/month and Ultra $200/month. Third-party models in Grok Build are billed separately; prices exclude taxes and fees. The page also lists Teams for collaborating professionals and custom Enterprise plans. Per Cursor's data-use page, with Privacy Mode on, Cursor does not train on Customer Data and model providers will not store or train on it under zero data retention (ZDR) agreements; flagged data may still be stored for abuse investigations. Exception: ZDR does not apply when you use your own API keys; data handling then follows your provider's privacy policy. Some models also require retention and are off by default. Even with your own API key, requests go through Cursor's backend for final prompt building.",
   "url": "https://cursor.com",
   "docs": "https://docs.grok.com/build",
   "tags": [
@@ -26,10 +26,14 @@
   "sources": [
     "https://cursor.com",
     "https://docs.grok.com/build",
-    "https://docs.grok.com/build/agents-window/skills.md"
+    "https://docs.grok.com/build/agents-window/skills.md",
+    "https://grok.com/pricing",
+    "https://cursor.com/data-use",
+    "https://docs.grok.com/build/agents-window/help/security-and-privacy/privacy"
   ],
   "added": "2026-10-02",
-  "updated": "2026-12-14",
+  "updated": "2027-01-01",
   "last_verified": "2026-10-15",
-  "submitted_by": "agentica-curator"
+  "submitted_by": "agentica-curator",
+  "pricing": "freemium"
 }

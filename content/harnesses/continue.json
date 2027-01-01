@@ -2,8 +2,8 @@
   "id": "continue",
   "name": "Continue",
   "category": "harnesses",
-  "summary": "Open-source coding agent (CLI, VS Code, JetBrains) whose repo went read-only after a final 2.0.0 release; no longer actively maintained.",
-  "description": "**No longer actively maintained; unpatched CLI command-injection CVE.** **Security disclosure (CVE-2026-156922, CVSS 8.5, published 2026-12-21):** Continue CLI (`@continuedev/cli`) through 1.5.47 \u2014 the latest published npm version (there is no 2.0.0 CLI release on npm, and `main` in `extensions/cli/src/tools/searchCode.ts` still uses `child_process.exec` with shell interpolation) \u2014 allows OS command injection in its Search tool via planted `$()` syntax in `.gitignore` lines or prompt-injected search arguments, running commands as the local user without confirmation. Fix PR #13597 (opened 2026-12-20) remains open and unmerged, with no published patched release as of 2026-12-25. Per the README, `continuedev/continue` is no longer actively maintained after the final 2.0.0 release (VS Code v2.0.0 on 2026-06-19) that removed anonymous telemetry and authentication. Docs remain at docs.continue.dev. Listed for reference because it is still widely installed; for maintained open-source alternatives see Cline, Kilo Code or OpenCode.",
+  "summary": "Open-source coding agent (CLI, VS Code, JetBrains), read-only and no longer actively maintained; CLI affected by unpatched command-injection CVE-2026-156922.",
+  "description": "**No longer actively maintained; unpatched CLI command-injection CVE.** **Security disclosure (CVE-2026-156922, CVSS 8.5, published 2026-12-21):** Continue CLI (`@continuedev/cli`) through 1.5.47 \u2014 the latest published npm version (there is no 2.0.0 CLI release on npm, and `main` in `extensions/cli/src/tools/searchCode.ts` still uses `child_process.exec` with shell interpolation) \u2014 allows OS command injection in its Search tool via planted `$()` syntax in `.gitignore` lines or prompt-injected search arguments, running commands as the local user without confirmation. Fix PR #13597 (opened 2026-12-20) remains open and unmerged, with no published patched release as of 2027-01-01: 1.5.47 was still the latest `@continuedev/cli` on npm when rechecked that day. Per the README, `continuedev/continue` is no longer actively maintained after the final 2.0.0 release (VS Code v2.0.0 on 2026-06-19) that removed anonymous telemetry and authentication. Docs remain at docs.continue.dev. Listed for reference because it is still widely installed; for maintained open-source alternatives see Cline, Kilo Code or OpenCode.",
   "url": "https://continue.dev",
   "repo": "https://github.com/continuedev/continue",
   "docs": "https://docs.continue.dev",
@@ -32,7 +32,7 @@
     "https://registry.npmjs.org/@continuedev/cli"
   ],
   "added": "2026-10-28",
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "last_verified": "2026-12-25",
   "submitted_by": "agentica-curator",
   "maintainer": "Continue Dev, Inc. (archived)"

@@ -1,0 +1,37 @@
+{
+  "id": "tracebench-agentic",
+  "name": "TraceBench Agentic",
+  "category": "evals-observability",
+  "summary": "Apache-2.0 benchmark that replays the shape of 5,000 production coding-agent episodes with synthetic prompts to measure inference serving performance.",
+  "url": "https://github.com/ParticleAI/tracebench",
+  "repo": "https://github.com/ParticleAI/tracebench",
+  "docs": "https://github.com/ParticleAI/tracebench/blob/main/README.md",
+  "tags": [
+    "benchmark",
+    "inference",
+    "serving",
+    "performance",
+    "coding-agents",
+    "dataset"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "ParticleAI",
+  "description": "TraceBench Agentic (github.com/ParticleAI/tracebench; repo created 2026-12-21 20:48 CET; 20 stars when read 2027-01-01). TraceBench Agentic preserves request sizes, growing contexts, shared prefixes and pauses between turns from coding-agent traffic: 5,000 production coding episodes, 122,793 sequential calls and 25 windows, plus multi-agent and long-context workloads. It targets completions, chat completions or WebSocket responses endpoints and reports time to first token and throughput. Python 3.11+; HTTP replay and offline checks use the standard library. Disclosures: it measures serving performance and excludes model quality. Live runs, including the `doctor` check, send potentially billable traffic, and the README says to use only an endpoint you have permission to benchmark. Distributed traces contain no prompts or user identifiers, but the docs note that length and timing patterns can still be distinctive. The published SGLang and vLLM comparison is the authors' own. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local Python CLI (`python3 benchmark.py ...`); point TRACEBENCH_ENDPOINT at your own inference server; optional TRACEBENCH_API_KEY. Offline dry run available."
+  },
+  "sources": [
+    "https://github.com/ParticleAI/tracebench",
+    "https://raw.githubusercontent.com/ParticleAI/tracebench/main/README.md",
+    "https://raw.githubusercontent.com/ParticleAI/tracebench/main/LICENSE",
+    "https://raw.githubusercontent.com/ParticleAI/tracebench/main/docs/DATASET.md"
+  ],
+  "related": [],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

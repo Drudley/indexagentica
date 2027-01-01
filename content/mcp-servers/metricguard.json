@@ -1,0 +1,37 @@
+{
+  "id": "metricguard",
+  "name": "MetricGuard",
+  "category": "mcp-servers",
+  "summary": "MIT agent skill and read-only stdio MCP server for statistical analysis of business-metric anomalies, with six tools and a human-review report.",
+  "url": "https://github.com/burgermato/metric-guard-agent",
+  "repo": "https://github.com/burgermato/metric-guard-agent",
+  "docs": "https://github.com/burgermato/metric-guard-agent/blob/main/README.md",
+  "tags": [
+    "mcp",
+    "analytics",
+    "anomaly-detection",
+    "skills",
+    "read-only",
+    "python",
+    "sql"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "burgermato",
+  "description": "MetricGuard (github.com/burgermato/metric-guard-agent; repo created 2026-12-26 04:12 CET; 69 stars when read 2027-01-01). MetricGuard (README in Chinese) combines an agent skill with a five-step procedure and a dependency-free Python 3.10+ stdio MCP server exposing six read-only tools: inspect_dataset, scan_anomalies, analyze_anomaly, analyze_csv_anomaly, get_operational_clues and render_review_report. It detects anomalies against same-weekday baselines using two-sigma and robust MAD methods, decomposes changes in sales metrics, and audits SQL aggregations. Install from a git checkout with `pip install -e .`. Disclosures: the README and most documentation are in Chinese. The reported 33 of 33 evaluation result is the authors' own test suite, compared with simple baselines on their own cases; the bundled dataset is synthetic retail data. Reports end with a template for human review. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP server `python -m metric_guard.mcp_server`, CLI and agent skill. Python 3.10+, no core dependencies, no key."
+  },
+  "sources": [
+    "https://github.com/burgermato/metric-guard-agent",
+    "https://raw.githubusercontent.com/burgermato/metric-guard-agent/main/README.md",
+    "https://raw.githubusercontent.com/burgermato/metric-guard-agent/main/LICENSE"
+  ],
+  "related": [],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

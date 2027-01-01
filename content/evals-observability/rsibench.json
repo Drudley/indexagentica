@@ -1,0 +1,38 @@
+{
+  "id": "rsibench",
+  "name": "RSIBench",
+  "category": "evals-observability",
+  "summary": "Benchmark testing whether a model inside a CLI coding agent can rewrite its own harness and generalize the gains to held-out tasks.",
+  "url": "https://github.com/AgentExams/RSIBench",
+  "repo": "https://github.com/AgentExams/RSIBench",
+  "docs": "https://github.com/AgentExams/RSIBench/blob/main/README.md",
+  "tags": [
+    "benchmark",
+    "harness",
+    "self-improvement",
+    "coding-agents",
+    "harbor",
+    "docker"
+  ],
+  "license": "Apache-2.0 (controller); upstream tasks keep their own licenses",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "AgentExams",
+  "description": "RSIBench (github.com/AgentExams/RSIBench; repo created 2026-12-25 11:52 CET; 139 stars when read 2027-01-01). RSIBench keeps model weights fixed and runs a model inside a CLI coding agent (pi, claude-code, codex) that inspects its trajectories and rewrites the harness controlling later rounds. Six container-isolated domains use frozen train and test splits: 168 curated tasks, 154 evaluated under formal defaults. Tasks are materialized locally from pinned upstream benchmarks and run on Docker or E2B, with results summarized as an HTML report. Disclosures: live runs need Docker or E2B and model credentials, so they incur compute and model costs. Agents edit their own prompts, rules, skills, hooks and MCP configuration within static guards. Upstream task packages and container images have separate licenses. The data and test splits are public, so contamination is possible. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Local Python CLI run with uv (`uv run rsibench ...`); Harbor-format tasks; Docker or E2B backend; bring your own model API credentials."
+  },
+  "sources": [
+    "https://github.com/AgentExams/RSIBench",
+    "https://raw.githubusercontent.com/AgentExams/RSIBench/main/README.md",
+    "https://raw.githubusercontent.com/AgentExams/RSIBench/main/LICENSE"
+  ],
+  "related": [
+    "harbor"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}

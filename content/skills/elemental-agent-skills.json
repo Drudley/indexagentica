@@ -1,0 +1,39 @@
+{
+  "id": "elemental-agent-skills",
+  "name": "Elemental Agent Skills",
+  "category": "skills",
+  "summary": "Three MIT agent skills that maintain a project's decision principles, measurable goals and empirical research verdicts in versioned Markdown files.",
+  "url": "https://github.com/frankchu91/elemental-agent-skills",
+  "repo": "https://github.com/frankchu91/elemental-agent-skills",
+  "docs": "https://github.com/frankchu91/elemental-agent-skills/blob/main/README.md",
+  "tags": [
+    "agent-skills",
+    "planning",
+    "decision-making",
+    "research",
+    "coding-agents"
+  ],
+  "license": "MIT",
+  "pricing": "open-source",
+  "status": "active",
+  "maintainer": "frankchu91",
+  "description": "Elemental Agent Skills (github.com/frankchu91/elemental-agent-skills; repo created 2026-12-29 01:56 CET; 310 stars when read 2027-01-01). The collection has three skills: design-principles maintains PRINCIPLES.md, project-goals maintains GOALS.md, and empirical-research writes verdicts (adopt, adapt, reject or ask) under docs/research/. Agents may propose changes to principles and goals; humans approve them. Install as a Claude Code plugin or copy the Markdown skills into another agent's skills directory. Disclosures: the skills write files in the user's repository. The README's evaluation is self-reported and covers one project, thirteen scenarios and two models; it says those files were written by hand and whether the skills help write good ones was not measured. The author describes it as an independent implementation inspired by another person's post and their pstack collection, without affiliation. Pricing: free and open source; any model, cloud or compute costs are the user's own. Nothing was installed or run. No MCP protocol call and no payment or 402 probe was made; claims come from the README, docs, dataset cards and package registry only.",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Markdown agent skills. Claude Code: `/plugin marketplace add frankchu91/elemental-agent-skills`, then `/plugin install elemental@elemental-agent-skills` (not run); or copy into a skills directory."
+  },
+  "sources": [
+    "https://github.com/frankchu91/elemental-agent-skills",
+    "https://raw.githubusercontent.com/frankchu91/elemental-agent-skills/main/README.md",
+    "https://raw.githubusercontent.com/frankchu91/elemental-agent-skills/main/LICENSE"
+  ],
+  "related": [
+    "pdd-kit",
+    "nightskill",
+    "skills-cli"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "agentica-curator"
+}
