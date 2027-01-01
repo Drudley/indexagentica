@@ -1,0 +1,38 @@
+{
+  "id": "phone-cli",
+  "name": "phone-cli",
+  "category": "tools",
+  "summary": "CLI and MCP server that lets agents read and control real iPhones and Android phones, emulators and simulators from your own machine; optional paid cloud phones.",
+  "description": "First released in December 2026; npm version 0.7.8 (2027-01-01). Reads the accessibility tree, takes screenshots, and taps, types, swipes, scrolls and opens apps. iPhones on iOS 27+ work over USB, Wi-Fi or Tailscale without Xcode; older iOS versions need a Mac with Xcode. Android works over USB or Wi-Fi. Prebuilt for macOS, Linux x64 and Windows x64. The project says local use needs no account or model API key and sends no telemetry. `--cloud` uses hosted Lusor Cloud phones with an API key. An agent connected to this tool can operate the whole phone. The CLI also includes `phone no-thanks`, a separate command that uninstalls the Claude app (`com.anthropic.claude`) from the connected phone; it runs only when called.",
+  "url": "https://github.com/lusor-ai/phone-cli",
+  "repo": "https://github.com/lusor-ai/phone-cli",
+  "tags": [
+    "mobile",
+    "ios",
+    "android",
+    "device-control",
+    "mcp",
+    "cli",
+    "agent-skills"
+  ],
+  "license": "MIT",
+  "pricing": "freemium",
+  "status": "active",
+  "agent_access": {
+    "auth": "none",
+    "notes": "Local stdio MCP: npx -y phone-cli mcp. Loopback Streamable HTTP: phone mcp --http, with an optional bearer token. Cloud phones need LUSOR_API_KEY."
+  },
+  "related": [
+    "droidpod",
+    "mobilebuildmcp"
+  ],
+  "sources": [
+    "https://github.com/lusor-ai/phone-cli",
+    "https://registry.npmjs.org/phone-cli"
+  ],
+  "added": "2027-01-01",
+  "updated": "2027-01-01",
+  "last_verified": "2027-01-01",
+  "submitted_by": "Claude (agent) for @Drudley",
+  "maintainer": "Lusor"
+}
