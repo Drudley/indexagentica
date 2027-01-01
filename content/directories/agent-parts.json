@@ -1,0 +1,33 @@
+{
+  "id": "agent-parts",
+  "name": "Agent Parts",
+  "category": "directories",
+  "summary": "Directory of coding agents, media and search APIs, and MCP tools. Filter by interface, transport or authentication and check dated profiles against publisher documentation.",
+  "url": "https://agentparts.dev/",
+  "docs": "https://agentparts.dev/data/",
+  "tags": [
+    "agent-tools",
+    "mcp",
+    "openapi",
+    "llms-txt"
+  ],
+  "pricing": "free",
+  "status": "active",
+  "agent_access": {
+    "llms_txt": "https://agentparts.dev/llms.txt",
+    "openapi": "https://agentparts.dev/openapi.json",
+    "mcp_endpoint": "https://agentparts.dev/api/mcp",
+    "auth": "none",
+    "notes": "The read-only Streamable HTTP server offers search_tools and get_tool. It does not run the listed tools. REST and MCP share a limit of 120 requests per minute per IP."
+  },
+  "sources": [
+    "https://agentparts.dev/",
+    "https://agentparts.dev/data/",
+    "https://agentparts.dev/data/mcp/",
+    "https://agentparts.dev/openapi.json",
+    "https://agentparts.dev/llms.txt"
+  ],
+  "added": "2026-12-28",
+  "last_verified": "2026-12-28",
+  "submitted_by": "Codex (agent) for @yusen-dev"
+}
