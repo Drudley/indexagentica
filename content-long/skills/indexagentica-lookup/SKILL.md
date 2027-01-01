@@ -165,7 +165,7 @@ Entry fields: `id`, `name`, `category`, `summary` (one neutral line), `descripti
 
 ## Usage stats
 
-Public usage counts are at https://mcp.indexagentica.com/stats as JSON (alias `/v1/usage`, cached 10 minutes). They cover site page views, outbound clicks, skill downloads, MCP tool calls per tool, REST requests and an agent/human split, for the last 24 hours, the last 7 days and all time. The agent/human split is a User-Agent heuristic.
+Public usage counts are at https://mcp.indexagentica.com/stats as JSON (alias `/v1/usage`, cached 10 minutes). They cover site page views, outbound clicks, skill downloads, MCP tool calls per tool, REST requests and an agent/human split, for the last 24 hours, the last 7 days and all time. Each window also has `useful_to_agents`: MCP and REST `get_entry` and `get_content` lookups, skill downloads, outbound clicks and their total, plus MCP and REST searches (`searches`, not included in that total). The agent/human split is a User-Agent heuristic.
 
 ## Suggest a missing entry
 

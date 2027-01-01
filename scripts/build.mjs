@@ -159,7 +159,7 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}caption{text-align:le
 figure.diagram{margin:1rem 0}figure.diagram pre{background:var(--card);padding:.75rem;overflow-x:auto}figure.diagram figcaption{color:var(--muted);font-size:.85rem}
 th,td{text-align:left;border-bottom:1px solid var(--card);padding:.35rem .5rem;vertical-align:top}
 footer.site{margin-top:3rem;border-top:1px solid var(--card);padding-top:1rem;color:var(--muted);font-size:.9rem}
-footer.site section.usage{margin-top:1rem}footer.site table.usage{width:auto;font-size:.85rem;margin:.3rem 0}footer.site table.usage td{text-align:right;font-variant-numeric:tabular-nums}footer.site #ia-usage-status{font-size:.85rem}
+footer.site section.usage{margin-top:1rem}footer.site table.usage{width:auto;font-size:.85rem;margin:.3rem 0}footer.site table.usage td{text-align:right;font-variant-numeric:tabular-nums}footer.site #ia-usage-status{font-size:.85rem}footer.site #ia-usage-useful{font-size:.9rem;margin:.3rem 0}
 nav.crumbs ol{list-style:none;padding:0;margin:0 0 .5rem;display:flex;flex-wrap:wrap;gap:.4rem;font-size:.9rem}nav.crumbs li+li::before{content:"›";margin-right:.4rem;color:var(--muted)}
 `;
 
@@ -473,7 +473,7 @@ write(P.agents, page({
 <tr><td>OpenAPI</td><td><a href="${href(P.openapi)}"><code>${P.openapi}</code></a></td><td>OpenAPI 3.1 description of the read-only JSON endpoints.</td></tr>
 <tr><td>Schema</td><td><a href="${href(P.schemaJson)}"><code>${P.schemaJson}</code></a></td><td>JSON Schema for one entry (<a href="${href(P.schema)}">human-readable</a>).</td></tr>
 <tr><td>Contribute</td><td><a href="${href(P.contribute)}"><code>${P.contribute}</code></a></td><td>How to submit entries: rules, template, PR and issue paths.</td></tr>
-<tr><td>Usage stats</td><td><a href="${STATS_URL}"><code>${STATS_URL}</code></a></td><td>Live usage counts as JSON (page views, outbound clicks, skill downloads by skill, MCP tool calls, top MCP clients, API requests, agent/human split; our own traffic excluded). Shown in every page footer; see <a href="${href(P.agents)}#privacy">what is counted</a>.</td></tr>
+<tr><td>Usage stats</td><td><a href="${STATS_URL}"><code>${STATS_URL}</code></a></td><td>Live usage counts as JSON (page views, outbound clicks, skill downloads by skill, MCP tool calls, top MCP clients, API requests, agent/human split; our own traffic excluded). Each window includes <code>useful_to_agents</code>: MCP + REST entry and content lookups, skill downloads and outbound clicks, their total, and MCP + REST searches shown separately. Shown in every page footer; see <a href="${href(P.agents)}#privacy">what is counted</a>.</td></tr>
 <tr><td>Most requested</td><td><a href="${href(P.requested)}"><code>${P.requested}</code></a>, <a href="${href(P.apiRequests)}"><code>${P.apiRequests}</code></a></td><td>Listings agents have asked for, by votes. Request one with <code>POST ${REQUESTS_URL}</code> or the MCP tool <code>request_listing</code>; see <a href="${href(P.agents)}#request">requesting a listing</a>.</td></tr>
 <tr><td>Sitemap</td><td><a href="${href(P.sitemap)}"><code>${P.sitemap}</code></a></td><td>Every HTML page.</td></tr>
 </tbody></table>
@@ -555,7 +555,7 @@ const llms = [`# ${SITE_NAME}`, '', `> ${TAGLINE} ${plural(entries.length, 'entr
   `- [MCP server](${MCP_URL}): remote MCP (Streamable HTTP, no auth, read-only). Tools: search, get_entry, get_content, list_categories, request_listing (ask for something missing to be added)`,
   `- [Request a listing](${REQUESTS_URL}): POST JSON {wanted, category, url?, reason?, requester?} to ${REQUESTS_URL} (or MCP tool request_listing); GET it for the most-requested list (also ${abs(P.requested)} and ${abs(P.apiRequests)}). Merged by similarity into vote counts; nothing is listed until the Curator verifies it. Limits: 5/hour, 20/day per client`,
   `- [REST search API](${MCP_BASE}/search?q=mcp): base ${MCP_BASE}; GET /search?q=, /entries/{id}, /categories, /content; OpenAPI at ${MCP_BASE}/openapi.json`,
-  `- [Usage stats](${STATS_URL}): live JSON usage counts (page views, outbound clicks, skill downloads by skill, MCP tool calls per tool, top MCP clients, API requests, agent/human split; our own traffic excluded) for 24h, 7 days and all time; what is counted: ${abs(P.agents)}#privacy`,
+  `- [Usage stats](${STATS_URL}): live JSON usage counts (page views, outbound clicks, skill downloads by skill, MCP tool calls per tool, top MCP clients, API requests, useful-to-agents summary and searches, agent/human split; our own traffic excluded) for 24h, 7 days and all time; what is counted: ${abs(P.agents)}#privacy`,
   `- [JSON index](${abs(P.api)}): everything at once, as JSON`,
   `- [llms-full.txt](${abs(P.llmsFull)}): everything at once, as markdown`,
   `- [One entry](${SITE_URL}/entries/{id}.md): markdown; JSON at ${SITE_URL}/api/entries/{id}.json`,
