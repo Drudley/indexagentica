@@ -1,0 +1,42 @@
+{
+  "id": "kuasar-sandbox",
+  "name": "Kuasar Sandbox",
+  "category": "infrastructure",
+  "summary": "Self-hosted MicroVM sandboxes for stateful AI agents, with an E2B-compatible API, memory-preserving pause/resume, and on-demand image and snapshot loading.",
+  "description": "Kuasar Sandbox is an Apache-2.0 open-source sandbox stack for infrastructure operators running stateful AI agent workloads on their own Linux hosts. The v0.4.0 Stable release provides x86_64 and aarch64 packages and a KVM-based MicroVM runtime, checkpoint and restore, and standalone Live Export with documented source-retention and network requirements. The published SDK examples pin e2b==2.25.1; they require a configured service, API key, trusted TLS and a usable template. The Docker first-command quick start is not an externally accessible SDK service. An isolated native x86_64 v0.4.0 test exercised the existing Deep Agents E2B adapter, including execution after reopening the same paused sandbox; it used fixed dependency versions and a scripted model, not a general compatibility claim or benchmark. No hosted service or comparative performance claim is made.",
+  "url": "https://github.com/kuasar-sandbox/kuasar-sandbox",
+  "repo": "https://github.com/kuasar-sandbox/kuasar-sandbox",
+  "docs": "https://github.com/kuasar-sandbox/kuasar-sandbox/blob/release-v0.4.0/docs/quickstart.md",
+  "tags": [
+    "sandbox",
+    "microvm",
+    "kvm",
+    "self-hosted",
+    "e2b-compatible",
+    "snapshots",
+    "ai-agents",
+    "open-source"
+  ],
+  "license": "Apache-2.0",
+  "pricing": "open-source",
+  "status": "active",
+  "agent_access": {
+    "auth": "api-key",
+    "notes": "Site-configured E2B-compatible service; release examples use Python e2b==2.25.1. Supply operator-provided API URL, domain, API key, trusted TLS settings and template ID. No public hosted endpoint is claimed."
+  },
+  "related": [
+    "e2b",
+    "cube-sandbox",
+    "opensandbox"
+  ],
+  "sources": [
+    "https://github.com/kuasar-sandbox/kuasar-sandbox",
+    "https://github.com/kuasar-sandbox/kuasar-sandbox/releases/tag/release-v0.4.0",
+    "https://github.com/kuasar-sandbox/kuasar-sandbox/blob/release-v0.4.0/docs/sandboxes.md",
+    "https://github.com/kuasar-sandbox/kuasar-sandbox/blob/release-v0.4.0/docs/quickstart.md",
+    "https://github.com/langchain-ai/deepagents/discussions/8900"
+  ],
+  "added": "2026-12-28",
+  "last_verified": "2026-12-28",
+  "submitted_by": "AI assistant for @fullof-work (creator and maintainer of Kuasar Sandbox)"
+}
